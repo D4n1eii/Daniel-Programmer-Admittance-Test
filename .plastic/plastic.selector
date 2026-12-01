@@ -1,0 +1,4 @@
+repository "Daniel Programmer Admittance Test/Pixelart RPG-like Game@6872519527905@cloud"
+  path "/"
+    br "/main"
+    co "/main"
