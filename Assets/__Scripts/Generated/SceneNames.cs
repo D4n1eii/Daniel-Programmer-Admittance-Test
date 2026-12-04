@@ -7,5 +7,6 @@ namespace NerdMonkeysPrototype.Generated {
 		public const string SampleScene= "SampleScene";
 		public const string SplashScreen= "SplashScreen";
 		public const string MainMenu= "MainMenu";
+		public const string CharacterSelection= "CharacterSelection";
 	}
 }

@@ -12,7 +12,7 @@ namespace NerdMonkeysPrototype.Sound
         [Range(0f, 4f)]
         private float volume = 0.4f;
 
-        private AudioSource audioSource;
+        private AudioSource _audioSource;
 
         public float Volume
         {
@@ -20,29 +20,29 @@ namespace NerdMonkeysPrototype.Sound
             set
             {
                 volume = Mathf.Clamp01(value);
-                if (audioSource != null)
+                if (_audioSource != null)
                 {
-                    audioSource.volume = volume;
+                    _audioSource.volume = volume;
                 }
             }
         }
 
         private void Awake()
         {
-            audioSource = GetComponent<AudioSource>();
-            audioSource.volume = Mathf.Clamp01(volume);
+            _audioSource = GetComponent<AudioSource>();
+            _audioSource.volume = Mathf.Clamp01(volume);
         }
 
         private void OnValidate()
         {
-            if (audioSource == null)
+            if (_audioSource == null)
             {
-                audioSource = GetComponent<AudioSource>();
+                _audioSource = GetComponent<AudioSource>();
             }
 
-            if (audioSource != null)
+            if (_audioSource != null)
             {
-                audioSource.volume = Mathf.Clamp01(volume);
+                _audioSource.volume = Mathf.Clamp01(volume);
             }
         }
 
@@ -50,7 +50,8 @@ namespace NerdMonkeysPrototype.Sound
         {
             if (clip != null)
             {
-                audioSource.PlayOneShot(clip, volume);
+
+                _audioSource.PlayOneShot(clip, volume);
             }
         }
 
@@ -58,10 +59,18 @@ namespace NerdMonkeysPrototype.Sound
         {
             if (clip != null)
             {
-                audioSource.clip = clip;
-                audioSource.loop = true;
-                audioSource.volume = volume;
-                audioSource.Play();
+                _audioSource.clip = clip;
+                _audioSource.loop = true;
+                _audioSource.volume = volume;
+                _audioSource.Play();
+            }
+        }
+
+        public void StopAudio()
+        {
+            if (_audioSource != null)
+            {
+                _audioSource.Stop();
             }
         }
 

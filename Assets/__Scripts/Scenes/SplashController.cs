@@ -1,94 +1,58 @@
 
 using NerdMonkeysPrototype.Generated;
-using NerdMonkeysPrototype.Sound;
+using NerdMonkeysPrototype.Utils;
 using System.Collections;
-using System.Collections.Generic;
-using System.IO;
-using System.Text;
-using UnityEditor;
 using UnityEngine;
-using UnityEngine.SceneManagement;
-using UnityEngine.UI;
 
-using NerdMonkeysPrototype.Sound;
-using TMPro;
 
 namespace NerdMonkeysPrototype.Scenes
 {
-    public class SplashSceneController : MonoBehaviour
+    public class SplashSceneController : SceneController
     {
 
-        #region private fields
+        #region Private Serializable Fields
         [SerializeField]
-        [Range(0.5f, 6)]
-        private float _sceneTransitionDuration = 2f;
 
+        #endregion
+        #region Private Fields
 
-        [SerializeField]
-        [Range(2f, 3f)]
-        private float _splashImageBackgroundFadeIn = 4f;
+        private AudioClip _splashScreenAudioClip;
 
-        private Image _splashImageBackground;
-
-
-        [SerializeField]
-        private AudioClip _fadeInAudioClip;
-
-
-        private Image _swordImage;
-        private TextMeshPro _swordText;
-        private TextMeshPro _creatorText;
-
-
-
-        private SoundController _soundController;
+     
+        private CanvasGroup _canvasGroup;
         #endregion
 
+       
 
-        #region Private Methods
-        private void Start()
+        #region Message Methods
+        public override void Start()
         {
-            _splashImageBackground = GetComponentInChildren<Image>();
-            if (!_splashImageBackground)
+            _canvasGroup = GetComponentInChildren<CanvasGroup>();
+            if (!_canvasGroup)
             {
-                Debug.Log("Splash Image Background not found.");
+                Debug.Log("Canvas Group not found.");
             }
-
-            _soundController = SoundController.FindSoundController();
-            if (!_soundController)
-            {
-                Debug.Log("Sound Controller not found.");
-            }
-
-
-
-            StartCoroutine(LoadSplashImageBackground());
-            StartCoroutine(LoadMainMenuCoroutine());
+           
+            base.Start();
+            _soundController.PlayOneShot(_splashScreenAudioClip);
+            StartCoroutine(SplashTransition());
         }
 
+
         #endregion
+
+
         #region Coroutines
-        private IEnumerator LoadMainMenuCoroutine()
+        private IEnumerator SplashTransition()
         {
-            yield return new WaitForSeconds(_sceneTransitionDuration);
-            SceneManager.LoadSceneAsync(SceneNames.MainMenu);
-        }
+            yield return StartCoroutine(_fadeUtility.FadeIn());
 
-        private IEnumerator LoadSplashImageBackground()
-        {
-            _soundController.PlayOneShot(_fadeInAudioClip);
-            float elapsedTime = 0f;
-            Color color = _splashImageBackground.color;
-            while (elapsedTime < _splashImageBackgroundFadeIn)
-            {
-                elapsedTime += Time.deltaTime;
-                color.a = Mathf.Lerp(0f, 1f, elapsedTime / _splashImageBackgroundFadeIn);
-                _splashImageBackground.color = color;
-                yield return null;
-            }
-            
+            yield return new WaitForSeconds(2f);
+
+            yield return StartCoroutine(_fadeUtility.FadeOut());
+
+            base.LoadScene(SceneNames.MainMenu);
         }
         #endregion
-
     }
 }
