@@ -10,19 +10,14 @@ using UnityEngine.UI;
 
 namespace NerdMonkeysPrototype.Scenes
 {
-    [RequireComponent(typeof(FadeUtility))]
     public abstract class SceneController : MonoBehaviour
     {
         #region Protected Fields
         protected SoundController _soundController;
 
-
         #endregion
 
-        #region Private Fields
-        protected FadeUtility _fadeUtility;
 
-        #endregion
 
         #region Messages
         public virtual void Start()
@@ -32,20 +27,15 @@ namespace NerdMonkeysPrototype.Scenes
             {
                 Debug.Log("Sound Controller not found.");
             }
-            _fadeUtility = GetComponent<FadeUtility>();
-            if (!_fadeUtility)
-            {
-                Debug.Log("Fade Utility not found.");
-            }
-            _fadeUtility.FadeIn();
+            
         }
         #endregion
 
-        #region Messages    
+        #region Public Methods    
 
 
 
-    
+
         public virtual void LoadScene(string name)
         { 
             SceneManager.LoadSceneAsync(name);

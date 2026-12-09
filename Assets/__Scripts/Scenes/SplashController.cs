@@ -12,13 +12,11 @@ namespace NerdMonkeysPrototype.Scenes
 
         #region Private Serializable Fields
         [SerializeField]
-
-        #endregion
-        #region Private Fields
-
         private AudioClip _splashScreenAudioClip;
+        #endregion
 
-     
+        #region Private Fields
+        private CanvasFader _canvasFader;
         private CanvasGroup _canvasGroup;
         #endregion
 
@@ -28,30 +26,27 @@ namespace NerdMonkeysPrototype.Scenes
         public override void Start()
         {
             _canvasGroup = GetComponentInChildren<CanvasGroup>();
-            if (!_canvasGroup)
-            {
-                Debug.Log("Canvas Group not found.");
-            }
-           
+            _canvasFader = new CanvasFader(_canvasGroup,0.5f);
             base.Start();
-            _soundController.PlayOneShot(_splashScreenAudioClip);
-            StartCoroutine(SplashTransition());
+            if (_splashScreenAudioClip != null)
+            {
+                _soundController.PlayOneShot(_splashScreenAudioClip);
+            }
+            StartCoroutine(SplashSequenceCoroutine());
         }
-
 
         #endregion
 
 
-        #region Coroutines
-        private IEnumerator SplashTransition()
+        #region Private Coroutines
+        private IEnumerator SplashSequenceCoroutine()
         {
-            yield return StartCoroutine(_fadeUtility.FadeIn());
+            yield return StartCoroutine(_canvasFader.FadeIn()); 
+            yield return new WaitForSeconds(1f);                 
+            yield return StartCoroutine(_canvasFader.FadeOut());  
+            yield return new WaitForSeconds(1f);                 
+            LoadScene(SceneNames.MainMenu);
 
-            yield return new WaitForSeconds(2f);
-
-            yield return StartCoroutine(_fadeUtility.FadeOut());
-
-            base.LoadScene(SceneNames.MainMenu);
         }
         #endregion
     }

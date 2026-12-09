@@ -52,7 +52,7 @@ TextureImporter:
   maxTextureSize: 2048
   textureSettings:
     serializedVersion: 2
-    filterMode: 1
+    filterMode: 0
     aniso: 1
     mipBias: 0
     wrapU: 1
@@ -133,12 +133,12 @@ TextureImporter:
       name: Warrior_Guard_0
       rect:
         serializedVersion: 2
-        x: 56
-        y: 54
-        width: 70
-        height: 95
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 57
+        y: 55
+        width: 68
+        height: 93
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -155,12 +155,12 @@ TextureImporter:
       name: Warrior_Guard_1
       rect:
         serializedVersion: 2
-        x: 248
-        y: 54
-        width: 71
-        height: 93
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 249
+        y: 55
+        width: 69
+        height: 91
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -177,12 +177,12 @@ TextureImporter:
       name: Warrior_Guard_2
       rect:
         serializedVersion: 2
-        x: 440
-        y: 54
-        width: 72
-        height: 92
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 441
+        y: 55
+        width: 70
+        height: 90
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -199,12 +199,12 @@ TextureImporter:
       name: Warrior_Guard_3
       rect:
         serializedVersion: 2
-        x: 633
-        y: 54
-        width: 69
-        height: 93
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 634
+        y: 55
+        width: 67
+        height: 91
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -221,12 +221,12 @@ TextureImporter:
       name: Warrior_Guard_4
       rect:
         serializedVersion: 2
-        x: 824
-        y: 54
-        width: 69
-        height: 94
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 825
+        y: 55
+        width: 67
+        height: 92
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -243,12 +243,12 @@ TextureImporter:
       name: Warrior_Guard_5
       rect:
         serializedVersion: 2
-        x: 1016
-        y: 54
-        width: 69
-        height: 95
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        x: 1017
+        y: 55
+        width: 67
+        height: 93
+      alignment: 7
+      pivot: {x: 0.5, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
       customData: 
       outline: []
@@ -265,7 +265,7 @@ TextureImporter:
     customData: 
     physicsShape: []
     bones: []
-    spriteID: 
+    spriteID: b1bbcab2f37a70e42887bc281adb4ddf
     internalID: 0
     vertices: []
     indices: 
@@ -273,7 +273,9 @@ TextureImporter:
     weights: []
     secondaryTextures: []
     spriteCustomMetadata:
-      entries: []
+      entries:
+      - key: SpriteEditor.SliceSettings
+        value: '{"sliceOnImport":false,"gridCellCount":{"x":1.0,"y":1.0},"gridSpriteSize":{"x":64.0,"y":64.0},"gridSpriteOffset":{"x":0.0,"y":0.0},"gridSpritePadding":{"x":0.0,"y":0.0},"pivot":{"x":0.5,"y":0.0},"pivotPixels":{"x":0.0,"y":0.0},"autoSlicingMethod":0,"spriteAlignment":7,"pivotUnitMode":0,"slicingType":0,"keepEmptyRects":false,"isAlternate":false}'
     nameFileIdTable:
       Warrior_Guard_0: -3014082438352978858
       Warrior_Guard_1: -8379219403140719787

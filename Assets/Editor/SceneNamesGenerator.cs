@@ -38,7 +38,6 @@ namespace NerdMonkeysPrototype.Editor
             }
 
             File.WriteAllText(filePath, BuildSceneNamesContent());
-
             AssetDatabase.Refresh();
         }
 
@@ -67,6 +66,7 @@ namespace NerdMonkeysPrototype.Editor
                     var variableName = GetValidVariableName(sceneName);
 
                     var line = $"public const string {variableName}= \"{sceneName}\";";
+                    Debug.LogWarning($"Adding Scene Name to SceneNames class = {sceneName}");
                     sb.AppendLine("\t\t"+line);
                 }
             }

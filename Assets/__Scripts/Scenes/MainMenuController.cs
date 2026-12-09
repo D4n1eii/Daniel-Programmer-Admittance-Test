@@ -1,5 +1,6 @@
 using NerdMonkeysPrototype.Generated;
 using NerdMonkeysPrototype.Sound;
+using NerdMonkeysPrototype.Utils;
 using System.Collections;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -18,6 +19,7 @@ namespace NerdMonkeysPrototype.Scenes
 
         private CanvasGroup _canvasGroup;
 
+        private CanvasFader _canvasFader;
 
 
         #endregion
@@ -25,14 +27,14 @@ namespace NerdMonkeysPrototype.Scenes
 
         public override void Start()
         {
-            _canvasGroup = GetComponentInChildren<CanvasGroup>();
-            if (!_canvasGroup)
-            {
-                Debug.Log("Canvas Group not found.");
-            }
             base.Start();
+            _canvasGroup = GetComponentInChildren<CanvasGroup>();
+
+            _canvasFader = new CanvasFader(_canvasGroup,2f);
+
             _soundController.Play(_fireCracklingAudioClip);
-            StartCoroutine(MenuTransitionCoroutine());
+
+            StartCoroutine(_canvasFader.FadeIn());
 
         }
         #endregion
@@ -46,20 +48,10 @@ namespace NerdMonkeysPrototype.Scenes
         #endregion 
 
         #region Coroutines
-        private IEnumerator MenuTransitionCoroutine()
-        {
-            yield return StartCoroutine(_fadeUtility.FadeIn());
-
-            yield return new WaitForSeconds(2f);
-        }
-
         private IEnumerator CharacterSelectionTransitionCoroutine()
         {
-            yield return StartCoroutine(_fadeUtility.FadeOut());
-
-            yield return new WaitForSeconds(2f);
+            yield return StartCoroutine(_canvasFader.FadeOut());
             LoadScene(SceneNames.CharacterSelection);
-            _soundController.StopAudio();
         }
         #endregion
 

@@ -6,7 +6,7 @@ using UnityEngine.UI;
 namespace NerdMonkeysPrototype.UI
 {
     [RequireComponent(typeof(Button))]
-    public class SoundButton : MonoBehaviour
+    public class ButtonSoundEmitter : MonoBehaviour
     {
 
         #region Private Serializable Fields
