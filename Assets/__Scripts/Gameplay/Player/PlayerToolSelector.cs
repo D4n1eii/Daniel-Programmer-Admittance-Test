@@ -2,37 +2,46 @@ using System;
 using UnityEngine;
 using UnityEngine.InputSystem;
 
-public class PlayerToolSelector : MonoBehaviour
+namespace PixelRPG.Gameplay.Player.Tool
 {
-    #region Private Serializable Fields
-    [SerializeField] private int _equippedTool = 0;
-    #endregion
-
-    #region Events
-    public static event Action<int> OnToolEquip;
-    public static event Action OnToolUnEquip;
-
-
-    #endregion
-    public void SelectTool(InputAction.CallbackContext context)
+    public class PlayerToolSelector : MonoBehaviour
     {
-        if (!context.performed)
-            return;
+        #region Private Serializable Fields
+        [SerializeField] private int _equippedTool = 0;
+        #endregion
 
-        int selectedTool = int.Parse(context.control.name);
+        #region Private Fields
+        private PlayerToolAction _toolAction;
 
-        if (_equippedTool == selectedTool)
+        #endregion
+        #region Events
+        public static event Action<int> OnToolEquip;
+        public static event Action OnToolUnEquip;
+
+        private void Awake() 
         {
-            _equippedTool = 0;
-            OnToolUnEquip?.Invoke();
-            return;
+            _toolAction = GetComponent<PlayerToolAction>(); 
         }
+        #endregion
+        public void SelectTool(InputAction.CallbackContext context)
+        {
+            if (_toolAction.IsBusy) return;
+            if (!context.performed)
+                return;
 
-        _equippedTool = selectedTool;
+            int selectedTool = int.Parse(context.control.name);
+
+            if (_equippedTool == selectedTool)
+            {
+                _equippedTool = 0;
+                OnToolUnEquip?.Invoke();
+                return;
+            }
+
+            _equippedTool = selectedTool;
 
 
-        OnToolEquip?.Invoke(_equippedTool);
+            OnToolEquip?.Invoke(_equippedTool);
+        }
     }
 }
-
-

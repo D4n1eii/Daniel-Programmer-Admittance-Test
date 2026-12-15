@@ -1,43 +1,43 @@
+using PixelRPG.Gameplay.Player.Tool;
 using UnityEngine;
-using PixelRPG.Animation;
 
-namespace PixelRPG.Gameplay.Player { 
+namespace PixelRPG.Animation.Player { 
     [RequireComponent(typeof(SpriteRenderer))]
     [RequireComponent(typeof(Animator))]
-    public class PlayerAnimationController : MonoBehaviour
+
+    public class PlayerAnimationController : MoveableAnimationController
     {
         #region Private Fields
-        private Animator _animator;
-        private SpriteRenderer _spriteRenderer;
+        private PlayerToolAction _playerToolAction;
         #endregion
-
         #region Messages
-        private void Awake()
-        {
-            _animator = GetComponent<Animator>();
-            _spriteRenderer = GetComponent<SpriteRenderer>();
-        }
 
-        private void OnEnable()
+        protected override void Awake()
         {
-            PlayerMovement.MovementChanged += HandleMovementChanged;
-            PlayerMovement.DirectionChanged += HandleSpriteFlip;
+            base.Awake();
+            _playerToolAction = GetComponent<PlayerToolAction>();
+        }
+        protected override void OnEnable()
+        {
+            base.OnEnable();
             PlayerToolSelector.OnToolEquip += HandleToolEquip;
             PlayerToolSelector.OnToolUnEquip += HandleToolUnEquip;
+            _playerToolAction.OnToolUsed += PlayToolAnimation;
+            _playerToolAction.OnKnifeUsed += PlayToolAnimation;
 
         }
-
-        private void OnDisable()
+            
+        protected override void OnDisable()
         {
-            PlayerMovement.MovementChanged -= HandleMovementChanged;
-            PlayerMovement.DirectionChanged -= HandleSpriteFlip;
+            base.OnDisable();
             PlayerToolSelector.OnToolEquip -= HandleToolEquip;
             PlayerToolSelector.OnToolUnEquip -= HandleToolUnEquip;
+            _playerToolAction.OnToolUsed -= PlayToolAnimation;
         }
         #endregion
 
-        #region Public Methods
-        public void InteractTool()
+        #region Private Methods
+        private void PlayToolAnimation()
         {
             if (_animator.GetFloat(AnimatorHashes.Player.Tool) != 0)
             {
@@ -48,17 +48,7 @@ namespace PixelRPG.Gameplay.Player {
 
         #region Event Methods
 
-        private void HandleSpriteFlip(float direction)
-        {
-            if (direction != 0)
-            {
-                _spriteRenderer.flipX = direction < 0;
-            }
-        }
-        private void HandleMovementChanged(bool isMoving)
-        {
-            _animator.SetBool(AnimatorHashes.Player.IsMoving, isMoving);
-        }
+       
 
         private void HandleToolEquip(int tool)
         {
@@ -69,7 +59,6 @@ namespace PixelRPG.Gameplay.Player {
         {
             _animator.SetFloat(AnimatorHashes.Player.Tool, 0f);
         }
-
         
         #endregion
     }
