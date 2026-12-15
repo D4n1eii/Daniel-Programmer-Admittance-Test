@@ -1,0 +1,31 @@
+using PixelRPG.UI;
+using UnityEngine;
+
+namespace PixelRPG.UI.Mobs.Healthbar
+{
+    public class MobHealthBarSpawner : MonoBehaviour
+    {
+        [SerializeField] private MobHealthBar _healthBarPrefab;
+        [SerializeField] private bool _isDamageable = true;
+
+        private MobHealthBar _spawnedBar;
+
+        private void Start()
+        {
+
+            if (!_isDamageable || _healthBarPrefab == null) return;
+
+            _spawnedBar = Instantiate(_healthBarPrefab, transform);
+            _spawnedBar.Initialize(transform, _isDamageable);
+
+        }
+
+        private void OnDestroy()
+        {
+            if (_spawnedBar != null)
+            {
+                Destroy(_spawnedBar.gameObject);
+            }
+        }
+    }
+}
