@@ -1,3 +1,4 @@
+using NUnit.Framework.Interfaces;
 using PixelRPG.Gameplay.Player.Tool;
 using UnityEngine;
 
@@ -9,6 +10,8 @@ namespace PixelRPG.Animation.Player {
     {
         #region Private Fields
         private PlayerToolAction _playerToolAction;
+
+        [SerializeField] private PlayerInventory _playerInventory;
         #endregion
         #region Messages
 
@@ -23,7 +26,9 @@ namespace PixelRPG.Animation.Player {
             PlayerToolSelector.OnToolEquip += HandleToolEquip;
             PlayerToolSelector.OnToolUnEquip += HandleToolUnEquip;
             _playerToolAction.OnToolUsed += PlayToolAnimation;
+           
             _playerToolAction.OnKnifeUsed += PlayToolAnimation;
+            _playerInventory.SelectedItemChanged += HoldItem;
 
         }
             
@@ -33,13 +38,22 @@ namespace PixelRPG.Animation.Player {
             PlayerToolSelector.OnToolEquip -= HandleToolEquip;
             PlayerToolSelector.OnToolUnEquip -= HandleToolUnEquip;
             _playerToolAction.OnToolUsed -= PlayToolAnimation;
+            _playerInventory.SelectedItemChanged -= HoldItem;
+
         }
         #endregion
 
         #region Private Methods
+
+
+        private void HoldItem(Item item)
+        {
+            HeldItemId id = item != null ? item._heldItemId : HeldItemId.None;
+            _animator.SetFloat(AnimatorHashes.Player.HeldItem, (float)id);
+        }
         private void PlayToolAnimation()
         {
-            if (_animator.GetFloat(AnimatorHashes.Player.Tool) != 0)
+            if (_animator.GetFloat(AnimatorHashes.Player.Tool) != 5)
             {
                 _animator.SetTrigger(AnimatorHashes.Player.Interact);
             }
@@ -48,6 +62,8 @@ namespace PixelRPG.Animation.Player {
 
         #region Event Methods
 
+
+     
        
 
         private void HandleToolEquip(int tool)
@@ -57,7 +73,7 @@ namespace PixelRPG.Animation.Player {
 
         private void HandleToolUnEquip()
         {
-            _animator.SetFloat(AnimatorHashes.Player.Tool, 0f);
+            _animator.SetFloat(AnimatorHashes.Player.Tool, 5f);
         }
         
         #endregion

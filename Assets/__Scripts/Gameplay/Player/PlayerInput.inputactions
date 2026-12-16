@@ -27,9 +27,19 @@
                     "priority": 0
                 },
                 {
-                    "name": "Interact",
+                    "name": "Attack",
                     "type": "Button",
                     "id": "30361f5d-95ae-46df-8a44-6fa379b1db51",
+                    "expectedControlType": "",
+                    "processors": "",
+                    "interactions": "",
+                    "initialStateCheck": false,
+                    "priority": 0
+                },
+                {
+                    "name": "Interact",
+                    "type": "Button",
+                    "id": "316d26ce-371e-4c56-bf71-4701ecffd478",
                     "expectedControlType": "",
                     "processors": "",
                     "interactions": "",
@@ -141,6 +151,17 @@
                     "name": "",
                     "id": "1feaf511-266d-45ff-ba33-46db5a3227a0",
                     "path": "<Keyboard>/f",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Attack",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "5d15ba05-d959-4242-9c86-f26d1fbebc49",
+                    "path": "<Keyboard>/e",
                     "interactions": "",
                     "processors": "",
                     "groups": "",

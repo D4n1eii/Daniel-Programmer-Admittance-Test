@@ -30,11 +30,24 @@ public class LootDropper : MonoBehaviour
             SpriteRenderer spriteRenderer = drop.GetComponentInChildren<SpriteRenderer>();
             spriteRenderer.sprite = item._sprite;
 
+
+            ItemPickupable itemPickup = drop.GetComponent<ItemPickupable>();
+            itemPickup._item = item;
+
+            switch (item.name)
+            {
+                case "Meat":
+                    item._heldItemId = HeldItemId.Meat;
+                    break;
+            }
+
             Rigidbody2D rigidBody2D = drop.GetComponent<Rigidbody2D>();
 
             rigidBody2D.linearVelocity = Vector2.zero;
 
             rigidBody2D.AddForce(Random.insideUnitCircle.normalized * 3f, ForceMode2D.Impulse);
+
+            
         }
     }
 }
