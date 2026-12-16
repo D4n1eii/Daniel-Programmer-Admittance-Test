@@ -14,3 +14,4 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DropTable
   _items:
   - {fileID: 11400000, guid: 0344e4c071012c349a1293efa60f91ed, type: 2}
+  - {fileID: 11400000, guid: 0344e4c071012c349a1293efa60f91ed, type: 2}

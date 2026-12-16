@@ -74,7 +74,7 @@ public class PlayerToolAction : MonoBehaviour
 
     #region Private Methods
     private void HandleEquip(int tool) => _equippedTool = tool;
-    private void HandleUnEquip() => _equippedTool = 0;
+    private void HandleUnEquip() => _equippedTool = 5;
 
     private void Act(int tool)
     {

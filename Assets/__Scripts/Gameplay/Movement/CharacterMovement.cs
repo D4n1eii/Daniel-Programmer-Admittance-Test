@@ -7,7 +7,7 @@ namespace PixelRPG.Gameplay.Movement
     [RequireComponent(typeof(Rigidbody2D))]
     public class CharacterMovement : MonoBehaviour
     {
-        [SerializeField] private float _movementSpeed = 5f;
+        [SerializeField] protected float _movementSpeed = 5f;
 
         protected Rigidbody2D _rigidBody2D;
         protected Vector2 _moveInput;
@@ -57,6 +57,7 @@ namespace PixelRPG.Gameplay.Movement
             if (Mathf.Abs(horizontalNow - _lastDirection) > 0.001f)
             {
                 _lastDirection = horizontalNow;
+                Debug.Log("CHanging dir");
                 DirectionChanged?.Invoke(_lastDirection);
             }
         }

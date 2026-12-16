@@ -15,8 +15,14 @@ namespace PixelRPG.Gameplay.Player
 
 
 
+
     public class Player : MonoBehaviour
     {
-        
+        private void Awake()
+        {
+            ItemCollector collector = GetComponent<ItemCollector>();
+            PlayerInventory inventory = collector.PlayerInventory;
+            inventory.ClearInventory();
+        }
     }
 }
