@@ -5,7 +5,6 @@ using Random = UnityEngine.Random;
 
 namespace PixelRPG.Gameplay.Mobs.Sheep.AI
 {
-    [RequireComponent(typeof(SheepMovement))]
     public class SheepAI : MonoBehaviour
     {
         #region Private Fields

@@ -3,11 +3,10 @@ using UnityEngine;
 
 public class SquashEffect : SpriteEffect
 {
-    private float _currentTime = 0f;
 
-    [SerializeField] private float _squashDuration = 0.2f;
+    private float _squashDuration = 0.2f;
 
-    [SerializeField] private float _squashAmount = 0.35f;
+    private float _squashAmount = 0.1f;
 
     private Coroutine _squashRoutine;
 

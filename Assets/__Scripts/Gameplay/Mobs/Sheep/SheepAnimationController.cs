@@ -3,7 +3,7 @@ using UnityEngine;
 namespace PixelRPG.Animation.Mobs.Sheep
 {
 
-    public class SheepAnimationController : MoveableAnimationController
+    public class SheepAnimationController : MoveableObjectAnimationController
     {
 
         private SheepAI _sheepAI;
@@ -11,8 +11,7 @@ namespace PixelRPG.Animation.Mobs.Sheep
         protected override void Awake()
         {
             base.Awake();
-            _sheepAI = GetComponent<SheepAI>();
-            Debug.Log(_sheepAI);
+            _sheepAI = transform.parent.GetComponent<SheepAI>();
         }
 
         protected override void OnEnable()

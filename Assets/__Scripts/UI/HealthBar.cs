@@ -26,10 +26,12 @@ namespace PixelRPG.UI
         #region Messages
         protected virtual void Awake()
         {
-            Slider[] sliders = GetComponentsInChildren<Slider>();
-            _healthSlider = sliders[1];
+            Slider[] sliders = GetComponentsInChildren<Slider>(true);
+
             _easeHealthSlider = sliders[0];
+            _healthSlider = sliders[1];
         }
+
         private void Update()
         {
             _easeHealthSlider.value = Mathf.Lerp(_easeHealthSlider.value, _healthSlider.value, _lerpSpeed);
@@ -39,9 +41,9 @@ namespace PixelRPG.UI
 
         public void Bind(Health health)
         {
-            if (_health != null) _health.Changed -= Refresh;
+            if (_health != null) _health.HealthChanged -= Refresh;
             _health = health;
-            _health.Changed += Refresh;
+            _health.HealthChanged += Refresh;
 
             foreach (Slider slider in new[] {_healthSlider,_easeHealthSlider})
             {
@@ -56,7 +58,7 @@ namespace PixelRPG.UI
 
         protected virtual void OnDestroy()
         {
-            if (_health != null) _health.Changed -= Refresh;
+            if (_health != null) _health.HealthChanged -= Refresh;
         }
     }
 }

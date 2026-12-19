@@ -57,7 +57,6 @@ namespace PixelRPG.Gameplay.Movement
             if (Mathf.Abs(horizontalNow - _lastDirection) > 0.001f)
             {
                 _lastDirection = horizontalNow;
-                Debug.Log("CHanging dir");
                 DirectionChanged?.Invoke(_lastDirection);
             }
         }

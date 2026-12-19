@@ -1,14 +1,14 @@
 using System;
 using UnityEngine;
 
-public class Health : MonoBehaviour
+public class Health : MonoBehaviour , IDamageable
 {
     [SerializeField] private float _max = 100f;
 
     public float Max => _max;
     public float Current { get; private set; }
 
-    public event Action Changed;
+    public event Action HealthChanged;
     public event Action<Vector2> Damaged;
 
     public event Action Died;
@@ -20,23 +20,31 @@ public class Health : MonoBehaviour
         Current = _max;
     }
 
-    public void TakeDamage(float amount,Vector2 direction)
+    public void TakeDamage(float amount)
+    {
+        TakeDamage(amount, Vector2.zero);
+    }
+
+    public void TakeDamage(float amount, Vector2 direction)
     {
         if (_isDead) return;
+
         Current = Mathf.Max(Current - amount, 0f);
-        Changed?.Invoke();
+
+        HealthChanged?.Invoke();
         Damaged?.Invoke(direction);
+
         if (Current == 0)
         {
             _isDead = true;
+            Died?.Invoke();
         }
-        if (_isDead) Died?.Invoke();
     }
 
     public void Recover(float amount)
     {
         if (_isDead) return;
         Current = Mathf.Min(Current + amount, _max);
-        Changed?.Invoke();
+        HealthChanged?.Invoke();
     }
 }

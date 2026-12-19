@@ -1,4 +1,3 @@
-using NUnit.Framework.Interfaces;
 using PixelRPG.Gameplay.Player.Tool;
 using UnityEngine;
 
@@ -6,29 +5,32 @@ namespace PixelRPG.Animation.Player {
     [RequireComponent(typeof(SpriteRenderer))]
     [RequireComponent(typeof(Animator))]
 
-    public class PlayerAnimationController : MoveableAnimationController
+    public class PlayerAnimationController : MoveableObjectAnimationController
     {
         #region Private Fields
         private PlayerToolAction _playerToolAction;
+        private PlayerAttack _playerAttack;
 
         [SerializeField] private PlayerInventory _playerInventory;
+
         #endregion
         #region Messages
 
         protected override void Awake()
         {
             base.Awake();
-            _playerToolAction = GetComponent<PlayerToolAction>();
+            _playerToolAction = transform.parent.gameObject.GetComponentInChildren<PlayerToolAction>();
+            _playerAttack = transform.parent.gameObject.GetComponentInChildren<PlayerAttack>();
         }
         protected override void OnEnable()
         {
             base.OnEnable();
             PlayerToolSelector.OnToolEquip += HandleToolEquip;
             PlayerToolSelector.OnToolUnEquip += HandleToolUnEquip;
-            _playerToolAction.OnToolUsed += PlayToolAnimation;
-           
-            _playerToolAction.OnKnifeUsed += PlayToolAnimation;
+            _playerToolAction.ToolUseStarted += PlayToolAnimation;
+            _playerAttack.AttackStarted += PlayAttackAnimation;
             _playerInventory.SelectedItemChanged += HoldItem;
+
 
         }
             
@@ -37,34 +39,36 @@ namespace PixelRPG.Animation.Player {
             base.OnDisable();
             PlayerToolSelector.OnToolEquip -= HandleToolEquip;
             PlayerToolSelector.OnToolUnEquip -= HandleToolUnEquip;
-            _playerToolAction.OnToolUsed -= PlayToolAnimation;
+            _playerToolAction.ToolUseStarted -= PlayToolAnimation;
+            _playerAttack.AttackStarted -= PlayAttackAnimation;
             _playerInventory.SelectedItemChanged -= HoldItem;
-
         }
         #endregion
 
         #region Private Methods
 
 
-        private void HoldItem(Item item)
+        public void HoldItem(Item item)
         {
             HeldItemId id = item != null ? item._heldItemId : HeldItemId.None;
             _animator.SetFloat(AnimatorHashes.Player.HeldItem, (float)id);
-        }
-        private void PlayToolAnimation()
-        {
-            if (_animator.GetFloat(AnimatorHashes.Player.Tool) != 5)
-            {
-                _animator.SetTrigger(AnimatorHashes.Player.Interact);
-            }
         }
         #endregion
 
         #region Event Methods
 
 
-     
+
+        private void PlayToolAnimation()
+        {
        
+            _animator.SetTrigger(AnimatorHashes.Player.Interact);
+        }
+
+        private void PlayAttackAnimation()
+        {
+            _animator.SetTrigger(AnimatorHashes.Player.Interact);
+        }
 
         private void HandleToolEquip(int tool)
         {

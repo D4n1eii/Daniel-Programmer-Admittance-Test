@@ -411,7 +411,6 @@ GameObject:
   - component: {fileID: 8354404275273675061}
   - component: {fileID: 3366444949739915775}
   - component: {fileID: 7447532060099696275}
-  - component: {fileID: 2999389719439158803}
   m_Layer: 0
   m_Name: MobHealthCanvas
   m_TagString: Untagged
@@ -517,24 +516,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b1beb68bb2fae9848a4d9d2ddc19a80a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MobHealthBar
-  _maxHealth: 100
   _lerpSpeed: 0.05
-  _currentHealth: 1
   _offset: {x: 0, y: 0.5, z: 0}
---- !u!114 &2999389719439158803
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4811631239899237976}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: cda7233023523bd4f970b2de4cb914f4, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::EffectCoordinator
-  effects:
-  - {fileID: 0}
 --- !u!1 &8252657384725266383
 GameObject:
   m_ObjectHideFlags: 0

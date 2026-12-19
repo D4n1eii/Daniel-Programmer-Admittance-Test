@@ -20,7 +20,7 @@ public class AgroRangeSpawner : MonoBehaviour
         rangeObj.transform.SetParent(transform, false);
 
         AgroRange agroRange = rangeObj.AddComponent<AgroRange>();
-        agroRange.Size=_agroRadius;
+        agroRange.SetSize(agroRange.Size);
         SpawnedRange = agroRange;
 
     }

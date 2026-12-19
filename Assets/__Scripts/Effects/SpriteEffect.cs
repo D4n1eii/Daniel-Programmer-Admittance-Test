@@ -7,6 +7,7 @@ public abstract class SpriteEffect : MonoBehaviour
 
     protected Shader ShaderGUIText { get; private set; }
     protected Shader ShaderSpritesDefault { get; private set; }
+    protected Timer _timer;
 
     protected virtual void Awake()
     {
@@ -18,6 +19,7 @@ public abstract class SpriteEffect : MonoBehaviour
         ShaderGUIText = Shader.Find("GUI/Text Shader");
         ShaderSpritesDefault = Shader.Find("Sprites/Default");
     }
+
 
     public virtual void Trigger() { }
 }
