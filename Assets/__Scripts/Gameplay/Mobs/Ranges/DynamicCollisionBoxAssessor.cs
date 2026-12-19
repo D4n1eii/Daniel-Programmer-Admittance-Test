@@ -1,4 +1,7 @@
+using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Experimental.AI;
+using UnityEngine.U2D;
 
 namespace PixelRPG.Gameplay.Mobs
 {
@@ -38,7 +41,6 @@ namespace PixelRPG.Gameplay.Mobs
         {
             if (_spriteRenderer == null || _spriteRenderer.sprite == null || collider == null)
             {
-                Debug.LogError($"{name}: renderer={_spriteRenderer}, sprite={_spriteRenderer?.sprite}, collider={collider}", this);
                 return;
             }
             Bounds bounds = _spriteRenderer.sprite.bounds;
@@ -52,6 +54,18 @@ namespace PixelRPG.Gameplay.Mobs
             if (collider is BoxCollider2D box)
             {
                 box.size = Vector2.one * size;
+            }
+            if (collider is PolygonCollider2D polygon) 
+            {
+                polygon.pathCount = _spriteRenderer.sprite.GetPhysicsShapeCount();
+
+                for (int i = 0; i < polygon.pathCount; i++)
+                {
+                    List<Vector2> points = new List<Vector2>();
+                    _spriteRenderer.sprite.GetPhysicsShape(i, points);
+
+                    polygon.SetPath(i, points);
+                }
             }
         }
         #endregion

@@ -6,7 +6,6 @@ namespace PixelRPG.Gameplay.Mobs
 {
 
 
-    [RequireComponent(typeof(DynamicCollisionBoxAssessor))]
     public class DynamicCollisionBox : RangeContainer
     {
 

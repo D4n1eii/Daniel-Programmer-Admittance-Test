@@ -17,7 +17,7 @@ namespace PixelRPG.UI.Mobs.Healthbar
             }
 
             _mobTransform = mobTransform;
-            Bind(mobTransform.GetComponent<Health>());
+            Bind(mobTransform.GetComponentInChildren<Health>());
             UpdatePosition();
         }
 

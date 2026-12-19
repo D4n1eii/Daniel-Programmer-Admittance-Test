@@ -1,5 +1,4 @@
 using UnityEngine;
-using static PixelRPG.Animation.AnimatorHashes;
 
 public class LootDropper : MonoBehaviour
 {
@@ -8,7 +7,7 @@ public class LootDropper : MonoBehaviour
 
     private void Awake()
     {
-        _health = GetComponent<Health>();
+        _health = transform.parent.GetComponentInChildren<Health>();
     }
 
     private void OnEnable()
@@ -24,30 +23,32 @@ public class LootDropper : MonoBehaviour
     {
         foreach (Item item in _dropTable._items)
         {
-            GameObject drop = Instantiate(item._prefab, transform.position, Quaternion.identity);
-            drop.name = item._name;
-
-            SpriteRenderer spriteRenderer = drop.GetComponentInChildren<SpriteRenderer>();
-            spriteRenderer.sprite = item._sprite;
-
-
-            ItemPickupable itemPickup = drop.GetComponent<ItemPickupable>();
-            itemPickup._item = item;
-
-            switch (item.name)
-            {
-                case "Meat":
-                    item._heldItemId = HeldItemId.Meat;
-                    break;
-            }
-
-            Rigidbody2D rigidBody2D = drop.GetComponent<Rigidbody2D>();
-
-            rigidBody2D.linearVelocity = Vector2.zero;
-
-            rigidBody2D.AddForce(Random.insideUnitCircle.normalized * 3f, ForceMode2D.Impulse);
-
-            
+            SpawnDrop(item);
         }
+    }
+
+    private void SpawnDrop(Item item)
+    {
+        GameObject drop = Instantiate(
+            item._prefab,
+            transform.position,
+            Quaternion.identity
+        );
+
+        ConfigureDrop(drop, item);
+    }
+
+    private void ConfigureDrop(GameObject drop, Item item)
+    {
+        drop.name = item._name;
+
+        drop.GetComponentInChildren<SpriteRenderer>().sprite = item._sprite;
+
+        drop.GetComponent<ItemPickupInfo>()._item = item;
+
+        Rigidbody2D rb = drop.GetComponent<Rigidbody2D>();
+
+        rb.linearVelocity = Vector2.zero;
+        rb.AddForce(Random.insideUnitCircle.normalized * 3f, ForceMode2D.Impulse);
     }
 }

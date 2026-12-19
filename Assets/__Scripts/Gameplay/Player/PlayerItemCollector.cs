@@ -1,23 +1,15 @@
 using System.Collections;
-using System.Collections.Generic;
-using System.Drawing;
 using UnityEngine;
 using UnityEngine.InputSystem;
-using Color = UnityEngine.Color;
 
 public class ItemCollector : MonoBehaviour
 {
-    private Collider2D _collider2D;
     [SerializeField] private PlayerInventory _playerInventory;
-
     public PlayerInventory PlayerInventory => _playerInventory;
+    private ItemPickupInfo _nearbyPickup;
 
-    private ItemPickupable _nearbyPickup;
-
-    private void Awake()
-    {
-        _collider2D = GetComponent<Collider2D>();   
-    }
+    [SerializeField] private float _followSpeed = 3f; 
+    [SerializeField] private float _collectDistance = 0.15f;
 
     public bool GrabItem(Item item)
     {
@@ -25,8 +17,6 @@ public class ItemCollector : MonoBehaviour
             return false;
 
         bool added = _playerInventory.AddItem(item);
-     
-
         return added;
     }
 
@@ -40,61 +30,60 @@ public class ItemCollector : MonoBehaviour
         {
             _nearbyPickup = null;
             _playerInventory._selectedItem = item;
-            StartCoroutine(CleanUpCoroutine(pickupObject));
+           
+            StartCoroutine(MoveItemTowardsAndCleanUpCoroutine(pickupObject));
         }
     }
 
     private void OnTriggerEnter2D(Collider2D other)
     {
-        ItemPickupable itemPickupable = other.GetComponent<ItemPickupable>();
-        if (itemPickupable)
-        {
+
+        ItemPickupInfo itemPickupable = other.GetComponent<ItemPickupInfo>();
+
+
+        if (itemPickupable != null)
             _nearbyPickup = itemPickupable;
-        }
     }
 
     private void OnTriggerExit2D(Collider2D other)
     {
-        ItemPickupable itemPickupable = other.GetComponent<ItemPickupable>();
+        ItemPickupInfo itemPickupable = other.GetComponent<ItemPickupInfo>();
         if (itemPickupable)
         {
             if (_nearbyPickup == itemPickupable)
             {
                 _nearbyPickup = null;
             }
-        }
-        
+        }   
     }
 
-    public IEnumerator CleanUpCoroutine(GameObject droppedItem)
+    private IEnumerator MoveItemTowardsAndCleanUpCoroutine(GameObject item)
     {
-        if (droppedItem == null) yield break;
-
-        SpriteRenderer spriteRenderer = droppedItem.GetComponentInChildren<SpriteRenderer>();
-        if (spriteRenderer == null)
+        SpriteRenderer spriteRenderer = item.GetComponent<SpriteRenderer>();
+        Transform itemTransform = item.transform;
+        float startDistance = Mathf.Max(Vector2.Distance(itemTransform.position, transform.position), 0.0001f);
+        while (item != null)
         {
-            Destroy(droppedItem);
-            yield break;
-        }
+            float currentDistance = Vector2.Distance(itemTransform.position, transform.position);
+            if (currentDistance <= _collectDistance)
+                break;
 
-        Color color = spriteRenderer.color;
-        float startAlpha = color.a;
-        float elapsedTime = 0f;
+            float t = 1f - Mathf.Exp(-_followSpeed * Time.deltaTime);
+            itemTransform.position = Vector3.Lerp(itemTransform.position, transform.position, t);
 
-        while (elapsedTime < 1f)
-        {
-            elapsedTime += Time.deltaTime;
-            color.a = Mathf.Lerp(startAlpha, 0f, elapsedTime / 1f);
-            spriteRenderer.color = color;
+            if (spriteRenderer != null)
+            {
+                Color color = spriteRenderer.color;
+                color.a = Mathf.Clamp01(currentDistance / startDistance);
+                spriteRenderer.color = color;
+            }
 
             yield return null;
         }
 
-        yield return new WaitForSeconds(0.2f);
-
-        if (droppedItem)
+        if (item != null)
         {
-            Destroy(droppedItem);
+            Destroy(item);
         }
     }
 }

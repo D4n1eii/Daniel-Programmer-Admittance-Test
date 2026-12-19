@@ -7,7 +7,8 @@ namespace PixelRPG.Gameplay.Mobs {
     {
         Circle,
         Box,
-        Capsule
+        Capsule,
+        Polygon
     }
     public abstract class RangeContainer : MonoBehaviour
     {
@@ -18,8 +19,10 @@ namespace PixelRPG.Gameplay.Mobs {
         protected Collider2D _collider;
         #endregion
 
-        private float _size; // 0 = leave the size alone
+        protected float _size;
+
         public float Size => _size;
+
 
         public void SetSize(float size)
         {
@@ -51,6 +54,18 @@ namespace PixelRPG.Gameplay.Mobs {
             {
                 case Shape.Circle:
                     _collider = gameObject.AddComponent<CircleCollider2D>();
+                    break;
+
+                case Shape.Box:
+                    _collider = gameObject.AddComponent<BoxCollider2D>();
+                    break;
+
+                case Shape.Capsule:
+                    _collider = gameObject.AddComponent<CapsuleCollider2D>();
+                    break;
+
+                case Shape.Polygon:
+                    _collider = gameObject.AddComponent<PolygonCollider2D>();
                     break;
             }
             _collider.isTrigger = false;

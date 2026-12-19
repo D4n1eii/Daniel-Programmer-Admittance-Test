@@ -3,14 +3,10 @@ using UnityEngine;
 
 public class AgroRange : RangeContainer
 {
-    #region Private Fields
-    private float _size = 2f;
-    #endregion
 
 
-    #region Properties
-    public float Size { get; set; }
-    #endregion
+
+
 
     #region Messages
     protected override void Start()
@@ -31,6 +27,11 @@ public class AgroRange : RangeContainer
         if (_collider is CircleCollider2D circle)
         {
             circle.radius = _size;
+        }
+
+        if (_collider is BoxCollider2D box)
+        {
+            box.size = new Vector2(_size, _size);
         }
     }
     #endregion

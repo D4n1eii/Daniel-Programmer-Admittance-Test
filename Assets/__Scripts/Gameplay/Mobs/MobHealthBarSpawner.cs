@@ -12,11 +12,10 @@ namespace PixelRPG.UI.Mobs.Healthbar
 
         private void Start()
         {
-
             if (!_isDamageable || _healthBarPrefab == null) return;
 
-            _spawnedBar = Instantiate(_healthBarPrefab, transform);
-            _spawnedBar.Initialize(transform, _isDamageable);
+            _spawnedBar = Instantiate(_healthBarPrefab, transform.parent.transform);
+            _spawnedBar.Initialize(transform.parent.transform, _isDamageable);
 
         }
 
