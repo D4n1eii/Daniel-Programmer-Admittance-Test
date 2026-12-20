@@ -13,7 +13,7 @@ TagManager:
   - UI
   - Player
   - WorldObjects
-  - 
+  - PopUps
   - 
   - 
   - 
@@ -40,6 +40,9 @@ TagManager:
   m_SortingLayers:
   - name: Default
     uniqueID: 0
+    locked: 0
+  - name: PopUps
+    uniqueID: 2482203133
     locked: 0
   - name: Foliage
     uniqueID: 2479155473

@@ -31,6 +31,8 @@ public class PlayerAttack : MonoBehaviour
     {
         Player player = GetComponentInParent<Player>();
         _playerToolRange = player.GetComponentInChildren<PlayerToolRange>(true);
+        if (_playerToolRange == null)
+            Debug.LogError("PlayerAttack: PlayerToolRange is null!");
     }
 
     private void OnEnable()

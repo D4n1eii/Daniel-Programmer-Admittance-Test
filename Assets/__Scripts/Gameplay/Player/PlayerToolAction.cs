@@ -45,17 +45,13 @@ public class PlayerToolAction : MonoBehaviour
             tool => tool.ToolType == _toolSelector.EquippedTool
         );
 
-
         if (behaviour == null) return;
 
-        Debug.Log(_toolSelector.EquippedTool.ToString());
         _canUseTool = false;
-        Debug.Log(behaviour.name);
         ToolUseStarted?.Invoke();
 
         behaviour.Use();
 
-        Debug.Log("USED!");
         _toolCooldown.StartTimer(PlayerStats.AttackCooldown);
     }
 

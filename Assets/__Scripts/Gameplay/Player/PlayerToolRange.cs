@@ -18,17 +18,17 @@ public class PlayerToolRange : RangeContainer
             transform.position,
             Size
         );
-
-        Debug.Log($"Detected colliders: {colliders.Length}");
+        foreach(Collider2D coll in colliders)
+        {
+            Debug.Log(coll.name);
+        }
 
         List<T> targets = new List<T>();
 
         foreach (Collider2D collider in colliders)
         {
-            Debug.Log($"Detected: {collider.name} | Layer: {LayerMask.LayerToName(collider.gameObject.layer)}");
 
             T target = collider.GetComponent<T>();
-
             if (target != null)
                 targets.Add(target);
         }
@@ -36,9 +36,5 @@ public class PlayerToolRange : RangeContainer
         return targets.ToArray();
     }
 
-    private void OnDrawGizmos()
-    {
-        Gizmos.color = UnityEngine.Color.green;
-        Gizmos.DrawWireSphere(transform.position, Size);
-    }
+
 }

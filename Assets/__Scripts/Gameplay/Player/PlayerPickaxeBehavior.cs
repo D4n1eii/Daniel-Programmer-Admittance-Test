@@ -1,7 +1,7 @@
 using PixelRPG.Gameplay.Player.Tool;
 using UnityEngine;
 
-public class PlayerPickaxeAction : PlayerToolBehaviour
+public class PlayerPickaxeBehavior : PlayerToolBehaviour
 {
     public override ToolType ToolType => ToolType.Pickaxe;
 
