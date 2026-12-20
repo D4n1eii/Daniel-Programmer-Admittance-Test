@@ -47,7 +47,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Health
   _max: 100
-  _isDead: 0
+  current: 0
 --- !u!114 &3391308505300094425
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -209,7 +209,7 @@ PrefabInstance:
       objectReference: {fileID: -6879290243380990860, guid: 26a27d2f7e3aa664fb36779ceed632f9, type: 3}
     - target: {fileID: 4203038088156523088, guid: e758e8d0f5efddc4384f1f7577953160, type: 3}
       propertyPath: m_SortingLayer
-      value: 2
+      value: 3
       objectReference: {fileID: 0}
     - target: {fileID: 4203038088156523088, guid: e758e8d0f5efddc4384f1f7577953160, type: 3}
       propertyPath: m_SortingLayerID

@@ -29,20 +29,40 @@ namespace PixelRPG.Gameplay.Player.Tool
         private PlayerAttack _playerAttack;
         public ToolType EquippedTool => (ToolType)_equippedTool;
 
-        private void Awake() 
+        private void Awake()
         {
             _toolAction = GetComponent<PlayerToolAction>();
-            _playerAttack = transform.parent.gameObject.GetComponentInChildren<PlayerAttack>();
+            _playerAttack = transform.parent.GetComponentInChildren<PlayerAttack>();
 
+            if (_toolAction == null)
+                Debug.LogError("PlayerToolSelector: PlayerToolAction not found!");
+
+            if (_playerAttack == null)
+                Debug.LogError("PlayerToolSelector: PlayerAttack not found!");
         }
         #endregion
         public void SelectTool(InputAction.CallbackContext context)
         {
+            Debug.Log("SelectTool entered");
+
+            if (_toolAction.IsBusy || _playerAttack.IsBusy)
+                return;
+
+            Debug.Log("Passed busy check");
+
+            if (!context.performed)
+                return;
+
+            Debug.Log("Context performed");
+
+
             if (_toolAction.IsBusy || _playerAttack.IsBusy)
                 return;
             if (!context.performed)
                 return;
             int selectedTool = int.Parse(context.control.name);
+            Debug.Log("Selected tool: " + selectedTool);
+
             if (_equippedTool == selectedTool)
             {
                 _equippedTool = 0;

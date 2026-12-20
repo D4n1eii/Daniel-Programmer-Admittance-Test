@@ -18,8 +18,6 @@ public abstract class PlayerToolBehaviour : MonoBehaviour
         PlayerToolRangeSpawner spawner =
             player.GetComponentInChildren<PlayerToolRangeSpawner>(true);
 
-   
-
         _toolRange = spawner.SpawnedRange;
     }
 }

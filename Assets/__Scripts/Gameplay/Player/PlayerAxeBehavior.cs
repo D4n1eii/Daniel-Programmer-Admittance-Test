@@ -1,7 +1,7 @@
 using PixelRPG.Gameplay.Player.Tool;
 using UnityEngine;
 
-public class PlayerAxeAction : PlayerToolBehaviour
+public class PlayerAxeBehavior : PlayerToolBehaviour
 {
     public override ToolType ToolType => ToolType.Axe;
 
@@ -13,11 +13,9 @@ public class PlayerAxeAction : PlayerToolBehaviour
 
     public override void Use()
     {
-        Debug.Log("AXE CALLED");
         foreach (IChoppable target in _toolRange.GetTargets<IChoppable>())
         {
-            Debug.Log("TARGET"+target);
             target.Chop(50);
-        }
+        }   
     }
 }
