@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 8398432019131348525}
   - component: {fileID: 1930484917462317752}
   - component: {fileID: 8704395126637682261}
-  m_Layer: 0
+  m_Layer: 7
   m_Name: Health
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -46,7 +46,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Health
   _max: 100
-  _isDead: 0
+  _current: 0
 --- !u!114 &8704395126637682261
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -107,6 +107,14 @@ PrefabInstance:
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2378814485714139464, guid: e758e8d0f5efddc4384f1f7577953160, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 4159620707270447428, guid: e758e8d0f5efddc4384f1f7577953160, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
     - target: {fileID: 4203038088156523088, guid: e758e8d0f5efddc4384f1f7577953160, type: 3}
       propertyPath: m_Sprite
       value: 
@@ -122,6 +130,14 @@ PrefabInstance:
     - target: {fileID: 7058567091622246831, guid: e758e8d0f5efddc4384f1f7577953160, type: 3}
       propertyPath: m_Name
       value: Monk
+      objectReference: {fileID: 0}
+    - target: {fileID: 7058567091622246831, guid: e758e8d0f5efddc4384f1f7577953160, type: 3}
+      propertyPath: m_Layer
+      value: 7
+      objectReference: {fileID: 0}
+    - target: {fileID: 7058567091622246831, guid: e758e8d0f5efddc4384f1f7577953160, type: 3}
+      propertyPath: m_IsActive
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 7761208103486031615, guid: e758e8d0f5efddc4384f1f7577953160, type: 3}
       propertyPath: m_Controller

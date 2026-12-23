@@ -13,9 +13,11 @@ public class PlayerAxeBehavior : PlayerToolBehaviour
 
     public override void Use()
     {
-        foreach (IChoppable target in _toolRange.GetTargets<IChoppable>())
+        IChoppable[] targets = _toolRange.GetTargets<IChoppable>();
+
+        foreach (IChoppable target in targets)
         {
             target.Chop(50);
-        }   
+        }
     }
 }

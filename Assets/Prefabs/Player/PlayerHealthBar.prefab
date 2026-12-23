@@ -484,8 +484,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 2b851d216e04bf84095cf31cb2dbf593, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PixelRPG.Gameplay.Player.PlayerHealthBar
-  _currentHealth: 1
   _lerpSpeed: 0.01
+  _healthSlider: {fileID: 6728959623292754592}
+  _easeHealthSlider: {fileID: 6728959623292754592}
 --- !u!1 &9179116039258775991
 GameObject:
   m_ObjectHideFlags: 0

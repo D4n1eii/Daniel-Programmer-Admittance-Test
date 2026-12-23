@@ -7,15 +7,6 @@ public class SpriteFlipper : MonoBehaviour
     [SerializeField] private CharacterMovement _characterMovement;
     [SerializeField] private SpriteRenderer _spriteRenderer;
 
-    private void Awake()
-    {
-        if (_characterMovement == null)
-            _characterMovement = GetComponentInParent<CharacterMovement>();
-
-        if (_spriteRenderer == null)
-            _spriteRenderer = GetComponentInChildren<SpriteRenderer>();
-    }
-
     private void OnEnable()
     {
         if (_characterMovement != null)

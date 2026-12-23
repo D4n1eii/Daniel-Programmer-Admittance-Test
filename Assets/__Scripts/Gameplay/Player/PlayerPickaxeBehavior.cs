@@ -13,7 +13,9 @@ public class PlayerPickaxeBehavior : PlayerToolBehaviour
 
     public override void Use()
     {
-        foreach (IMineable target in _toolRange.GetTargets<IMineable>())
+
+        IMineable[] targets = _toolRange.GetTargets<IMineable>();
+        foreach (IMineable target in targets)
         {
             target.Mine(50);
         }

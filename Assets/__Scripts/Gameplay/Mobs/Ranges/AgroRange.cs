@@ -3,11 +3,6 @@ using UnityEngine;
 
 public class AgroRange : RangeContainer
 {
-
-
-
-
-
     #region Messages
     protected override void Start()
     {

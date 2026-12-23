@@ -1,7 +1,9 @@
 using PixelRPG.Animation;
 using PixelRPG.Gameplay.Movement;
 using UnityEngine;
+[RequireComponent(typeof(Animator))]
 
+[RequireComponent(typeof(Timer))]
 public class ObjectAnimationController : MonoBehaviour
 {
     protected Timer _timer;

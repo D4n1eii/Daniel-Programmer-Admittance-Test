@@ -1,21 +1,12 @@
 using UnityEngine;
 
-public class GoblinAttack : GenericAttack
+public class GoblinAttack : GenericAttack<GoblinAttackRange>
 {
 
+    [SerializeField] private float _damage;
 
-    protected override void Start()
+    public override void Attack()
     {
-        base.Start();
-    }
-
-    void Update()
-    {
-        base.Start();   
-    }
-
-    protected override void Attack()
-    {
-        throw new System.NotImplementedException();
+        base.Attack();
     }
 }

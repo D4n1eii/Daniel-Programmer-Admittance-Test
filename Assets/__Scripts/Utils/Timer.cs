@@ -30,4 +30,10 @@ public class Timer : MonoBehaviour
             TimerEnd?.Invoke();
         }
     }
+
+    public void StopTimer()
+    {
+        _isRunning = false;
+        _remainingTime = 0f;
+    }
 }

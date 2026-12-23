@@ -4,7 +4,9 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
+[RequireComponent(typeof(Timer))]
 
+[RequireComponent(typeof(PlayerToolSelector))]
 public class PlayerToolAction : MonoBehaviour
 {
     private Timer _toolCooldown;
@@ -38,6 +40,7 @@ public class PlayerToolAction : MonoBehaviour
 
     public void UseTool(InputAction.CallbackContext context)
     {
+
         if (!context.performed || !_canUseTool) return;
 
         PlayerToolBehaviour behaviour = Array.Find(

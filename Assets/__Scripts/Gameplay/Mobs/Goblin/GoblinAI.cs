@@ -1,82 +1,64 @@
-using PixelRPG.Gameplay.Movement.Mobs.Sheep;
-using System;
+using PixelRPG.Gameplay.Mobs;
+using PixelRPG.Gameplay.Mobs.Sheep;
+using PixelRPG.Gameplay.Mobs.Sheep.AI;
+using PixelRPG.Gameplay.Player;
+using Unity.VisualScripting;
 using UnityEngine;
-using Random = UnityEngine.Random;
+using GoblinState = MobStates.Goblin;
 
-namespace PixelRPG.Gameplay.Mobs.Sheep.AI
+public class GoblinAI : GenericMobAI<MobStates.Goblin>
 {
-    public class GoblinAI : MonoBehaviour
+    private WanderBehaviour _wanderingBehaviour;
+    private IdleBehaviour _idleBehaviour;
+
+    protected override void Start()
     {
-        #region Private Fields
-        private GoblinMovement _goblinMovement;
+        SetActiveBehavior(_idleBehaviour);
+    }
+    protected override void Awake()
+    {
+        base.Awake();
+
+        _wanderingBehaviour = GetBehaviour<WanderBehaviour>();
+        _idleBehaviour = GetBehaviour<IdleBehaviour>();
+    }
+    protected override void OnEnable()
+    {
+        base.OnEnable();
+        _wanderingBehaviour.WanderCompleted += HandleWanderCompleted;
+        _idleBehaviour.IdleCompleted += HandleIdleCompleted;
+    }
+
+    protected override void OnDisable()
+    {
+        base.OnDisable();
+        _wanderingBehaviour.WanderCompleted -= HandleWanderCompleted;
+        _idleBehaviour.IdleCompleted -= HandleIdleCompleted;
+    }
+    private void HandleWanderCompleted()
+    {
+        SetActiveBehavior(_idleBehaviour);
+    }
+
+    protected override void HandleIdleCompleted()
+    {
+        SetActiveBehavior(_wanderingBehaviour);
+    }
 
 
+    protected override void SetActiveBehavior(IBehaviour target)
+    {
+        base.SetActiveBehavior(target);
 
-        private Timer _timer;
-
-
-
-
-
-
-
-        #endregion
-
-
-
-        #region Messages
-        private void Awake()
+        switch (target)
         {
-            _goblinMovement = GetComponent<GoblinMovement>();
-            _timer = GetComponent<Timer>();
+            case WanderBehaviour:
+                NotifyBehaviorStateChanged(GoblinState.Wandering);
+                break;
+
+            case IdleBehaviour:
+                NotifyBehaviorStateChanged(GoblinState.Idle);
+                break;
         }
-
-        private void Start()
-        {
-            _timer.StartTimer(2f);
-        }
-
-        private void OnEnable()
-        {
-            _timer.TimerEnd += StartWandering;
-        }
-
-        private void OnDisable()
-        {
-            _timer.TimerEnd -= StartWandering;
-        }
-
-
-        #endregion
-
-        #region Behaviour Methods
-
-
-
-        private void StartWandering()
-        {
-
-            Vector2 direction = Random.insideUnitCircle.normalized;
-
-            if (direction.sqrMagnitude < 0.001f)
-                direction = Vector2.right;
-
-            _goblinMovement.Move(direction);
-
-            _timer.StartTimer(Random.Range(2, 3f));
-            _timer.TimerEnd -= StartWandering;
-            _timer.TimerEnd += StopWandering;
-        }
-
-        private void StopWandering()
-        {
-            _goblinMovement.Move(Vector2.zero);
-
-            _timer.StartTimer(Random.Range(2f, 3f));
-            _timer.TimerEnd -= StopWandering;
-            _timer.TimerEnd += StartWandering;
-        }
-        
-        #endregion
     }
 }

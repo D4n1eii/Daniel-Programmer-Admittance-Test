@@ -1,23 +1,23 @@
 using PixelRPG.Animation;
-using PixelRPG.Gameplay.Mobs.Sheep.AI;
-using UnityEngine;
+using PixelRPG.Animation.Mobs;
+using GoblinState = MobStates.Goblin;
 
-public class GoblinAnimationController : MoveableObjectAnimationController
+public class GoblinAnimationController : GenericMobAnimationController<GoblinAI, GoblinState>
 {
-
-    private GoblinAI _goblinAI;
-
-    protected override void Awake()
+    protected override void HandleBehaviorStateChanged(GoblinState state)
     {
-        Debug.Log("GoblinAnimationController Awake");
+        if (_animator == null)
+            return;
 
-        base.Awake();
+        switch (state)
+        {
+            case GoblinState.Idle:
+                _animator.SetBool(AnimatorHashes.Enemy.IsMoving, false);
+                break;
 
-        _goblinAI = transform.parent.GetComponent<GoblinAI>();
+            case GoblinState.Wandering:
+                _animator.SetBool(AnimatorHashes.Enemy.IsMoving, true);
+                break;
+        }
     }
-
-
-
-
-}
-
+} 
