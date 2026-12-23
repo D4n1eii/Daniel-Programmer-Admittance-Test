@@ -44,6 +44,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 86a5a68a3deb5c242b2d27313846a1b3, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerToolRangeSpawner
+  _agroRadius: 5
   _toolSize: 0.5
 --- !u!1 &2491928461173534994
 GameObject:
@@ -79,6 +80,7 @@ Transform:
   m_Children:
   - {fileID: 4143224026148830773}
   - {fileID: 3473322688575210810}
+  - {fileID: 5833787660529821570}
   m_Father: {fileID: 1096233950740986701}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &51241114414002490
@@ -96,6 +98,7 @@ MonoBehaviour:
   _toolBehaviours:
   - {fileID: 71657376412011634}
   - {fileID: 7798600144885862618}
+  - {fileID: 8960916814259456571}
 --- !u!114 &1529960535217178819
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -168,6 +171,10 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a7ba447e05820674c91e7ce83ca9a945, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerAttack
+  _damageableLayers:
+    serializedVersion: 2
+    m_Bits: 128
+  _toolSelector: {fileID: 1529960535217178819}
 --- !u!114 &5074348885755484514
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -195,6 +202,7 @@ GameObject:
   - component: {fileID: 2316950714894383297}
   - component: {fileID: 4452555345711337696}
   - component: {fileID: 3079010732462607897}
+  - component: {fileID: 7146222356491623753}
   m_Layer: 6
   m_Name: Visuals
   m_TagString: Untagged
@@ -229,8 +237,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 295a3b872bf992b4185e13ca1f0fbde4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SpriteFlipper
-  _characterMovement: {fileID: 0}
-  _spriteRenderer: {fileID: 0}
+  _characterMovement: {fileID: 4454928256842315905}
+  _spriteRenderer: {fileID: 2316950714894383297}
 --- !u!212 &2316950714894383297
 SpriteRenderer:
   serializedVersion: 3
@@ -325,7 +333,66 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: d10445a9384cc9844b2669d215ae4340, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PixelRPG.Animation.Player.PlayerAnimationController
+  _characterMovement: {fileID: 4454928256842315905}
   _playerInventory: {fileID: 11400000, guid: 3aec70b61efcf8c48acc378a4fe43b9e, type: 2}
+--- !u!114 &7146222356491623753
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2836276660549123764}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1e761d0f0d6b016498463fcc12f779a0, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Timer
+  _remainingTime: 0
+  _isRunning: 0
+--- !u!1 &3090836660542121352
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5833787660529821570}
+  - component: {fileID: 8960916814259456571}
+  m_Layer: 6
+  m_Name: HammerTool
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5833787660529821570
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3090836660542121352}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 2437643705993788979}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &8960916814259456571
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3090836660542121352}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a81e4e17579ad814c8f93e2282dc72d6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::PlayerHammerBehavior
 --- !u!1 &4896874688868836784
 GameObject:
   m_ObjectHideFlags: 0
@@ -365,6 +432,7 @@ Transform:
   - {fileID: 9205884271435851057}
   - {fileID: 4840386997992053772}
   - {fileID: 5346688512812229216}
+  - {fileID: 5065321371632630611}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!50 &3616478826882248390
@@ -422,7 +490,7 @@ MonoBehaviour:
   - m_PersistentCalls:
       m_Calls:
       - m_Target: {fileID: 4454928256842315905}
-        m_TargetAssemblyTypeName: PixelRPG.Gameplay.Player.PlayerMovement, Assembly-CSharp
+        m_TargetAssemblyTypeName: PixelRPG.Gameplay.Movement.Player.PlayerMovement, Assembly-CSharp
         m_MethodName: Move
         m_Mode: 0
         m_Arguments:
@@ -747,3 +815,62 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fc65ee2db19c3404d9db0dfecdeb6d61, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerAxeAction
+--- !u!1 &7601553123007667472
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 5065321371632630611}
+  - component: {fileID: 6710182876499085288}
+  - component: {fileID: 3487022328506421481}
+  m_Layer: 7
+  m_Name: Health
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &5065321371632630611
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7601553123007667472}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1096233950740986701}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &6710182876499085288
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7601553123007667472}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9d44a7918d762504c8e00437887874ea, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Health
+  _max: 100
+--- !u!114 &3487022328506421481
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7601553123007667472}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8658108bf8d960d4691b68bff5dc76ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::HitFeedback
+  _effectCoordinator: {fileID: 0}

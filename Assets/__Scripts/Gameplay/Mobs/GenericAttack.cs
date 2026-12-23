@@ -4,8 +4,12 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-public abstract class GenericAttack : MonoBehaviour
+[RequireComponent(typeof(Timer))]
+public abstract class GenericAttack<TRange> : MonoBehaviour where TRange : RangeContainer
 {
+
+    [SerializeField] protected LayerMask _damageableLayers;
+
     public event Action AttackStarted;
     public event Action AttackEnded;
 
@@ -13,39 +17,63 @@ public abstract class GenericAttack : MonoBehaviour
 
     protected bool _canAttack = true;
 
-    protected RangeContainer _attackRange;
+    protected TRange _attackRange;
 
     public bool IsBusy => !_canAttack;
 
 
-    protected void Awake()
+
+    protected virtual void Awake()
     {
         _attackCooldown = GetComponent<Timer>();
+        
+
     }
 
     protected virtual void Start()
     {
-        GameObject root = transform.root.gameObject;
-        _attackRange = root.GetComponentInChildren<RangeContainer>(true);
-        if (_attackRange == null)
-            Debug.LogError("Range is null");
+        _attackRange = transform.root.GetComponentInChildren<TRange>(true);
+
     }
 
-    private void OnEnable()
+    protected virtual void OnEnable()
     {
         _attackCooldown.TimerEnd += OnAttackCooldown;
     }
-    private void OnDisable()
+    protected virtual void OnDisable()
     {
         _attackCooldown.TimerEnd -= OnAttackCooldown;
     }
 
-    private void OnAttackCooldown()
+    protected virtual void OnAttackCooldown()
     {
         _canAttack = true;
         AttackEnded?.Invoke();
     }
 
-    protected abstract void Attack();
-    
+
+
+    public virtual void Attack()
+    {
+        if (!_canAttack) return;
+        _attackCooldown.StartTimer(PlayerStats.AttackCooldown);
+        _canAttack = false;
+        AttackStarted?.Invoke();
+
+        HashSet<IDamageable> alreadyHit = new HashSet<IDamageable>();
+        IDamageable[] targets = _attackRange.GetTargets<IDamageable>(_damageableLayers);
+
+        for (int i = 0; i < targets.Length; i++)
+        {
+            IDamageable target = targets[i];
+            if (target == null || !alreadyHit.Add(target)) continue;
+
+            Vector2 direction = target is Component comp
+                ? ((Vector2)(comp.transform.position - transform.position)).normalized
+                : Vector2.zero;
+
+            target.TakeDamage(PlayerStats.AttackDamage, direction);
+        }
+    }
+
 }

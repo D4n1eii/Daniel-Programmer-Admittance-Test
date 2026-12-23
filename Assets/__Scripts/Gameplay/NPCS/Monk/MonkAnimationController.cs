@@ -1,16 +1,26 @@
 using UnityEngine;
+using MonkState = MobStates.Monk;
 namespace PixelRPG.Animation.Mobs.Sheep
 {
 
-    public class MonkAnimationController : MoveableObjectAnimationController
+    public class MonkAnimationController : GenericMobAnimationController<MonkAI,MonkState>
     {
 
-        private MonkAI _monkAI;
-
-        protected override void Awake()
+        protected override void HandleBehaviorStateChanged(MonkState state)
         {
-            base.Awake();
-            _monkAI = transform.parent.GetComponent<MonkAI>();
+            if (_animator == null)
+                return;
+
+            switch (state)
+            {
+                case MonkState.Idle:
+                    _animator.SetBool(AnimatorHashes.Enemy.IsMoving, false);
+                    break;
+
+                case MonkState.Wandering:
+                    _animator.SetBool(AnimatorHashes.Enemy.IsMoving, true);
+                    break;
+            }
         }
 
 

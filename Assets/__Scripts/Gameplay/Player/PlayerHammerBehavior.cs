@@ -11,11 +11,13 @@ public class PlayerHammerBehavior : PlayerToolBehaviour
         Initialize();
     }
 
-    public override void Use()  
+    public override void Use()
     {
-        foreach (IHammerable target in _toolRange.GetTargets<IHammerable>())
+
+        IHammerable[] targets = _toolRange.GetTargets<IHammerable>();
+        foreach (IHammerable target in targets)
         {
-            target.Hammer(25);
+            target.Hammer(50);
         }
     }
 }

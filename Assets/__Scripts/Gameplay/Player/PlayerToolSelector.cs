@@ -13,6 +13,7 @@ namespace PixelRPG.Gameplay.Player.Tool
         Hammer = 3,
         Knife = 4
     }
+    [RequireComponent(typeof(PlayerToolAction))]
     public class PlayerToolSelector : MonoBehaviour
     {
         #region Private Serializable Fields
@@ -26,13 +27,12 @@ namespace PixelRPG.Gameplay.Player.Tool
         #region Events
         public static event Action<int> OnToolEquip;
         public static event Action OnToolUnEquip;
-        private PlayerAttack _playerAttack;
+        [SerializeField] private PlayerAttack _playerAttack;
         public ToolType EquippedTool => (ToolType)_equippedTool;
 
         private void Awake()
         {
             _toolAction = GetComponent<PlayerToolAction>();
-            _playerAttack = transform.parent.GetComponentInChildren<PlayerAttack>();
 
             if (_toolAction == null)
                 Debug.LogError("PlayerToolSelector: PlayerToolAction not found!");
@@ -43,17 +43,14 @@ namespace PixelRPG.Gameplay.Player.Tool
         #endregion
         public void SelectTool(InputAction.CallbackContext context)
         {
-            Debug.Log("SelectTool entered");
 
             if (_toolAction.IsBusy || _playerAttack.IsBusy)
                 return;
 
-            Debug.Log("Passed busy check");
 
             if (!context.performed)
                 return;
 
-            Debug.Log("Context performed");
 
 
             if (_toolAction.IsBusy || _playerAttack.IsBusy)
@@ -61,7 +58,6 @@ namespace PixelRPG.Gameplay.Player.Tool
             if (!context.performed)
                 return;
             int selectedTool = int.Parse(context.control.name);
-            Debug.Log("Selected tool: " + selectedTool);
 
             if (_equippedTool == selectedTool)
             {

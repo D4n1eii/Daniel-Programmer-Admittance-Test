@@ -8,8 +8,8 @@ namespace PixelRPG.Animation.Player {
     public class PlayerAnimationController : MoveableObjectAnimationController
     {
         #region Private Fields
-        private PlayerToolAction _playerToolAction;
-        private PlayerAttack _playerAttack;
+        [SerializeField] private PlayerToolAction _playerToolAction;
+        [SerializeField] private PlayerAttack _playerAttack;
 
         [SerializeField] private PlayerInventory _playerInventory;
 
@@ -19,8 +19,6 @@ namespace PixelRPG.Animation.Player {
         protected override void Awake()
         {
             base.Awake();
-            _playerToolAction = transform.parent.gameObject.GetComponentInChildren<PlayerToolAction>();
-            _playerAttack = transform.parent.gameObject.GetComponentInChildren<PlayerAttack>();
         }
         protected override void OnEnable()
         {

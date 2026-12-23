@@ -8,16 +8,11 @@ namespace PixelRPG.Animation
 
         #region Protected Fields
 
-        protected CharacterMovement _characterMovement;
+        [SerializeField] protected CharacterMovement _characterMovement;
 
         protected override void Awake()
         {
             base.Awake();
-            if (_characterMovement == null)
-                _characterMovement = GetComponent<CharacterMovement>();
-
-            _characterMovement = GetComponentInParent<CharacterMovement>();
-
         }
 
         protected virtual void OnEnable()

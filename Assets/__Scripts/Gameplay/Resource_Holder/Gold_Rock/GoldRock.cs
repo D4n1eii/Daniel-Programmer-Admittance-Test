@@ -3,15 +3,16 @@ using UnityEngine;
 
 public class GoldRock : MonoBehaviour, IMineable
 {
-    private Health _health;
+    [SerializeField] private ResourceHealth _goldResourceHealth;
 
-    private void Awake()
-    {
-        _health = GetComponentInChildren<Health>();
-    }
+    public event Action Depleted;
+
 
     public void Mine(float damage)
     {
-        _health.TakeDamage(damage);
+        if (_goldResourceHealth == null) return;
+        _goldResourceHealth.ApplyWear(damage);
     }
+
+
 }

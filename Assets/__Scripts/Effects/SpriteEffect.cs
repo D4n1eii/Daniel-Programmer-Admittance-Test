@@ -1,7 +1,7 @@
 using System.Collections;
 using UnityEngine;
 
-public abstract class SpriteEffect : MonoBehaviour
+public abstract class SpriteEffect : MonoBehaviour , IEffect
 {
     [SerializeField] protected SpriteRenderer _targetRenderer;
 
@@ -11,15 +11,10 @@ public abstract class SpriteEffect : MonoBehaviour
 
     protected virtual void Awake()
     {
-        if (_targetRenderer == null)
-        {
-            _targetRenderer = GetComponentInParent<SpriteRenderer>();
-        }
-
         ShaderGUIText = Shader.Find("GUI/Text Shader");
         ShaderSpritesDefault = Shader.Find("Sprites/Default");
     }
 
 
-    public virtual void Trigger() { }
+    public abstract void Trigger();
 }

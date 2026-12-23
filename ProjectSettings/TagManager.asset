@@ -8,11 +8,11 @@ TagManager:
   - Default
   - TransparentFX
   - Ignore Raycast
-  - 
+  - World Objects
   - Water
   - UI
   - Player
-  - WorldObjects
+  - Mobs
   - PopUps
   - 
   - 

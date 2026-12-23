@@ -16,21 +16,14 @@ namespace PixelRPG.UI
 
 
         #region Protected Fields
-        protected Slider _healthSlider;
-        protected Slider _easeHealthSlider;
+        [SerializeField] protected Slider _healthSlider;
+        [SerializeField]  protected Slider _easeHealthSlider;
 
         private Health _health;
         #endregion
 
 
         #region Messages
-        protected virtual void Awake()
-        {
-            Slider[] sliders = GetComponentsInChildren<Slider>(true);
-
-            _easeHealthSlider = sliders[0];
-            _healthSlider = sliders[1];
-        }
 
         private void Update()
         {

@@ -1,59 +1,99 @@
-using PixelRPG.Gameplay.Movement;
 using System.Collections;
 using UnityEngine;
 
 public class WorldObjectDestructor : MonoBehaviour
 {
-    [SerializeField] protected float _destroyDelay = 1f;
+    [Header("Optional explicit source (ResourceHealth, Health, or any IDepletable)")]
+    [SerializeField] private MonoBehaviour _depletableSource;
 
-    protected Health _health;
-    protected SpriteRenderer _spriteRenderer;
+    [Header("Cleanup Settings")]
+    [SerializeField] protected Collider2D _collider;
+    [SerializeField] protected SpriteRenderer _spriteRenderer;
+    [SerializeField] protected float _destroyDelay = 0.5f;
+    [SerializeField] protected float _flashHoldDuration = 0.1f;
+    [Header("Optional Effects")]
+    [SerializeField] protected EffectCoordinator _effects;
 
-    protected Animator _animator;
 
-    private Collider2D _collider;
-
-
-
+    protected IDepletable _depletable;
+    protected bool _isCleaningUp;
 
     protected virtual void Awake()
     {
-        _health = GetComponentInChildren<Health>();
-        _spriteRenderer = GetComponentInChildren<SpriteRenderer>();
-        _animator = GetComponentInChildren<Animator>();
+        _depletable = ResolveDepletable();
+
+        if (_collider == null)
+            _collider = GetComponentInChildren<Collider2D>(true);
+
+        if (_spriteRenderer == null)
+            _spriteRenderer = GetComponentInChildren<SpriteRenderer>(true);
+
+        if (_effects == null)
+            _effects = GetComponentInChildren<EffectCoordinator>(true);
     }
 
-    protected void OnEnable()
+    protected virtual void OnEnable()
     {
-        _health.Died += CleanUp;
+        if (_depletable != null)
+            _depletable.Depleted += CleanUp;
     }
 
-    protected void OnDisable()
+    protected virtual void OnDisable()
     {
-        _health.Died -= CleanUp;
+        if (_depletable != null)
+            _depletable.Depleted -= CleanUp;
+    }
+
+    private IDepletable ResolveDepletable()
+    {
+        if (_depletableSource is IDepletable explicitDepletable)
+            return explicitDepletable;
+
+        ResourceHealth resourceHealth = GetComponentInChildren<ResourceHealth>(true);
+        if (resourceHealth != null)
+            return resourceHealth;
+
+        Health mobHealth = GetComponentInChildren<Health>(true);
+        if (mobHealth is IDepletable healthAsDepletable)
+            return healthAsDepletable;
+
+
+        return GetComponentInChildren<IDepletable>(true);
     }
 
     protected virtual void CleanUp()
     {
+        if (_isCleaningUp) return;
+        _isCleaningUp = true;
+
+        if (_effects != null)
+            _effects.TriggerEffects();
+
         StartCoroutine(CleanUpCoroutine());
     }
 
-    protected IEnumerator CleanUpCoroutine()
+    protected virtual IEnumerator CleanUpCoroutine()
     {
-        _collider = GetComponent<Collider2D>();
+        if (_collider != null)
+            _collider.enabled = false;
 
-        _collider.enabled = false;
-        Color color = _spriteRenderer.color;
-        float startAlpha = color.a;
-        float elapsedTime = 0f;
-
-        while (elapsedTime < _destroyDelay)
+        if (_spriteRenderer != null && _destroyDelay > 0f)
         {
-            elapsedTime += Time.deltaTime;
-            color.a = Mathf.Lerp(startAlpha, 0f, elapsedTime / _destroyDelay);
-            _spriteRenderer.color = color;
-            yield return null;
+            Color color = _spriteRenderer.color;
+            float startAlpha = color.a;
+            float elapsedTime = 0f;
+
+            while (elapsedTime < _destroyDelay)
+            {
+                elapsedTime += Time.deltaTime;
+                float t = Mathf.Clamp01(elapsedTime / _destroyDelay);
+                color.a = Mathf.Lerp(startAlpha, 0f, t);
+                _spriteRenderer.color = color;
+                yield return null;
+            }
         }
+
         Destroy(gameObject);
     }
+
 }

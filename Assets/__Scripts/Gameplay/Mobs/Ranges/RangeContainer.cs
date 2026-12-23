@@ -1,4 +1,5 @@
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 
@@ -17,6 +18,8 @@ namespace PixelRPG.Gameplay.Mobs {
         #endregion
         #region Protected Fields
         protected Collider2D _collider;
+
+        [SerializeField] private LayerMask _targetLayers = 8;
         #endregion
 
         protected float _size;
@@ -71,7 +74,50 @@ namespace PixelRPG.Gameplay.Mobs {
             _collider.isTrigger = false;
             ApplySize();
             RangeSet?.Invoke(_collider);
+
         }
         #endregion
+
+        public T[] GetTargets<T>(bool includeParents = true, bool includeChildren = true) where T : class
+        {
+            return GetTargets<T>(_targetLayers, includeParents, includeChildren);
+        }
+
+        public T[] GetTargets<T>(LayerMask layerMask, bool includeParents = true, bool includeChildren = true) where T : class
+        {
+            Collider2D[] colliders = Physics2D.OverlapCircleAll(transform.position, Size, layerMask);
+
+            var targets = new List<T>(colliders.Length);
+            var seen = new HashSet<T>();
+            Transform selfRoot = transform.root;
+
+            for (int i = 0; i < colliders.Length; i++)
+            {
+                Collider2D col = colliders[i];
+                if (col == null || col.transform.root == selfRoot)
+                    continue;
+
+                T target = col.GetComponent<T>()
+                           ?? (includeParents ? col.GetComponentInParent<T>() : null)
+                           ?? (includeChildren ? col.GetComponentInChildren<T>(true) : null);
+
+                if (target != null && seen.Add(target))
+                    targets.Add(target);
+            }
+
+            return targets.ToArray();
+        }
+
+
+
+
+        private void OnDrawGizmosSelected()
+        {
+            Gizmos.color = Color.red;
+            Gizmos.DrawWireSphere(transform.position, Size);
+        }
+
     }
+
+
 }

@@ -517,6 +517,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::MobHealthBar
   _lerpSpeed: 0.05
+  _healthSlider: {fileID: 5987984478750100298}
+  _easeHealthSlider: {fileID: 916651200234235325}
   _offset: {x: 0, y: 0.5, z: 0}
 --- !u!1 &8252657384725266383
 GameObject:

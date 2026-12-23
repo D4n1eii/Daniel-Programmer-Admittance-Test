@@ -1,5 +1,6 @@
 using PixelRPG.Gameplay.Player;
 using PixelRPG.Gameplay.Player.Tool;
+using Unity.VisualScripting;
 using UnityEngine;
 
 public abstract class PlayerToolBehaviour : MonoBehaviour
@@ -10,14 +11,13 @@ public abstract class PlayerToolBehaviour : MonoBehaviour
 
     protected PlayerToolRange _toolRange;
 
+    [SerializeField] private Player _player;
+
     protected void Initialize()
     {
-        Player player = GetComponentInParent<Player>();
+        
+        PlayerToolRangeSpawner spawner = _player.GetComponentInChildren<PlayerToolRangeSpawner>(true);
 
-
-        PlayerToolRangeSpawner spawner =
-            player.GetComponentInChildren<PlayerToolRangeSpawner>(true);
-
-        _toolRange = spawner.SpawnedRange;
+        _toolRange = (PlayerToolRange)spawner.SpawnedRange;
     }
 }

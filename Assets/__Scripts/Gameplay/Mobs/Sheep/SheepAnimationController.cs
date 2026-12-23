@@ -1,38 +1,50 @@
-using PixelRPG.Gameplay.Mobs.Sheep.AI;
+using PixelRPG.Animation;
+using PixelRPG.Animation.Mobs;
 using UnityEngine;
-namespace PixelRPG.Animation.Mobs.Sheep
+using UnityEngine.UIElements;
+using SheepState = MobStates.Sheep;
+
+public class SheepAnimationController : GenericMobAnimationController<SheepAI, SheepState>
 {
-
-    public class SheepAnimationController : MoveableObjectAnimationController
+    protected override void Awake()
     {
+        base.Awake();
 
-        private SheepAI _sheepAI;
-
-        protected override void Awake()
-        {
-            base.Awake();
-            _sheepAI = transform.parent.GetComponent<SheepAI>();
-        }
-
-        protected override void OnEnable()
-        {
-            base.OnEnable();
-            _sheepAI.EatingGrass += PlayEatingGrassAnimation;
-        }
-
-        protected override void OnDisable()
-        {
-            base.OnDisable();
-            _sheepAI.EatingGrass -= PlayEatingGrassAnimation;
-        }
-
-        private void PlayEatingGrassAnimation(bool eatingGrass)
-        {
-            if (eatingGrass)
-                _animator.SetBool(AnimatorHashes.Enemy.IsMoving, false);
-
-            _animator.SetBool(AnimatorHashes.Enemy.IsEating, eatingGrass); 
-        }
     }
 
+    protected override void OnEnable()
+    {
+        base.OnEnable();
+    }
+
+    protected override void OnDisable()
+    {
+        base.OnDisable();
+    }
+    protected override void HandleBehaviorStateChanged(SheepState state)
+    {
+        if (_animator == null)
+            return;
+
+
+        switch (state)
+        {
+            case SheepState.Idle:
+
+                _animator.SetBool(AnimatorHashes.Enemy.IsMoving, false);
+                _animator.SetBool(AnimatorHashes.Enemy.IsEating, false);
+                break;
+
+            case SheepState.Wandering:
+                _animator.SetBool(AnimatorHashes.Enemy.IsMoving, true);
+                _animator.SetBool(AnimatorHashes.Enemy.IsEating, false);
+                break;
+
+            case SheepState.EatingGrass:
+
+                _animator.SetBool(AnimatorHashes.Enemy.IsMoving, false);
+                _animator.SetBool(AnimatorHashes.Enemy.IsEating, true);
+                break;
+        }
+    }
 }
