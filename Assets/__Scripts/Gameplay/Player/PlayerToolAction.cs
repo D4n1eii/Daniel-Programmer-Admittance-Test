@@ -53,7 +53,7 @@ public class PlayerToolAction : MonoBehaviour
         _canUseTool = false;
         ToolUseStarted?.Invoke();
 
-        behaviour.Use();
+        behaviour.Use(PlayerStats.WorkForce);
 
         _toolCooldown.StartTimer(PlayerStats.AttackCooldown);
     }

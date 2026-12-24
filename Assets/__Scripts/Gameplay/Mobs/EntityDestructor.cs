@@ -1,11 +1,10 @@
 using PixelRPG.Gameplay.Movement;
 using UnityEngine;
 
-[RequireComponent(typeof(CharacterMovement))]
-public class MobDestructor : WorldObjectDestructor
+public class EntityDestructor : WorldObjectDestructor
 {
-    [SerializeField] private Animator _animator;
-    private CharacterMovement _characterMovement;
+    [SerializeField] protected Animator _animator;
+    protected CharacterMovement _characterMovement;
 
     protected override void Awake()
     {

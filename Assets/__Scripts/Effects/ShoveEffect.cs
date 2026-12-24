@@ -10,11 +10,13 @@ public class ShoveEffect : MonoBehaviour , IDirectionalEffect
 
     public void Trigger(Vector2 knockback)
     {
-        if (_mobRigidBody2D == null) return;
-        _mobRigidBody2D.linearVelocity = Vector2.zero; 
-        
+        if (_mobRigidBody2D == null || _mobRigidBody2D.mass <= 0.001f) return;
+
+        _mobRigidBody2D.linearVelocity = Vector2.zero;
         _mobRigidBody2D.AddForce(knockback, ForceMode2D.Impulse);
-        if (_movement != null) _movement.PauseForKnockback(_duration);
+
+        if (_movement != null)
+            _movement.PauseForKnockback(_duration); 
     }
 
 }

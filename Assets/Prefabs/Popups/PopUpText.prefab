@@ -208,6 +208,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TextPopUp
   _textMeshProGUI: {fileID: 1241023202749837237}
+  _animator: {fileID: 0}
 --- !u!1 &8867485402442600199
 GameObject:
   m_ObjectHideFlags: 0

@@ -31,19 +31,19 @@ public class SheepAnimationController : GenericMobAnimationController<SheepAI, S
         {
             case SheepState.Idle:
 
-                _animator.SetBool(AnimatorHashes.Enemy.IsMoving, false);
-                _animator.SetBool(AnimatorHashes.Enemy.IsEating, false);
+                _animator.SetBool(AnimatorHashes.Sheep.IsMoving, false);
+                _animator.SetBool(AnimatorHashes.Sheep.IsEating, false);
                 break;
 
             case SheepState.Wandering:
-                _animator.SetBool(AnimatorHashes.Enemy.IsMoving, true);
-                _animator.SetBool(AnimatorHashes.Enemy.IsEating, false);
+                _animator.SetBool(AnimatorHashes.Sheep.IsMoving, true);
+                _animator.SetBool(AnimatorHashes.Sheep.IsEating, false);
                 break;
 
             case SheepState.EatingGrass:
 
-                _animator.SetBool(AnimatorHashes.Enemy.IsMoving, false);
-                _animator.SetBool(AnimatorHashes.Enemy.IsEating, true);
+                _animator.SetBool(AnimatorHashes.Sheep.IsMoving, false);
+                _animator.SetBool(AnimatorHashes.Sheep.IsEating, true);
                 break;
         }
     }

@@ -12,11 +12,16 @@ public class GoblinAnimationController : GenericMobAnimationController<GoblinAI,
         switch (state)
         {
             case GoblinState.Idle:
-                _animator.SetBool(AnimatorHashes.Enemy.IsMoving, false);
+                _animator.SetBool(AnimatorHashes.Goblin.IsMoving, false);
                 break;
 
             case GoblinState.Wandering:
-                _animator.SetBool(AnimatorHashes.Enemy.IsMoving, true);
+                _animator.SetBool(AnimatorHashes.Goblin.IsMoving, true);
+                break;
+
+            case GoblinState.Attacking:
+                _animator.SetBool(AnimatorHashes.Goblin.IsMoving, false);
+                _animator.SetTrigger(AnimatorHashes.Goblin.Attack);
                 break;
         }
     }

@@ -2,8 +2,24 @@ using UnityEngine;
 
 public class GoblinAttack : GenericAttack<GoblinAttackRange>
 {
+    protected override void Awake()
+    {
+        base.Awake();
+    }
 
-    [SerializeField] private float _damage;
+    protected override void OnEnable()
+    {
+        base.OnEnable();
+    }
+    protected override void OnDisable()
+    {
+        base.OnDisable();
+    }
+
+    protected override void OnAttackCooldown()
+    {
+        base.OnAttackCooldown();
+    }
 
     public override void Attack()
     {

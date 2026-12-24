@@ -5,7 +5,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 [RequireComponent(typeof(Timer))]
-public abstract class GenericAttack<TRange> : MonoBehaviour where TRange : RangeContainer
+public abstract class GenericAttack<TRange> : MonoBehaviour , IAttack where TRange : RangeContainer 
 {
 
     [SerializeField] protected LayerMask _damageableLayers;
@@ -22,17 +22,15 @@ public abstract class GenericAttack<TRange> : MonoBehaviour where TRange : Range
     public bool IsBusy => !_canAttack;
 
 
-
     protected virtual void Awake()
     {
         _attackCooldown = GetComponent<Timer>();
-        
-
     }
 
     protected virtual void Start()
     {
         _attackRange = transform.root.GetComponentInChildren<TRange>(true);
+
 
     }
 
@@ -48,6 +46,7 @@ public abstract class GenericAttack<TRange> : MonoBehaviour where TRange : Range
     protected virtual void OnAttackCooldown()
     {
         _canAttack = true;
+
         AttackEnded?.Invoke();
     }
 
@@ -55,10 +54,13 @@ public abstract class GenericAttack<TRange> : MonoBehaviour where TRange : Range
 
     public virtual void Attack()
     {
+
         if (!_canAttack) return;
-        _attackCooldown.StartTimer(PlayerStats.AttackCooldown);
         _canAttack = false;
+        _attackCooldown.StartTimer(PlayerStats.AttackCooldown);
         AttackStarted?.Invoke();
+
+
 
         HashSet<IDamageable> alreadyHit = new HashSet<IDamageable>();
         IDamageable[] targets = _attackRange.GetTargets<IDamageable>(_damageableLayers);
@@ -67,13 +69,21 @@ public abstract class GenericAttack<TRange> : MonoBehaviour where TRange : Range
         {
             IDamageable target = targets[i];
             if (target == null || !alreadyHit.Add(target)) continue;
-
-            Vector2 direction = target is Component comp
-                ? ((Vector2)(comp.transform.position - transform.position)).normalized
-                : Vector2.zero;
-
-            target.TakeDamage(PlayerStats.AttackDamage, direction);
+            Component component = target as Component;
+            Vector2 direction = component != null
+               ? ((Vector2)(component.transform.position - transform.position)).normalized
+               : Vector2.zero;
+            target.TakeDamage(50, direction);
+            PopUpManager.RequestPopUp(PopUpType.Damage, 50, transform.position);
         }
     }
 
+    public bool HasTargetInRange()
+    {
+        if (_attackRange == null)
+            return false;
+
+        IDamageable[] targets = _attackRange.GetTargets<IDamageable>(_damageableLayers);
+        return targets != null && targets.Length > 0;
+    }
 }

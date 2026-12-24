@@ -31,7 +31,7 @@ namespace PixelRPG.Gameplay.Mobs.Sheep.AI
 
             IdleStarted?.Invoke();
             if (_movement != null)
-                _movement.SetMovement(Vector2.zero);
+                _movement.StopMoving();
             if (_timer != null)
                 _timer.StartTimer(_idleDuration);
         }

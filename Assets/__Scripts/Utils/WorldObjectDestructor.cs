@@ -92,7 +92,7 @@ public class WorldObjectDestructor : MonoBehaviour
                 yield return null;
             }
         }
-
+        Debug.Log("Destroying object");
         Destroy(gameObject);
     }
 

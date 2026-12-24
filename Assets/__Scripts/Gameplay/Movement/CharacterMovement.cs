@@ -4,7 +4,6 @@ using UnityEngine;
 
 namespace PixelRPG.Gameplay.Movement
 {
-    [RequireComponent(typeof(Rigidbody2D))]
     public class CharacterMovement : MonoBehaviour
     {
         [SerializeField] protected float _movementSpeed = 5f;
@@ -42,6 +41,12 @@ namespace PixelRPG.Gameplay.Movement
         public void SetMovement(Vector2 movement)
         {
             _moveInput = movement;
+            UpdateMovingState();
+        }
+
+        public void StopMoving()
+        {
+            _moveInput = Vector2.zero;
             UpdateMovingState();
         }
         protected void UpdateMovingState()

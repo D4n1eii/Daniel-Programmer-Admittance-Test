@@ -14,11 +14,11 @@ namespace PixelRPG.Animation.Mobs.Sheep
             switch (state)
             {
                 case MonkState.Idle:
-                    _animator.SetBool(AnimatorHashes.Enemy.IsMoving, false);
+                    _animator.SetBool(AnimatorHashes.Monk.IsMoving, false);
                     break;
 
                 case MonkState.Wandering:
-                    _animator.SetBool(AnimatorHashes.Enemy.IsMoving, true);
+                    _animator.SetBool(AnimatorHashes.Monk.IsMoving, true);
                     break;
             }
         }

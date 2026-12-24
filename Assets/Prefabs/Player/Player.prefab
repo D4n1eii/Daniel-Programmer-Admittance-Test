@@ -112,6 +112,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PixelRPG.Gameplay.Player.Tool.PlayerToolSelector
   _equippedTool: 0
+  _playerAttack: {fileID: 4470997054982601419}
 --- !u!114 &4504199576061157523
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -334,6 +335,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PixelRPG.Animation.Player.PlayerAnimationController
   _characterMovement: {fileID: 4454928256842315905}
+  _playerToolAction: {fileID: 51241114414002490}
+  _playerAttack: {fileID: 4470997054982601419}
   _playerInventory: {fileID: 11400000, guid: 3aec70b61efcf8c48acc378a4fe43b9e, type: 2}
 --- !u!114 &7146222356491623753
 MonoBehaviour:
@@ -393,6 +396,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a81e4e17579ad814c8f93e2282dc72d6, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerHammerBehavior
+  _player: {fileID: 292518777771715479}
 --- !u!1 &4896874688868836784
 GameObject:
   m_ObjectHideFlags: 0
@@ -687,6 +691,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: af6a3eef3de321c4fbcedc87ddcd13d2, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PickaxeAction
+  _player: {fileID: 292518777771715479}
 --- !u!1 &6858458624808981254
 GameObject:
   m_ObjectHideFlags: 0
@@ -815,6 +820,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: fc65ee2db19c3404d9db0dfecdeb6d61, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PlayerAxeAction
+  _player: {fileID: 292518777771715479}
 --- !u!1 &7601553123007667472
 GameObject:
   m_ObjectHideFlags: 0
@@ -825,7 +831,6 @@ GameObject:
   m_Component:
   - component: {fileID: 5065321371632630611}
   - component: {fileID: 6710182876499085288}
-  - component: {fileID: 3487022328506421481}
   m_Layer: 7
   m_Name: Health
   m_TagString: Untagged
@@ -861,16 +866,3 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Health
   _max: 100
---- !u!114 &3487022328506421481
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 7601553123007667472}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 8658108bf8d960d4691b68bff5dc76ff, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::HitFeedback
-  _effectCoordinator: {fileID: 0}

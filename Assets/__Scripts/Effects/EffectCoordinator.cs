@@ -10,6 +10,7 @@ public class EffectCoordinator : MonoBehaviour
     {
         _effects = GetComponents<IEffect>();
         _directionalEffects = GetComponents<IDirectionalEffect>();
+
     }
     public void TriggerEffects()
     {
