@@ -11,13 +11,17 @@ public class PlayerPickaxeBehavior : PlayerToolBehaviour
         Initialize();
     }
 
-    public override void Use()
+    public override void Use(float amount)
     {
 
         IMineable[] targets = _toolRange.GetTargets<IMineable>();
         foreach (IMineable target in targets)
         {
-            target.Mine(50);
+            if (target is Component component)
+            {
+                PopUpManager.RequestPopUp(PopUpType.Work, amount, component.transform.position);
+            }
+            target.Mine(amount);
         }
     }
 }

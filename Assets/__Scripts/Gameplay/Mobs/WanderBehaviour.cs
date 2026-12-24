@@ -25,7 +25,7 @@ namespace PixelRPG.Gameplay.Mobs.Sheep.AI
             if (!active)
             {
                 if (_movement != null)
-                    _movement.SetMovement(Vector2.zero);
+                    _movement.StopMoving();
                 return;
             }
 
@@ -46,7 +46,7 @@ namespace PixelRPG.Gameplay.Mobs.Sheep.AI
                 return;
 
             if (_movement != null)
-                _movement.SetMovement(Vector2.zero);
+                _movement.StopMoving();
             WanderCompleted?.Invoke();
         }
     }

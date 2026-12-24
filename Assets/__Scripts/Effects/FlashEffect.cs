@@ -11,7 +11,6 @@ public class FlashEffect : SpriteEffect
         if (_targetRenderer == null) return;
 
         if (_flashRoutine != null) StopCoroutine(_flashRoutine);
-
         _flashRoutine = StartCoroutine(FlashCoroutine());
     }
 

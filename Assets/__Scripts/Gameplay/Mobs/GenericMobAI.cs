@@ -14,7 +14,7 @@ public abstract class GenericMobAI<TState> : MonoBehaviour where TState : struct
     public event Action<TState> BehaviorStateChanged;
 
 
-    protected IBehaviour _currentBehavior;
+    protected IBehaviour _currentBehaviour;
 
     protected virtual void Start() { }
 
@@ -38,12 +38,12 @@ public abstract class GenericMobAI<TState> : MonoBehaviour where TState : struct
     }
     protected virtual void SetActiveBehavior(IBehaviour target)
     {
-        if (_currentBehavior == target)
+        if (_currentBehaviour == target)
             return;
 
-        _currentBehavior?.SetActive(false);
-        _currentBehavior = target;
-        _currentBehavior?.SetActive(true);
+        _currentBehaviour?.SetActive(false);
+        _currentBehaviour = target;
+        _currentBehaviour?.SetActive(true);
     }
 
     protected void NotifyBehaviorStateChanged(TState state)

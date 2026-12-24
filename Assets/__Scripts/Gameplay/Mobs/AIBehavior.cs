@@ -20,15 +20,15 @@ public abstract class AIBehaviour : MonoBehaviour, IBehaviour
         _timer.TimerEnd -= OnTimerEnd;
     }
 
-    protected abstract void OnTimerEnd();
+    protected virtual void OnTimerEnd() { }
+
+
 
     public virtual void SetActive(bool active)
     {
         enabled = active;
 
-        if (!active)
-            if (_timer != null)
-                _timer.StopTimer();
+        if (!active && _timer!=null) _timer.StopTimer();
     }
 
 }

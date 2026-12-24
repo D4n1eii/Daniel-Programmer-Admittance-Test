@@ -34,13 +34,17 @@ public class Health : MonoBehaviour, IDamageable , IDepletable
     public void TakeDamage(float amount)
     {
         TakeDamage(amount, Vector2.zero);
+
     }
 
     public void TakeDamage(float amount, Vector2 direction)
     {
         if (_valuePool == null || IsDead || amount <= 0f) return;
 
+        float before = Current;
         _valuePool.Reduce(amount);
+
+        float after = Current;
         Damaged?.Invoke(direction);
     }
 

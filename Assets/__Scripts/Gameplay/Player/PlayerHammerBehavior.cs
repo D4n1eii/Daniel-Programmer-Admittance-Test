@@ -11,13 +11,16 @@ public class PlayerHammerBehavior : PlayerToolBehaviour
         Initialize();
     }
 
-    public override void Use()
+    public override void Use(float amount)
     {
-
         IHammerable[] targets = _toolRange.GetTargets<IHammerable>();
         foreach (IHammerable target in targets)
         {
-            target.Hammer(50);
+            if (target is Component component)
+            {
+                PopUpManager.RequestPopUp(PopUpType.Work, amount, component.transform.position);
+            }
+            target.Hammer(amount);
         }
     }
 }

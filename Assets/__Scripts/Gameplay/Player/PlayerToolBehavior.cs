@@ -7,7 +7,8 @@ public abstract class PlayerToolBehaviour : MonoBehaviour
 {
     public abstract ToolType ToolType { get; }
 
-    public abstract void Use();
+    public abstract void Use(float amount);
+ 
 
     protected PlayerToolRange _toolRange;
 
