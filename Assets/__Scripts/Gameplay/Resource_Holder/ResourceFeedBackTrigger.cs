@@ -20,10 +20,11 @@ public class ResourceFeedbackTrigger : MonoBehaviour
 
     private void HandleChanged()
     {
-        if (_effects == null) return;
+        if (_effects == null || _resourceHealth == null) return;
 
-        if (_resourceHealth != null && _resourceHealth.IsDepleted) return;
+        if (_resourceHealth.IsDepleted) return;
 
-        _effects.TriggerEffects();
+        _effects.RequestNonDirectionalEffect(EffectType.Flash);
+        _effects.RequestNonDirectionalEffect(EffectType.Squash);
     }
 }

@@ -1,5 +1,5 @@
 
-public interface IChoppable : IDepletable
+public interface IChoppable
 {
     void Chop(float damage);
 }

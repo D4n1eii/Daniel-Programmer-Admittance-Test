@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 1231735349193745947}
   - component: {fileID: 1241023202749837237}
   - component: {fileID: 5501186103227000679}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: DamageText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -172,7 +172,7 @@ GameObject:
   m_Component:
   - component: {fileID: 8044452390626852996}
   - component: {fileID: 4095632311920537550}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: PopUpText
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -208,7 +208,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::TextPopUp
   _textMeshProGUI: {fileID: 1241023202749837237}
-  _animator: {fileID: 0}
 --- !u!1 &8867485402442600199
 GameObject:
   m_ObjectHideFlags: 0
@@ -221,7 +220,7 @@ GameObject:
   - component: {fileID: 2515532025375928801}
   - component: {fileID: 7214563979198283161}
   - component: {fileID: 1172313231427987196}
-  m_Layer: 0
+  m_Layer: 13
   m_Name: Canvas
   m_TagString: Untagged
   m_Icon: {fileID: 0}

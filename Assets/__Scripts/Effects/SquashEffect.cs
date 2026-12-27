@@ -34,7 +34,6 @@ public class SquashEffect : SpriteEffect
 
     public IEnumerator SquashCoroutine()
     {
-        
         Vector3 squashedScale = new Vector3(_baseScale.x * (1f + _squashAmount),_baseScale.y * (1f - _squashAmount),_baseScale.z);
 
         float elapsed = 0f;

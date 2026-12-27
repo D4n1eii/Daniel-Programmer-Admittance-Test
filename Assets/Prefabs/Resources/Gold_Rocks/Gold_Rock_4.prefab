@@ -10,7 +10,7 @@ GameObject:
   m_Component:
   - component: {fileID: 879520996965384780}
   - component: {fileID: 9082709907393603666}
-  m_Layer: 3
+  m_Layer: 7
   m_Name: DropTable
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -106,7 +106,7 @@ GameObject:
   - component: {fileID: 5826840367166676146}
   - component: {fileID: 6972876778446183234}
   - component: {fileID: 4533533972647318726}
-  m_Layer: 3
+  m_Layer: 7
   m_Name: Visual
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -248,7 +248,7 @@ GameObject:
   - component: {fileID: 1544750232034409102}
   - component: {fileID: 5141481588206133932}
   - component: {fileID: 3178368422452949616}
-  m_Layer: 3
+  m_Layer: 7
   m_Name: Gold_Rock_4
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -305,7 +305,7 @@ MonoBehaviour:
   _spriteRenderer: {fileID: 0}
   _destroyDelay: 1
   _flashHoldDuration: 0.1
-  _effects: {fileID: 0}
+  _effectCoordinator: {fileID: 0}
 --- !u!61 &3178368422452949616
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -362,7 +362,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3385004360585527081}
   - component: {fileID: 1545992252075924827}
-  m_Layer: 3
+  m_Layer: 7
   m_Name: ResourceHealth
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -410,7 +410,7 @@ GameObject:
   - component: {fileID: 6424674510962107465}
   - component: {fileID: 7360648466013051094}
   - component: {fileID: 3691134879595719359}
-  m_Layer: 3
+  m_Layer: 7
   m_Name: Effects
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -445,6 +445,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FlashEffect
   _targetRenderer: {fileID: 5826840367166676146}
+  _flashColor: {r: 1, g: 1, b: 1, a: 1}
   _flashDuration: 0.2
 --- !u!114 &6424674510962107465
 MonoBehaviour:
@@ -471,6 +472,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cda7233023523bd4f970b2de4cb914f4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EffectCoordinator
+  _effectEntries:
+  - effectType: 2
+    effect: {fileID: 6424674510962107465}
+  - effectType: 0
+    effect: {fileID: 5258487899543582908}
 --- !u!114 &3691134879595719359
 MonoBehaviour:
   m_ObjectHideFlags: 0

@@ -14,4 +14,5 @@ public class ObjectAnimationController : MonoBehaviour
         _animator = GetComponent<Animator>();
         _timer = GetComponent<Timer>();
     }
+
 }

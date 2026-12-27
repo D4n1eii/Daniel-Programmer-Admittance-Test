@@ -6,8 +6,8 @@ public class Timer : MonoBehaviour
 {
     public float _remainingTime;
     public bool _isRunning;
-
     public event Action TimerEnd;
+    public event Action TimerStarted;
 
     public void StartTimer(float duration)
     {
@@ -19,14 +19,13 @@ public class Timer : MonoBehaviour
     {
         if (!_isRunning)
             return;
-
+        TimerStarted?.Invoke();
         _remainingTime -= Time.deltaTime;
 
         if (_remainingTime <= 0f)
         {
             _remainingTime = 0f;
             _isRunning = false;
-
             TimerEnd?.Invoke();
         }
     }

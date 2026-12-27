@@ -1,9 +1,9 @@
 using UnityEngine;
 
-public class GoblinRangeSpawner : RangeSpawner
+public class GoblinAttackRangeSpawner : RangeSpawner
 {
-    [SerializeField] private float _toolSize = 0.5f;
-
+    [SerializeField] private float _attackRange = 0.5f;
+    public override string Name => name + "AttackRange";
     protected override void Awake()
     {
         base.Awake();
@@ -11,7 +11,9 @@ public class GoblinRangeSpawner : RangeSpawner
             return;
 
         GoblinAttackRange toolRange = _rangeObject.AddComponent<GoblinAttackRange>();
-        toolRange.SetSize(_toolSize);
+        toolRange.name = Name;
+        toolRange.SetSize(_attackRange);
+        toolRange.SetShape(_shape);
         SetSpawnedRange(toolRange);
     }
 }

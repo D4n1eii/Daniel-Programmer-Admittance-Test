@@ -12,13 +12,14 @@ public class HealthFeedbackRelay : MonoBehaviour
         if (_health != null)
         {
             _health.Damaged += HandleDamaged;
-            _health.RecoveredHealth += _visualFeedback.PlayRestore;
+            _health.RecoveredHealth += _visualFeedback.PlayHealingFeedback;
         }
     }
 
     private void HandleDamaged(Vector2 dir)
     {
-        _visualFeedback.PlayDirectionalImpact(dir);
+        _visualFeedback.PlayDamageFeedback();
+        _visualFeedback.PlayKnockbackFeedback(dir);
     }
 
     private void OnDisable()
@@ -27,8 +28,8 @@ public class HealthFeedbackRelay : MonoBehaviour
 
         if (_health != null)
         {
-            _health.Damaged -= _visualFeedback.PlayDirectionalImpact;
-            _health.RecoveredHealth -= _visualFeedback.PlayRestore;
+            _health.Damaged -= _visualFeedback.PlayKnockbackFeedback;
+            _health.RecoveredHealth -= _visualFeedback.PlayHealingFeedback;
         }
 
     }

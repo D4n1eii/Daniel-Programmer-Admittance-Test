@@ -4,8 +4,6 @@ using UnityEditor;
 using System.IO;
 using System.Text;
 
-// CLASS BORROWED FROM UDEMY COURSE 
-// Adapted to work for the current project
 
 
 namespace NerdMonkeysPrototype.Editor
@@ -56,7 +54,7 @@ namespace NerdMonkeysPrototype.Editor
 
             sb.AppendLine();
 
-            sb.AppendLine("\t\t"+ConstantsComment);
+            sb.AppendLine("\t\t" + ConstantsComment);
 
             foreach (var scene in EditorBuildSettings.scenes)
             {
@@ -67,7 +65,7 @@ namespace NerdMonkeysPrototype.Editor
 
                     var line = $"public const string {variableName}= \"{sceneName}\";";
                     Debug.LogWarning($"Adding Scene Name to SceneNames class = {sceneName}");
-                    sb.AppendLine("\t\t"+line);
+                    sb.AppendLine("\t\t" + line);
                 }
             }
             sb.AppendLine("\t}");

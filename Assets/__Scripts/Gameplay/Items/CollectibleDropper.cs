@@ -1,9 +1,12 @@
+using Unity.VisualScripting;
 using UnityEngine;
 
 public abstract class CollectibleDropper : MonoBehaviour
 {
+    
     [SerializeField] private DropTable _dropTable;
     [SerializeField] private float _dropImpulse = 3f;
+    [SerializeField] private RuntimeAnimatorController _defaultDropController;
 
     protected virtual void OnEnable()
     {
@@ -18,12 +21,9 @@ public abstract class CollectibleDropper : MonoBehaviour
     protected abstract void Subscribe();
     protected abstract void Unsubscribe();
 
-
     protected void DropCollectibles()
     {
-
         if (_dropTable == null || _dropTable._items == null) return;
-
 
         foreach (Item item in _dropTable._items)
         {
@@ -31,7 +31,6 @@ public abstract class CollectibleDropper : MonoBehaviour
             SpawnDrop(item);
         }
     }
-
 
     private void SpawnDrop(Item item)
     {
@@ -41,17 +40,16 @@ public abstract class CollectibleDropper : MonoBehaviour
 
     private void ConfigureDrop(GameObject drop, Item item)
     {
-        drop.name = item._name;
-
-        SpriteRenderer spriteRenderer = drop.GetComponentInChildren<SpriteRenderer>();
-        if (spriteRenderer != null)
-            spriteRenderer.sprite = item._sprite;
+        drop.name = item._itemType.ToString();
 
         if (drop.TryGetComponent(out ItemPickupInfo pickupInfo))
             pickupInfo._item = item;
 
+        Transform pickupTransform = pickupInfo.transform;
+        ConfigureVisuals(item,pickupTransform);
         PropelItem(drop);
     }
+
 
     private void PropelItem(GameObject drop)
     {
@@ -61,4 +59,44 @@ public abstract class CollectibleDropper : MonoBehaviour
             rb.AddForce(Random.insideUnitCircle.normalized * _dropImpulse, ForceMode2D.Impulse);
         }
     }
+
+    private void ConfigureVisuals(Item item,Transform pickupTranform)
+    {
+        GameObject visuals = CreateChild("Visuals",item,pickupTranform);
+
+
+        SpriteRenderer sr = visuals.AddComponent<SpriteRenderer>();
+        Animator animator = visuals.AddComponent<Animator>();
+        
+        RuntimeAnimatorController controller = item._runtimeAnimator != null
+            ? item._runtimeAnimator
+            : _defaultDropController;
+
+        if (item._sprite != null)
+            sr.sprite = item._sprite;
+
+        animator.runtimeAnimatorController = controller;
+        if (controller != null)
+            animator.Update(0f);
+
+        switch (item._itemType)
+        {
+            case (ItemType.Gold):
+                visuals.AddComponent<GoldDropAnimationController>();
+                break;
+        }
+        
+    }
+
+    private static GameObject CreateChild(string name,Item parent,Transform pickupTransform)
+    {
+        GameObject child = new GameObject(name);
+        child.transform.SetParent(pickupTransform, worldPositionStays: false);
+        child.transform.localPosition = Vector3.zero;
+        child.transform.localRotation = Quaternion.identity;    
+        child.transform.localScale = Vector3.one;
+        return child;
+    }
+
+
 }

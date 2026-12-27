@@ -1,24 +1,26 @@
 using PixelRPG.Gameplay.Mobs;
 using System;
-using Unity.VisualScripting;
 using UnityEngine;
 
 public abstract class RangeSpawner : MonoBehaviour
 {
-    [SerializeField] protected float _agroRadius = 5f;
-
     public RangeContainer SpawnedRange { get; protected set; }
     public event Action<RangeContainer> RangeSpawned;
 
+    [SerializeField] protected Shape _shape = Shape.Circle;
+
+    [SerializeField] protected float _rangeSize = 1f;
+
     protected GameObject _rangeObject;
+
+    public abstract string Name { get; }
 
     protected virtual void Awake()
     {
         if (SpawnedRange != null)
             return;
 
-        string rangeName = $"{transform.root.name.FirstCharacterToUpper()}Range";
-        _rangeObject = new GameObject(rangeName);
+        _rangeObject = new GameObject(Name);
         _rangeObject.transform.SetParent(transform, false);
     }
 

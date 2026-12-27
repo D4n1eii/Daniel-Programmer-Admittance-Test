@@ -1,4 +1,4 @@
-public interface IMineable : IDepletable
+public interface IMineable 
 {
     void Mine(float damage);
 }

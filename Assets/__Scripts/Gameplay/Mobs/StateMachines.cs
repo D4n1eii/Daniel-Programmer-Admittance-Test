@@ -19,7 +19,8 @@ public static class MobStates
         Idle,
         Wandering,
         Chasing,
-        Attacking
+        Attacking,
+        Persecuting
     }
 
     public enum Monk

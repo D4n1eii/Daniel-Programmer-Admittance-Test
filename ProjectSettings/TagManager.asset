@@ -8,18 +8,18 @@ TagManager:
   - Default
   - TransparentFX
   - Ignore Raycast
-  - World Objects
+  - Ground
   - Water
   - UI
-  - Player
+  - GroundDetails
+  - WorldObjects
+  - Structures
   - Mobs
+  - Player
+  - Effects
+  - HealthBars
   - PopUps
-  - 
-  - 
-  - 
-  - 
-  - 
-  - 
+  - UI
   - 
   - 
   - 

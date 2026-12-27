@@ -37,7 +37,6 @@ public class PopUpPool : MonoBehaviour
 
     private TextPopUp CreatePopUp()
     {
-
         TextPopUp popup = Instantiate(_popUpPrefab,transform.position,Quaternion.identity,transform);
         popup.gameObject.SetActive(false);
         popup.OnAnimationFinished += HandleAnimationFinished;

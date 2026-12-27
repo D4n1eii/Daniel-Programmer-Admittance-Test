@@ -12,13 +12,15 @@ public class AttackBehaviour : AIBehaviour
 
     [SerializeField] private MonoBehaviour _attackSource;
 
+    [SerializeField] private SpriteFlipper _spriteFlipper;
+
     private IAttack _attack;
 
     public bool IsAttackBusy => _attack != null && _attack.IsBusy;
 
-    private bool _hasAttackedThisActivation;
-
     public bool HasTargetInRange() => _attack != null && _attack.HasTargetInRange();
+
+    private IDamageable _target;
 
     protected override void Awake()
     {
@@ -32,35 +34,35 @@ public class AttackBehaviour : AIBehaviour
 
         if (!active)
         {
-            _attack.AttackEnded -= HandleAttackEnded;
-            _hasAttackedThisActivation = false;
+            if (_attack != null)
+                _attack.AttackEnded -= HandleAttackEnded;
+
             return;
         }
 
-        if (_attack == null || _hasAttackedThisActivation)
+        if (_attack == null || _attack.IsBusy)
             return;
-
-        _hasAttackedThisActivation = true;
 
         _attack.AttackEnded -= HandleAttackEnded;
         _attack.AttackEnded += HandleAttackEnded;
-
+        _movement.StopMoving();
+        FaceTarget();
         _attack.Attack();
     }
 
-    protected override void OnTimerEnd()
+    public void SetTarget(IDamageable target)
     {
-        if (_attack == null)
-        {
-            Debug.LogWarning($"No {nameof(IAttack)} found on {name}.", this);
-            return;
-        }
-        _attack.AttackEnded += HandleAttackEnded;
-        _attack.Attack();
-
+        _target = target;
     }
+    private void FaceTarget()
+    {
+        if (_target is not Component targetComponent)
+            return;
 
+        float direction = targetComponent.transform.position.x - transform.root.position.x;
 
+        _spriteFlipper.FaceDirection(direction);
+    }
     private void HandleAttackEnded()
     {
         if (_attack != null)
@@ -74,6 +76,5 @@ public class AttackBehaviour : AIBehaviour
         base.OnDisable();
         if (_attack != null)
             _attack.AttackEnded -= HandleAttackEnded;
-        _hasAttackedThisActivation = false;
     }
 }

@@ -21,6 +21,11 @@ public class SpriteFlipper : MonoBehaviour
 
     private void HandleDirectionChanged(float direction)
     {
+        FaceDirection(direction);
+    }
+
+    public void FaceDirection(float direction)
+    {
         if (_spriteRenderer == null || Mathf.Approximately(direction, 0f))
             return;
 
