@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0253151ed54f4de4f8ac3a1c3d3bbf43, type: 3}
   m_Name: Gold
   m_EditorClassIdentifier: Assembly-CSharp::Item
-  _name: Gold
   _sprite: {fileID: -4346390735350895921, guid: 47a6bf54abc240e4aa56fed0850ba9a2, type: 3}
   _prefab: {fileID: 758115780002354976, guid: 65733e254612ddf4f972952133079098, type: 3}
-  _heldItemId: 2
+  _itemType: 2
+  _runtimeAnimator: {fileID: 9100000, guid: fb2a4ccd094f4db4dbd2b9621cf0df5b, type: 2}

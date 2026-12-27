@@ -3,9 +3,22 @@ using UnityEngine;
 
 public class FlashEffect : SpriteEffect
 {
-    [SerializeField] private float _flashDuration = 0.2f;
-    private Coroutine _flashRoutine;
 
+    [SerializeField] protected Color _flashColor = Color.white;
+    [SerializeField] protected float _flashDuration = 0.2f;
+
+    protected Color _originalColor;
+
+    protected Coroutine _flashRoutine;
+
+
+    protected override void Awake()
+    {
+        base.Awake();
+
+        if (_targetRenderer != null)
+            _originalColor = _targetRenderer.color;
+    }
     public override void Trigger()
     {
         if (_targetRenderer == null) return;
@@ -14,14 +27,23 @@ public class FlashEffect : SpriteEffect
         _flashRoutine = StartCoroutine(FlashCoroutine());
     }
 
-    private void SetFlashState(bool flashed)
+
+    protected void SetFlashState(bool flashed)
     {
-        _targetRenderer.material.shader = flashed ? ShaderGUIText : ShaderSpritesDefault;
-        _targetRenderer.color = Color.white;
+        if (flashed) {
+            _targetRenderer.material.shader = ShaderGUIText;
+            _targetRenderer.color = _flashColor;
+        }
+        else
+        {
+            _targetRenderer.material.shader = ShaderSpritesDefault;
+            _targetRenderer.color = _originalColor;
+        }
     }
 
-    private IEnumerator FlashCoroutine()
+    protected IEnumerator FlashCoroutine()
     {
+        Debug.Log("Flash Coroutine");
         SetFlashState(true);
         yield return new WaitForSeconds(_flashDuration);
         SetFlashState(false);

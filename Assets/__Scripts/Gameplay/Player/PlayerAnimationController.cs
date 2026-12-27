@@ -48,7 +48,7 @@ namespace PixelRPG.Animation.Player {
 
         public void HoldItem(Item item)
         {
-            HeldItemId id = item != null ? item._heldItemId : HeldItemId.None;
+            ItemType id = item != null ? item._itemType : ItemType.None;
             _animator.SetFloat(AnimatorHashes.Player.HeldItem, (float)id);
         }
         #endregion

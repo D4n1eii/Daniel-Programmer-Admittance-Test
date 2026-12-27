@@ -1,7 +1,7 @@
 using System.Collections;
 using UnityEngine;
 
-public abstract class SpriteEffect : MonoBehaviour , IEffect
+public abstract class SpriteEffect : MonoBehaviour , INonDirectionalEffect
 {
     [SerializeField] protected SpriteRenderer _targetRenderer;
 
@@ -9,6 +9,11 @@ public abstract class SpriteEffect : MonoBehaviour , IEffect
     protected Shader ShaderSpritesDefault { get; private set; }
     protected Timer _timer;
 
+
+    public void SetTarget(SpriteRenderer target)
+    {
+        _targetRenderer = target;
+    }
     protected virtual void Awake()
     {
         ShaderGUIText = Shader.Find("GUI/Text Shader");

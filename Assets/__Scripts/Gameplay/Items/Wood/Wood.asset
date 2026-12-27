@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 0253151ed54f4de4f8ac3a1c3d3bbf43, type: 3}
   m_Name: Wood
   m_EditorClassIdentifier: Assembly-CSharp::Item
-  _name: Wood
   _sprite: {fileID: -3791318427878180659, guid: f59a1cd96ab3cd249a481a88796146e9, type: 3}
   _prefab: {fileID: 758115780002354976, guid: 65733e254612ddf4f972952133079098, type: 3}
-  _heldItemId: 3
+  _itemType: 3
+  _runtimeAnimator: {fileID: 0}

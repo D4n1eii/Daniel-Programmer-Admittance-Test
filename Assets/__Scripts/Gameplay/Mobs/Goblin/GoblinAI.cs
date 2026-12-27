@@ -8,10 +8,9 @@ public class GoblinAI : GenericMobAI<MobStates.Goblin>
     private WanderBehaviour _wanderingBehaviour;
     private IdleBehaviour _idleBehaviour;
     private AttackBehaviour _attackBehaviour;
+    private PersecuteBehaviour _persecuteBehaviour;
 
-    [SerializeField] private float _detectionInterval = 0.25f;
-    private Timer _detectionTimer;
-    private bool _isDetectionReady = true;
+    private ThreatDetector _threatDetector;
 
     protected override void Start()
     {
@@ -21,11 +20,12 @@ public class GoblinAI : GenericMobAI<MobStates.Goblin>
     }
     protected override void Awake()
     {
-        _detectionTimer = GetComponent<Timer>();
         base.Awake();
         _wanderingBehaviour = GetBehaviour<WanderBehaviour>();
         _idleBehaviour = GetBehaviour<IdleBehaviour>();
         _attackBehaviour = GetBehaviour<AttackBehaviour>();
+        _persecuteBehaviour = GetBehaviour<PersecuteBehaviour>();
+        _threatDetector = GetComponent<ThreatDetector>();
     }
     protected override void OnEnable()
     {
@@ -33,14 +33,9 @@ public class GoblinAI : GenericMobAI<MobStates.Goblin>
         _wanderingBehaviour.WanderCompleted += HandleWanderCompleted;
         _idleBehaviour.IdleCompleted += HandleIdleCompleted;
         _attackBehaviour.AttackCompleted += HandleAttackCompleted;
-
-        _isDetectionReady = true;
-
-        if (_detectionTimer != null)
-        {
-            _detectionTimer.TimerEnd += HandleDetectionTimerEnded; 
-            _detectionTimer.StartTimer(_detectionInterval);
-        }
+        _threatDetector.TargetAcquired += HandleTargetAcquired;
+        _threatDetector.TargetLost += HandleTargetLost;
+        
     }
 
     protected override void OnDisable()
@@ -49,76 +44,92 @@ public class GoblinAI : GenericMobAI<MobStates.Goblin>
         _wanderingBehaviour.WanderCompleted -= HandleWanderCompleted;
         _idleBehaviour.IdleCompleted -= HandleIdleCompleted;
         _attackBehaviour.AttackCompleted -= HandleAttackCompleted;
-        if (_detectionTimer != null)
-            _detectionTimer.TimerEnd -= HandleDetectionTimerEnded;
-
-
-    }
-
-    private void HandleDetectionTimerEnded()
-    {
-        _isDetectionReady = true;
+        _threatDetector.TargetAcquired -= HandleTargetAcquired;
+        _threatDetector.TargetLost -= HandleTargetLost;
     }
 
     private void Update()
     {
-        if (!_isDetectionReady)
+        if (_currentBehaviour is AttackBehaviour)
             return;
 
-        _isDetectionReady = false;
-        _detectionTimer?.StartTimer(_detectionInterval);
+        if (_attackBehaviour.HasTargetInRange() && !_attackBehaviour.IsAttackBusy)
+            SetActiveBehavior(_attackBehaviour);
+    }
 
-        if (_attackBehaviour == null)
-            return;
+    private void HandleTargetAcquired(IDamageable target)
+    {
+        _persecuteBehaviour.SetTarget(target);
+        _attackBehaviour.SetTarget(target);
 
         if (_currentBehaviour is AttackBehaviour)
             return;
 
-        if (_attackBehaviour.IsAttackBusy)
+        SetActiveBehavior(_persecuteBehaviour);
+    }
+    private void HandleTargetLost()
+    {
+        if (_currentBehaviour is AttackBehaviour)
             return;
 
-        if (_attackBehaviour.HasTargetInRange())
-        {
-
-            SetActiveBehavior(_attackBehaviour);
-        }
+        SetActiveBehavior(_wanderingBehaviour);
     }
     private void HandleWanderCompleted()
     {
-        SetActiveBehavior(_idleBehaviour);
+        if (_threatDetector.CurrentTarget != null)
+            SetActiveBehavior(_persecuteBehaviour);
+        else
+            SetActiveBehavior(_idleBehaviour);
     }
 
     private void HandleAttackCompleted()
     {
-        SetActiveBehavior(_idleBehaviour);
+        IDamageable target = _threatDetector.CurrentTarget;
+
+        if (target != null)
+        {
+            _persecuteBehaviour.SetTarget(target);
+            SetActiveBehavior(_persecuteBehaviour);
+        }
+        else
+        {
+            SetActiveBehavior(_wanderingBehaviour);
+        }
     }
+
 
     protected override void HandleIdleCompleted()
     {
-        SetActiveBehavior(_wanderingBehaviour);
+        if (_threatDetector.CurrentTarget != null)
+            SetActiveBehavior(_persecuteBehaviour);
+        else
+            SetActiveBehavior(_wanderingBehaviour);
     }
 
 
-    protected override void SetActiveBehavior(IBehaviour target)
+    protected override void SetActiveBehavior(IBehaviour behaviour)
     {
-        if (target == null || target == _currentBehaviour)
+        if (behaviour == null || behaviour == _currentBehaviour)
             return;
-        base.SetActiveBehavior(target);
+        base.SetActiveBehavior(behaviour);
 
-        switch (target)
+        switch (behaviour)
         {
             case WanderBehaviour:
-                NotifyBehaviorStateChanged(GoblinState.Wandering);
+                    NotifyBehaviorStateChanged(GoblinState.Wandering);
                 break;
 
             case IdleBehaviour:
-                NotifyBehaviorStateChanged(GoblinState.Idle);
+                    NotifyBehaviorStateChanged(GoblinState.Idle);
 
                 break;
 
             case AttackBehaviour:
-                NotifyBehaviorStateChanged(GoblinState.Attacking);
+                    NotifyBehaviorStateChanged(GoblinState.Attacking);
+                break;
 
+            case PersecuteBehaviour:
+                    NotifyBehaviorStateChanged(GoblinState.Persecuting);
                 break;
 
         }

@@ -22,34 +22,34 @@ AnimationClip:
     curve:
     - time: 0
       value: {fileID: 2319856288088244163, guid: cee0c08928b16c4438d0001d71893830, type: 3}
-    - time: 0.1
+    - time: 0.083333336
       value: {fileID: -3562576923617104382, guid: cee0c08928b16c4438d0001d71893830, type: 3}
-    - time: 0.2
+    - time: 0.16666667
       value: {fileID: -7349116212589438002, guid: cee0c08928b16c4438d0001d71893830, type: 3}
-    - time: 0.3
+    - time: 0.25
       value: {fileID: -4662078214707794950, guid: cee0c08928b16c4438d0001d71893830, type: 3}
-    - time: 0.4
+    - time: 0.33333334
       value: {fileID: -6617081139439527395, guid: cee0c08928b16c4438d0001d71893830, type: 3}
-    - time: 0.5
+    - time: 0.41666666
       value: {fileID: -6189691028752884913, guid: cee0c08928b16c4438d0001d71893830, type: 3}
-    - time: 0.6
+    - time: 0.5
       value: {fileID: 7296908222152865420, guid: cee0c08928b16c4438d0001d71893830, type: 3}
-    - time: 0.7
+    - time: 0.5833333
       value: {fileID: -2352777100355612254, guid: cee0c08928b16c4438d0001d71893830, type: 3}
-    - time: 0.8
+    - time: 0.6666667
       value: {fileID: -3659949348702606643, guid: cee0c08928b16c4438d0001d71893830, type: 3}
-    - time: 0.9
+    - time: 0.75
       value: {fileID: 5630160346097760845, guid: cee0c08928b16c4438d0001d71893830, type: 3}
-    - time: 1
+    - time: 0.8333333
       value: {fileID: 5439255145328125195, guid: cee0c08928b16c4438d0001d71893830, type: 3}
-    - time: 1.1
+    - time: 0.9166667
       value: {fileID: -8736350461500244166, guid: cee0c08928b16c4438d0001d71893830, type: 3}
     attribute: m_Sprite
     path: 
     classID: 212
     script: {fileID: 0}
     flags: 2
-  m_SampleRate: 10
+  m_SampleRate: 12
   m_WrapMode: 0
   m_Bounds:
     m_Center: {x: 0, y: 0, z: 0}
@@ -84,7 +84,7 @@ AnimationClip:
     m_AdditiveReferencePoseClip: {fileID: 0}
     m_AdditiveReferencePoseTime: 0
     m_StartTime: 0
-    m_StopTime: 1.2
+    m_StopTime: 1
     m_OrientationOffsetY: 0
     m_Level: 0
     m_CycleOffset: 0

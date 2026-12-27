@@ -25,16 +25,16 @@ public class ResourceFeedbackRelay : MonoBehaviour
 
     private void HandleDamaged()
     {
-        _visualFeedback.PlayImpact(); 
+        _visualFeedback.PlayDepletedFeedback(); 
     }
 
     private void HandleRestore()
     {
-        _visualFeedback.PlayRestore();
+        _visualFeedback.PlayHealingFeedback();
     }
 
     private void HandleDepleted()
     {
-        _visualFeedback.PlayDepleted();
+        _visualFeedback.PlayDeathFeedback();
     }
 }

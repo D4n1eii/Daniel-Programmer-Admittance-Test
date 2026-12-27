@@ -12,7 +12,7 @@ public class WorldObjectDestructor : MonoBehaviour
     [SerializeField] protected float _destroyDelay = 0.5f;
     [SerializeField] protected float _flashHoldDuration = 0.1f;
     [Header("Optional Effects")]
-    [SerializeField] protected EffectCoordinator _effects;
+    [SerializeField] protected EffectCoordinator _effectCoordinator;
 
 
     protected IDepletable _depletable;
@@ -28,8 +28,8 @@ public class WorldObjectDestructor : MonoBehaviour
         if (_spriteRenderer == null)
             _spriteRenderer = GetComponentInChildren<SpriteRenderer>(true);
 
-        if (_effects == null)
-            _effects = GetComponentInChildren<EffectCoordinator>(true);
+        if (_effectCoordinator == null)
+            _effectCoordinator = GetComponentInChildren<EffectCoordinator>(true);
     }
 
     protected virtual void OnEnable()
@@ -66,9 +66,11 @@ public class WorldObjectDestructor : MonoBehaviour
         if (_isCleaningUp) return;
         _isCleaningUp = true;
 
-        if (_effects != null)
-            _effects.TriggerEffects();
-
+        if (_effectCoordinator != null)
+        {
+            _effectCoordinator.RequestNonDirectionalEffect(EffectType.Flash);
+            _effectCoordinator.RequestNonDirectionalEffect(EffectType.Squash);
+        }
         StartCoroutine(CleanUpCoroutine());
     }
 

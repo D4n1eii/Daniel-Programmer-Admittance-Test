@@ -14,12 +14,12 @@ namespace PixelRPG.Gameplay.Mobs {
     public abstract class RangeContainer : MonoBehaviour
     {
         #region Private Serializable Fields
-        [SerializeField] protected Shape _shape = Shape.Circle;
         #endregion
         #region Protected Fields
         protected Collider2D _collider;
+        protected Shape _shape = Shape.Circle;
 
-        [SerializeField] private LayerMask _targetLayers = 8;
+        [SerializeField] private LayerMask _targetLayers = Physics2D.AllLayers;
         #endregion
 
         protected float _size;
@@ -38,6 +38,11 @@ namespace PixelRPG.Gameplay.Mobs {
             if (_size > 0f && _collider is CircleCollider2D circle)
             {
                 circle.radius = _size;
+            }
+
+            if (_size > 0f && _collider is BoxCollider2D box)
+            {
+                box.size = new Vector2(_size, _size);
             }
         }
 
@@ -76,6 +81,11 @@ namespace PixelRPG.Gameplay.Mobs {
             RangeSet?.Invoke(_collider);
 
         }
+
+        public void SetShape(Shape shape)
+        {
+            _shape = shape;
+        }
         #endregion
 
         public T[] GetTargets<T>(bool includeParents = true, bool includeChildren = true) where T : class
@@ -107,16 +117,6 @@ namespace PixelRPG.Gameplay.Mobs {
 
             return targets.ToArray();
         }
-
-
-
-
-        private void OnDrawGizmosSelected()
-        {
-            Gizmos.color = Color.red;
-            Gizmos.DrawWireSphere(transform.position, Size);
-        }
-
     }
 
 

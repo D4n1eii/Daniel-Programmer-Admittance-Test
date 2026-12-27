@@ -19,7 +19,7 @@ public class PlayerAxeBehavior : PlayerToolBehaviour
         {
             if (target is Component component)
             {
-                PopUpManager.RequestPopUp(PopUpType.Work, amount, component.transform.position);
+                PopUpManager.RequestPopUp(PopUpType.Axe, amount, component.transform.position);
             }
             target.Chop(amount);
         }

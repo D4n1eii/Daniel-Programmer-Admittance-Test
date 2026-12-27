@@ -4,7 +4,15 @@ namespace PixelRPG.Animation
 {
     public static class AnimatorHashes
     {
+        public abstract class DroppedItem
+        {
+            public static readonly int IsDropped = Animator.StringToHash("IsDropped");
+        }
 
+        public class GoldDrop : DroppedItem
+        {
+            public static readonly int Shine = Animator.StringToHash("Shine");
+        }
         public class MoveableEntity
         {
             public static readonly int IsMoving = Animator.StringToHash("isMoving");

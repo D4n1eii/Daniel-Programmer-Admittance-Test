@@ -11,7 +11,7 @@ GameObject:
   - component: {fileID: 5152619218485272705}
   - component: {fileID: 6356645037619738000}
   - component: {fileID: 6874065799682476905}
-  m_Layer: 7
+  m_Layer: 9
   m_Name: Health
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -70,7 +70,7 @@ GameObject:
   m_Component:
   - component: {fileID: 3605787504222392162}
   - component: {fileID: 7795194607946653559}
-  m_Layer: 7
+  m_Layer: 9
   m_Name: DropTable
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -117,7 +117,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5491943467686524761}
   - component: {fileID: 4203038088156523088}
-  m_Layer: 7
+  m_Layer: 9
   m_Name: Visual
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -213,7 +213,7 @@ GameObject:
   - component: {fileID: 850916020243244495}
   - component: {fileID: 704815946123905896}
   - component: {fileID: 1693172645709079409}
-  m_Layer: 7
+  m_Layer: 9
   m_Name: Effects
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -312,7 +312,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4931880685000021760}
   - component: {fileID: 5761783625762894762}
-  m_Layer: 7
+  m_Layer: 9
   m_Name: HealthFeedbackRelay
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -359,7 +359,7 @@ GameObject:
   - component: {fileID: 1241425798239851528}
   - component: {fileID: 8199016673890448741}
   - component: {fileID: 5446498526212160943}
-  m_Layer: 7
+  m_Layer: 9
   m_Name: Mob
   m_TagString: Untagged
   m_Icon: {fileID: 0}

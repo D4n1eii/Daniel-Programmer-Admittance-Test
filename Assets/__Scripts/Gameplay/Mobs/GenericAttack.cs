@@ -8,23 +8,25 @@ using UnityEngine;
 public abstract class GenericAttack<TRange> : MonoBehaviour , IAttack where TRange : RangeContainer 
 {
 
+    [SerializeField] protected float _damage = 10;
+
     [SerializeField] protected LayerMask _damageableLayers;
 
     public event Action AttackStarted;
     public event Action AttackEnded;
 
-    protected Timer _attackCooldown;
+    protected Timer _attackCooldownTimer;
 
     protected bool _canAttack = true;
 
     protected TRange _attackRange;
 
-    public bool IsBusy => !_canAttack;
+    public virtual bool IsBusy => !_canAttack;
 
 
     protected virtual void Awake()
     {
-        _attackCooldown = GetComponent<Timer>();
+        _attackCooldownTimer = GetComponent<Timer>();
     }
 
     protected virtual void Start()
@@ -36,11 +38,11 @@ public abstract class GenericAttack<TRange> : MonoBehaviour , IAttack where TRan
 
     protected virtual void OnEnable()
     {
-        _attackCooldown.TimerEnd += OnAttackCooldown;
+        _attackCooldownTimer.TimerEnd += OnAttackCooldown;
     }
     protected virtual void OnDisable()
     {
-        _attackCooldown.TimerEnd -= OnAttackCooldown;
+        _attackCooldownTimer.TimerEnd -= OnAttackCooldown;
     }
 
     protected virtual void OnAttackCooldown()
@@ -57,7 +59,7 @@ public abstract class GenericAttack<TRange> : MonoBehaviour , IAttack where TRan
 
         if (!_canAttack) return;
         _canAttack = false;
-        _attackCooldown.StartTimer(PlayerStats.AttackCooldown);
+        _attackCooldownTimer.StartTimer(PlayerStats.AttackCooldown);
         AttackStarted?.Invoke();
 
 
@@ -73,8 +75,8 @@ public abstract class GenericAttack<TRange> : MonoBehaviour , IAttack where TRan
             Vector2 direction = component != null
                ? ((Vector2)(component.transform.position - transform.position)).normalized
                : Vector2.zero;
-            target.TakeDamage(50, direction);
-            PopUpManager.RequestPopUp(PopUpType.Damage, 50, transform.position);
+            target.TakeDamage(_damage, direction);
+            PopUpManager.RequestPopUp(PopUpType.Damage, _damage, transform.position);
         }
     }
 

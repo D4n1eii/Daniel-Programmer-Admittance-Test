@@ -19,7 +19,7 @@ public class PlayerPickaxeBehavior : PlayerToolBehaviour
         {
             if (target is Component component)
             {
-                PopUpManager.RequestPopUp(PopUpType.Work, amount, component.transform.position);
+                PopUpManager.RequestPopUp(PopUpType.Pickaxe, amount, component.transform.position);
             }
             target.Mine(amount);
         }

@@ -14,6 +14,7 @@ public class ShoveEffect : MonoBehaviour , IDirectionalEffect
 
         _mobRigidBody2D.linearVelocity = Vector2.zero;
         _mobRigidBody2D.AddForce(knockback, ForceMode2D.Impulse);
+        Debug.Log("Shoving");
 
         if (_movement != null)
             _movement.PauseForKnockback(_duration); 

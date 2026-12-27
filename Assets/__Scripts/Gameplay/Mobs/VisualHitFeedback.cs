@@ -4,25 +4,32 @@ public class VisualHitFeedback : MonoBehaviour
 {
     [SerializeField] private EffectCoordinator _effectCoordinator;
 
-    public void PlayImpact()
+    public void PlayDamageFeedback()
     {
-        _effectCoordinator?.TriggerEffects();
+        _effectCoordinator.RequestNonDirectionalEffect(EffectType.Flash);
+        _effectCoordinator.RequestNonDirectionalEffect(EffectType.Squash);
     }
 
-    public void PlayDirectionalImpact(Vector2 direction)
+    public void PlayKnockbackFeedback(Vector2 direction)
     {
-        _effectCoordinator.TriggerEffects(direction);
+        _effectCoordinator.RequestDirectionalEffect(EffectType.Shove, direction);
     }
 
-    public void PlayRestore()
+    public void PlayDepletedFeedback()
     {
-        _effectCoordinator?.TriggerEffects();
+        _effectCoordinator.RequestNonDirectionalEffect(EffectType.Flash);
+        _effectCoordinator.RequestNonDirectionalEffect(EffectType.Squash);
+
     }
 
-    public void PlayDepleted()
+    public void PlayHealingFeedback()
     {
-        _effectCoordinator?.TriggerEffects();
+        _effectCoordinator.RequestNonDirectionalEffect(EffectType.Flash);
+        _effectCoordinator.RequestNonDirectionalEffect(EffectType.Squash);
     }
 
-
+    public void PlayDeathFeedback()
+    {
+        // Request whichever effects you want for death.
+    }
 }

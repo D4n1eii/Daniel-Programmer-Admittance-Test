@@ -2,12 +2,12 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-public enum HeldItemId
+public enum ItemType
 {
     None = 0,
     Meat = 1,
     Gold = 2,
-    Log = 3
+    Wood = 3
 }
 
 [CreateAssetMenu(fileName = "PlayerInventory", menuName = "Scriptable Objects/PlayerInventory")]

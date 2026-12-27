@@ -1,37 +1,68 @@
+using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.InputSystem;
 
+
+public enum EffectType
+{
+    Flash,
+    Shove,
+    Squash,
+    WindUpFlash
+}
 public class EffectCoordinator : MonoBehaviour
 {
-    [SerializeField] private IEffect[] _effects;
-    [SerializeField] private IDirectionalEffect[] _directionalEffects;
-
+    [SerializeField] private List<EffectEntry> _effectEntries = new();
+    Dictionary<EffectType, List<IEffectBase>> _effectLookUpDictionary;
 
     private void Awake()
     {
-        _effects = GetComponents<IEffect>();
-        _directionalEffects = GetComponents<IDirectionalEffect>();
+        _effectLookUpDictionary = new Dictionary<EffectType, List<IEffectBase>>();
 
-    }
-    public void TriggerEffects()
-    {
-        foreach (IEffect effect in _effects)
+        foreach (EffectEntry entry in _effectEntries)
         {
-            effect.Trigger();
-        }
-    }
+            if (entry.effect is not IEffectBase effect)
+            {
+                Debug.LogWarning($"Invalid effect assigned to {entry.effectType}", this);
+                continue;
+            }
 
-    public void TriggerEffects(Vector2 knockback)
-    {
-        foreach (IEffect effect in _effects)
-        {
-            if (effect == null) continue;
-            effect.Trigger();
+            if (!_effectLookUpDictionary.TryGetValue(entry.effectType, out List<IEffectBase> effects))
+            {
+                effects = new List<IEffectBase>();
+                _effectLookUpDictionary.Add(entry.effectType, effects);
+            }
+            effects.Add(effect);
         }
 
-        foreach (IDirectionalEffect directional in _directionalEffects)
+
+
+    }
+
+    public void RequestNonDirectionalEffect(EffectType effectType)
+    {
+
+        if (!_effectLookUpDictionary.TryGetValue(effectType, out var effects))
+            return;
+        foreach (IEffectBase effect in effects)
         {
-            if (directional == null) continue;
-            directional.Trigger(knockback);
+            if (effect is INonDirectionalEffect nonDirectionalEffect)
+            {
+                nonDirectionalEffect.Trigger();
+            }
+        }
+               
+    }
+    public void RequestDirectionalEffect(EffectType effectType, Vector2 knockback)
+    {
+        if (!_effectLookUpDictionary.TryGetValue(effectType, out var effects))
+            return;
+        foreach (IEffectBase effect in effects)
+        {
+            if (effect is IDirectionalEffect directional)
+            {
+                directional.Trigger(knockback);
+            }
         }
     }
 }

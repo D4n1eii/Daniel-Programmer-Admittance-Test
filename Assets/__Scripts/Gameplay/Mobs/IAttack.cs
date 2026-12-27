@@ -1,4 +1,5 @@
 using System;
+using UnityEngine;
 
 public interface IAttack
 {
@@ -7,4 +8,5 @@ public interface IAttack
     event Action AttackEnded;
     void Attack();
     bool HasTargetInRange();
+
 }

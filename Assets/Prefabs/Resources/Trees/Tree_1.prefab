@@ -12,7 +12,7 @@ GameObject:
   - component: {fileID: 3596404670051868402}
   - component: {fileID: 2259563392632746645}
   - component: {fileID: 1735211079801496355}
-  m_Layer: 3
+  m_Layer: 7
   m_Name: Tree_1
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -56,7 +56,7 @@ MonoBehaviour:
   _spriteRenderer: {fileID: 0}
   _destroyDelay: 1
   _flashHoldDuration: 0.1
-  _effects: {fileID: 0}
+  _effectCoordinator: {fileID: 0}
 --- !u!114 &2259563392632746645
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -208,6 +208,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cda7233023523bd4f970b2de4cb914f4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::EffectCoordinator
+  _effectEntries:
+  - effectType: 0
+    effect: {fileID: 5006732439079085754}
+  - effectType: 2
+    effect: {fileID: 1537952686546487152}
 --- !u!114 &5006732439079085754
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -221,6 +226,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FlashEffect
   _targetRenderer: {fileID: 174837668643739067}
+  _flashColor: {r: 1, g: 1, b: 1, a: 1}
   _flashDuration: 0.2
 --- !u!114 &1537952686546487152
 MonoBehaviour:
@@ -261,7 +267,7 @@ GameObject:
   - component: {fileID: 174837668643739067}
   - component: {fileID: 1387451741025760930}
   - component: {fileID: 5505069461885685669}
-  m_Layer: 3
+  m_Layer: 7
   m_Name: Visual
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -401,7 +407,7 @@ GameObject:
   m_Component:
   - component: {fileID: 5688547990501003071}
   - component: {fileID: 7278001243010443167}
-  m_Layer: 3
+  m_Layer: 7
   m_Name: DropTable
   m_TagString: Untagged
   m_Icon: {fileID: 0}
