@@ -7,6 +7,12 @@ public static class MobStates
         Wandering
     }
 
+    public enum RubberDuck
+    {
+        Idle,
+        Wandering
+    }
+
     public enum Sheep
     {
         Idle,

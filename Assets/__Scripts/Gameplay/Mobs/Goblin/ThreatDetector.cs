@@ -56,8 +56,11 @@ public class ThreatDetector : MonoBehaviour
             if (newTarget != null)
             {
                 _currentTarget = newTarget;
-                    
+                
                 TargetAcquired?.Invoke(_currentTarget);
+       
+                SignalPopUpManager.RequestThreatPopup(transform.position,transform,new Vector3(0f, 0.3f, 0f)
+);
             }
             else
             {
@@ -90,7 +93,6 @@ public class ThreatDetector : MonoBehaviour
             {
                 minimumDistance = distance;
                 closestTarget = target;
-                Debug.Log($"AFter finding closes target {closestTarget.ToString()}");
             }
         }
         return closestTarget;

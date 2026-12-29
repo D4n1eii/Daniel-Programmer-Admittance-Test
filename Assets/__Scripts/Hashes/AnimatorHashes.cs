@@ -6,12 +6,19 @@ namespace PixelRPG.Animation
     {
         public abstract class DroppedItem
         {
-            public static readonly int IsDropped = Animator.StringToHash("IsDropped");
+            public static readonly int Transition = Animator.StringToHash("Transition");
         }
 
         public class GoldDrop : DroppedItem
         {
-            public static readonly int Shine = Animator.StringToHash("Shine");
+        }
+
+        public class MeatDrop : DroppedItem
+        {
+        }
+
+        public class WoodDrop : DroppedItem
+        {
         }
         public class MoveableEntity
         {
@@ -36,9 +43,12 @@ namespace PixelRPG.Animation
         }
         public class Sheep : FriendlyMob
         {
-            public static readonly int Meat = Animator.StringToHash("meat");
-
             public static readonly int IsEating = Animator.StringToHash("isEating");
+        }
+
+        public class RubberDuck : FriendlyMob
+        {
+
         }
 
         public class Goblin : UnfriendlyMob
@@ -49,6 +59,48 @@ namespace PixelRPG.Animation
 
         public class Monk : FriendlyMob
         {
+
+        }
+
+
+        public abstract class ResourceHolder
+        {
+
+        }
+
+        public class EverGreenSource : ResourceHolder
+        {
+            public static readonly int Blow = Animator.StringToHash("Blow");
+
+        }
+
+        public class GoldRockSource : ResourceHolder
+        {
+            public static readonly int Shine = Animator.StringToHash("Shine");
+
+        }
+
+        public abstract class Decoration
+        {
+
+        }
+
+        public class Bush : Decoration
+        {
+            public static readonly int Blow = Animator.StringToHash("Blow");
+
+            public static readonly int HasTargets = Animator.StringToHash("HasTargets");
+        }
+
+        public class WaterRock : Decoration
+        {
+            public static readonly int Buoy = Animator.StringToHash("Buoy");
+
+        }
+
+        public class Cloud : Decoration
+        {
+            public static readonly int Float = Animator.StringToHash("Float");
 
         }
 

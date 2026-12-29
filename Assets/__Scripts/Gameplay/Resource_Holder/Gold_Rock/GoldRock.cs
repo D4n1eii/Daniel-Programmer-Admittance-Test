@@ -1,18 +1,10 @@
-using System;
-using UnityEngine;
 
-public class GoldRock : MonoBehaviour, IMineable
+
+public class GoldRock : Rock
 {
-    [SerializeField] private ResourceHealth _goldResourceHealth;
 
-    public event Action Depleted;
-
-
-    public void Mine(float damage)
+    public override void Mine(float damage)
     {
-        if (_goldResourceHealth == null) return;
-        _goldResourceHealth.ApplyWear(damage);
+        base.Mine(damage);
     }
-
-
 }

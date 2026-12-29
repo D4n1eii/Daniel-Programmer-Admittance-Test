@@ -13,7 +13,7 @@ GameObject:
   - component: {fileID: 3751145217844073826}
   - component: {fileID: 9048256522114219208}
   - component: {fileID: 706178546115618366}
-  m_Layer: 7
+  m_Layer: 8
   m_Name: Effects
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -65,8 +65,35 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FlashEffect
   _targetRenderer: {fileID: 6563971416058233009}
-  _flashColor: {r: 1, g: 1, b: 1, a: 1}
-  _flashDuration: 0.2
+  spriteRenderer: {fileID: 6563971416058233009}
+  flashColor: {r: 1, g: 1, b: 1, a: 1}
+  flashDuration: 0.2
+  flashCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 1
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 1
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  affectChildren: 0
+  requiredShader: {fileID: -6465566751694194690, guid: 40e6fdb293fc6e745aa220a1e58d4d68, type: 3}
 --- !u!114 &9048256522114219208
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -80,6 +107,42 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SquashEffect
   _targetRenderer: {fileID: 6563971416058233009}
+  affect: {fileID: 8026528955117719319}
+  maxStretch: 1.2
+  duration: 0.35
+  animateCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 9.25
+      outSlope: 9.25
+      tangentMode: 0
+      weightedMode: 3
+      inWeight: 0
+      outWeight: 0.053
+    - serializedVersion: 3
+      time: 0.2
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 3
+      inWeight: 0.3333
+      outWeight: 0.3333
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!114 &706178546115618366
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -103,7 +166,7 @@ GameObject:
   m_Component:
   - component: {fileID: 4422606214989509903}
   - component: {fileID: 650305749597906710}
-  m_Layer: 7
+  m_Layer: 8
   m_Name: HealthFeedbackRelay
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -137,7 +200,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: b901c5561dc88f04e95e23f1a9fcc793, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::HealthFeedbackRelay
-  _visualFeedback: {fileID: 0}
+  _visualFeedback: {fileID: 706178546115618366}
   _health: {fileID: 3765661355289231103}
 --- !u!1 &6696496868238760745
 GameObject:
@@ -149,7 +212,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1204705429727646465}
   - component: {fileID: 3765661355289231103}
-  m_Layer: 3
+  m_Layer: 8
   m_Name: Health
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -198,15 +261,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 4316175491529468333, guid: 4898b931f940c7541ae209ce53de9413, type: 3}
       propertyPath: m_Layer
-      value: 3
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 5579205340381883701, guid: 4898b931f940c7541ae209ce53de9413, type: 3}
       propertyPath: m_LocalPosition.x
-      value: 0.5
+      value: -2.066081
       objectReference: {fileID: 0}
     - target: {fileID: 5579205340381883701, guid: 4898b931f940c7541ae209ce53de9413, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.5
+      value: 1.951518
       objectReference: {fileID: 0}
     - target: {fileID: 5579205340381883701, guid: 4898b931f940c7541ae209ce53de9413, type: 3}
       propertyPath: m_LocalPosition.z
@@ -250,7 +313,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8483244094178826694, guid: 4898b931f940c7541ae209ce53de9413, type: 3}
       propertyPath: m_Layer
-      value: 3
+      value: 8
       objectReference: {fileID: 0}
     - target: {fileID: 8726090437661123219, guid: 4898b931f940c7541ae209ce53de9413, type: 3}
       propertyPath: m_FlipX
@@ -262,7 +325,7 @@ PrefabInstance:
       objectReference: {fileID: -6871032511782127585, guid: de46fda70757e174583431f61769be37, type: 3}
     - target: {fileID: 8726090437661123219, guid: 4898b931f940c7541ae209ce53de9413, type: 3}
       propertyPath: m_SortingLayer
-      value: 3
+      value: 9
       objectReference: {fileID: 0}
     - target: {fileID: 8726090437661123219, guid: 4898b931f940c7541ae209ce53de9413, type: 3}
       propertyPath: m_SortingLayerID

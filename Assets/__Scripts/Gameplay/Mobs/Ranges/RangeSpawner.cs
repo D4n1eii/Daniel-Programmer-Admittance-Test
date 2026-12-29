@@ -5,7 +5,7 @@ using UnityEngine;
 public abstract class RangeSpawner : MonoBehaviour
 {
     public RangeContainer SpawnedRange { get; protected set; }
-    public event Action<RangeContainer> RangeSpawned;
+    public event Action RangeSpawned;
 
     [SerializeField] protected Shape _shape = Shape.Circle;
 
@@ -27,6 +27,6 @@ public abstract class RangeSpawner : MonoBehaviour
     protected void SetSpawnedRange(RangeContainer range)
     {
         SpawnedRange = range;
-        RangeSpawned?.Invoke(SpawnedRange);
+        RangeSpawned?.Invoke();
     }
 }

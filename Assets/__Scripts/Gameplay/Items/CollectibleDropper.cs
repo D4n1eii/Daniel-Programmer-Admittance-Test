@@ -1,4 +1,4 @@
-using Unity.VisualScripting;
+using NerdMonkeysPrototype.Generated;
 using UnityEngine;
 
 public abstract class CollectibleDropper : MonoBehaviour
@@ -25,24 +25,24 @@ public abstract class CollectibleDropper : MonoBehaviour
     {
         if (_dropTable == null || _dropTable._items == null) return;
 
-        foreach (Item item in _dropTable._items)
+        foreach (ItemData item in _dropTable._items)
         {
             if (item == null || item._prefab == null) continue;
             SpawnDrop(item);
         }
     }
 
-    private void SpawnDrop(Item item)
+    private void SpawnDrop(ItemData item)
     {
         GameObject drop = Instantiate(item._prefab, transform.position, Quaternion.identity);
         ConfigureDrop(drop, item);
     }
 
-    private void ConfigureDrop(GameObject drop, Item item)
+    private void ConfigureDrop(GameObject drop, ItemData item)
     {
         drop.name = item._itemType.ToString();
 
-        if (drop.TryGetComponent(out ItemPickupInfo pickupInfo))
+        if (drop.TryGetComponent(out WorldItem pickupInfo))
             pickupInfo._item = item;
 
         Transform pickupTransform = pickupInfo.transform;
@@ -60,12 +60,25 @@ public abstract class CollectibleDropper : MonoBehaviour
         }
     }
 
-    private void ConfigureVisuals(Item item,Transform pickupTranform)
+    private void ConfigureVisuals(ItemData item,Transform pickupTranform)
     {
         GameObject visuals = CreateChild("Visuals",item,pickupTranform);
 
 
         SpriteRenderer sr = visuals.AddComponent<SpriteRenderer>();
+        Material newMat = Resources.Load<Material>("Materials/Juicer_SpriteUnlit");
+
+        if (sr != null)
+        {
+            sr.sortingLayerName = LayerNames.PopUps;
+            sr.sortingOrder = 10;
+        }
+
+        if (newMat != null)
+        {
+            sr.material = newMat;
+        }
+
         Animator animator = visuals.AddComponent<Animator>();
         
         RuntimeAnimatorController controller = item._runtimeAnimator != null
@@ -84,11 +97,19 @@ public abstract class CollectibleDropper : MonoBehaviour
             case (ItemType.Gold):
                 visuals.AddComponent<GoldDropAnimationController>();
                 break;
+
+            case (ItemType.Wood):
+                visuals.AddComponent<WoodDropAnimationController>();
+                break;
+
+            case (ItemType.Meat):
+                visuals.AddComponent<MeatDropAnimationController>();
+                break;
         }
         
     }
 
-    private static GameObject CreateChild(string name,Item parent,Transform pickupTransform)
+    private static GameObject CreateChild(string name,ItemData parent,Transform pickupTransform)
     {
         GameObject child = new GameObject(name);
         child.transform.SetParent(pickupTransform, worldPositionStays: false);

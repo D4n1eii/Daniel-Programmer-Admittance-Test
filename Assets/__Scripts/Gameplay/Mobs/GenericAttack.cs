@@ -1,5 +1,4 @@
 using PixelRPG.Gameplay.Mobs;
-using PixelRPG.Gameplay.Player.Tool;
 using System;
 using System.Collections.Generic;
 using UnityEngine;
@@ -76,7 +75,7 @@ public abstract class GenericAttack<TRange> : MonoBehaviour , IAttack where TRan
                ? ((Vector2)(component.transform.position - transform.position)).normalized
                : Vector2.zero;
             target.TakeDamage(_damage, direction);
-            PopUpManager.RequestPopUp(PopUpType.Damage, _damage, transform.position);
+            TextPopUpManager.RequestDamagePopUp(component.transform.position, _damage);
         }
     }
 

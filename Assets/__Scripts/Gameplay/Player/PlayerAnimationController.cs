@@ -46,7 +46,7 @@ namespace PixelRPG.Animation.Player {
         #region Private Methods
 
 
-        public void HoldItem(Item item)
+        public void HoldItem(ItemData item)
         {
             ItemType id = item != null ? item._itemType : ItemType.None;
             _animator.SetFloat(AnimatorHashes.Player.HeldItem, (float)id);

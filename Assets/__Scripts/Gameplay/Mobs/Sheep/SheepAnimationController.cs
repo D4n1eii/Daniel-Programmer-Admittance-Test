@@ -1,7 +1,5 @@
 using PixelRPG.Animation;
 using PixelRPG.Animation.Mobs;
-using UnityEngine;
-using UnityEngine.UIElements;
 using SheepState = MobStates.Sheep;
 
 public class SheepAnimationController : GenericMobAnimationController<SheepAI, SheepState>

@@ -46,6 +46,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::ResourceDropper
   _dropTable: {fileID: 11400000, guid: 1ab58a0a14de678438fe36bcb8d812e3, type: 2}
   _dropImpulse: 3
+  _defaultDropController: {fileID: 0}
   _resourceHealth: {fileID: 1545992252075924827}
 --- !u!1 &602893438414330762
 GameObject:
@@ -138,7 +139,7 @@ Animator:
   m_GameObject: {fileID: 1963148898057169863}
   m_Enabled: 1
   m_Avatar: {fileID: 0}
-  m_Controller: {fileID: 22100000, guid: 196e424c2a146a4479d657b08ed8e378, type: 2}
+  m_Controller: {fileID: 9100000, guid: 554e686f25be597409c7aa16cdfe2d34, type: 2}
   m_CullingMode: 0
   m_UpdateMode: 0
   m_ApplyRootMotion: 0
@@ -176,7 +177,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  - {fileID: -876546973899608171, guid: 40e6fdb293fc6e745aa220a1e58d4d68, type: 3}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -196,10 +197,10 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: -1815811823
-  m_SortingLayer: 2
+  m_SortingLayer: 5
   m_SortingOrder: 0
   m_MaskInteraction: 0
-  m_Sprite: {fileID: 7027390544002458173, guid: e8c7c884b917fee41bc6bbfe58917212, type: 3}
+  m_Sprite: {fileID: -5856245565536492706, guid: 298190636ee73574d81199685cf43382, type: 3}
   m_Color: {r: 1, g: 1, b: 1, a: 1}
   m_FlipX: 0
   m_FlipY: 0
@@ -287,7 +288,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 3e2c458701059d744ba065d561c7c12b, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::GoldRock
-  _goldResourceHealth: {fileID: 1545992252075924827}
+  _rockResourceHealth: {fileID: 1545992252075924827}
 --- !u!114 &5141481588206133932
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -445,8 +446,35 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FlashEffect
   _targetRenderer: {fileID: 5826840367166676146}
-  _flashColor: {r: 1, g: 1, b: 1, a: 1}
-  _flashDuration: 0.2
+  spriteRenderer: {fileID: 5826840367166676146}
+  flashColor: {r: 1, g: 1, b: 1, a: 1}
+  flashDuration: 0.2
+  flashCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 1
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 1
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  affectChildren: 0
+  requiredShader: {fileID: -6465566751694194690, guid: 40e6fdb293fc6e745aa220a1e58d4d68, type: 3}
 --- !u!114 &6424674510962107465
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -460,6 +488,42 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SquashEffect
   _targetRenderer: {fileID: 5826840367166676146}
+  affect: {fileID: 3156293791293839385}
+  maxStretch: 1.2
+  duration: 0.35
+  animateCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 9.25
+      outSlope: 9.25
+      tangentMode: 0
+      weightedMode: 3
+      inWeight: 0
+      outWeight: 0.053
+    - serializedVersion: 3
+      time: 0.2
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 3
+      inWeight: 0.3333
+      outWeight: 0.3333
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!114 &7360648466013051094
 MonoBehaviour:
   m_ObjectHideFlags: 0

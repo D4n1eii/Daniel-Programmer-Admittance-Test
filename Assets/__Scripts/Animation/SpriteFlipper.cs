@@ -16,7 +16,8 @@ public class SpriteFlipper : MonoBehaviour
     private void OnDisable()
     {
         if (_characterMovement != null)
-            _characterMovement.DirectionChanged -= HandleDirectionChanged;
+
+        _characterMovement.DirectionChanged -= HandleDirectionChanged;
     }
 
     private void HandleDirectionChanged(float direction)

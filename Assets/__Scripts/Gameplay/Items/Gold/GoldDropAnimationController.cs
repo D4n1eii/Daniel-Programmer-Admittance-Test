@@ -24,7 +24,7 @@ public class GoldDropAnimationController : ObjectAnimationController
     private void OnTimerEnd()
     {
         
-        _animator.SetTrigger(AnimatorHashes.GoldDrop.Shine);
+        _animator.SetTrigger(AnimatorHashes.GoldDrop.Transition);
 
         _timer.StartTimer(Random.Range(4, 9));
     }

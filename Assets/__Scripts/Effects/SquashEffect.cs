@@ -4,52 +4,116 @@ using UnityEngine;
 public class SquashEffect : SpriteEffect
 {
 
-    private float _squashDuration = 0.2f;
 
-    private float _squashAmount = 0.1f;
+    [SerializeField]
+    [Tooltip("The Transform to apply the squash and stretch to.")]
+    private Transform affect;
 
-    private Coroutine _squashRoutine;
+    [SerializeField]
+    [Tooltip("Max scale offset.")]
+    private float maxStretch = 1.2f;
 
-    private Vector3 _baseScale;
+    [SerializeField]
+    [Tooltip("Total duration of the squash/stretch animation.")]
+    private float duration = 0.35f;
 
-    private Transform _spriteTransform;
+    [Tooltip("Determines the rate of change for the squash/stretch.")]
+    [SerializeField]
+    private AnimationCurve animateCurve = new AnimationCurve(new Keyframe[]{
+            new Keyframe(0, 0, 9.25f, 9.25f, 0, 0.053f),
+            new Keyframe(0.2f, 1, 0, 0, 0.3333f, 0.3333f),
+            new Keyframe(1, 0, 0, 0)
+        });
 
-    protected override void Awake()
+    private Vector3 startScale;
+    private Coroutine playCoroutine;
+
+    void Start()
     {
-        if (_targetRenderer != null)
+        if (affect == null)
         {
-            _baseScale = _targetRenderer.transform.localScale;
-            _spriteTransform = _targetRenderer.transform;
+            affect = transform;
         }
-    }
-    public override void Trigger()
-    {
-        if (!_targetRenderer) return;
 
-        if (_squashRoutine != null) StopCoroutine(_squashRoutine);
-
-        _squashRoutine = StartCoroutine(SquashCoroutine());
-
+        startScale = affect.transform.localScale;
     }
 
-    public IEnumerator SquashCoroutine()
-    {
-        Vector3 squashedScale = new Vector3(_baseScale.x * (1f + _squashAmount),_baseScale.y * (1f - _squashAmount),_baseScale.z);
 
-        float elapsed = 0f;
-        while (elapsed < _squashDuration)
+    /// <summary>
+    /// Squash the transform based on the component's properties.
+    /// </summary>
+    public void Squash()
+    {
+        Squash(duration, maxStretch);
+    }
+
+    /// <summary>
+    /// Squash the transform and override the component's properties.
+    /// </summary>
+    public void Squash(float duration, float maxStretch)
+    {
+        TryPlay(duration, maxStretch, true, false);
+    }
+
+    /// <summary>
+    /// Stretch the transform based on the component's properties.
+    /// </summary>
+    public void Stretch()
+    {
+        TryPlay(duration, maxStretch, false, true);
+    }
+
+    /// <summary>
+    /// Stretch the transform and override the component's properties.
+    /// </summary>
+    public void Stretch(float duration, float maxStretch)
+    {
+        TryPlay(duration, maxStretch, false, true);
+    }
+
+    void TryPlay(float duration, float maxStretch, bool affectX, bool affectY)
+    {
+        if (playCoroutine != null)
+            StopCoroutine(playCoroutine);
+
+        playCoroutine = StartCoroutine(Play(duration, maxStretch, affectX, affectY));
+    }
+
+    IEnumerator Play(float duration, float maxStretch, bool affectX, bool affectY)
+    {
+        float time = 0.0f;
+
+        while (time < duration)
         {
-            elapsed += Time.deltaTime;
-            float t = Mathf.Clamp01(elapsed / _squashDuration);
-            float wave = Mathf.Sin(t * Mathf.PI);
-            _spriteTransform.localScale = Vector3.Lerp(_baseScale, squashedScale, wave);
+            time += Time.deltaTime;
+
+            float value = animateCurve.Evaluate(time / duration);
+            float trueValue = 1.0f + (value * (maxStretch - 1.0f));
+
+            if (Mathf.Abs(trueValue) < 0.001f)
+                trueValue = 0.001f;
+
+            Vector3 s = Vector3.one;
+
+            if (affectX)
+                s.x = startScale.x * trueValue;
+            else
+                s.x = startScale.x / trueValue;
+
+            if (affectY)
+                s.y = startScale.y * trueValue;
+            else
+                s.y = startScale.y / trueValue;
+
+            affect.localScale = s;
+
             yield return null;
         }
-
-        _spriteTransform.localScale = _baseScale;
-        _squashRoutine = null;
     }
 
-
+    public override void Trigger()
+    {
+        Squash();
+    }
 
 }
