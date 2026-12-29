@@ -7,7 +7,7 @@ namespace PixelRPG.Gameplay.Mobs
 {
 
 
-    public class Mob : MonoBehaviour
+    public class Mob : Entity
     {
         
     }

@@ -204,7 +204,7 @@ SpriteRenderer:
   m_RenderingLayerMask: 1
   m_RendererPriority: 0
   m_Materials:
-  - {fileID: 2100000, guid: a97c105638bdf8b4a8650670310a4cd3, type: 2}
+  - {fileID: -876546973899608171, guid: 40e6fdb293fc6e745aa220a1e58d4d68, type: 3}
   m_StaticBatchInfo:
     firstSubMesh: 0
     subMeshCount: 0
@@ -224,7 +224,7 @@ SpriteRenderer:
   m_LightmapParameters: {fileID: 0}
   m_GlobalIlluminationMeshLod: 0
   m_SortingLayerID: -578103135
-  m_SortingLayer: 3
+  m_SortingLayer: 9
   m_SortingOrder: 0
   m_MaskInteraction: 0
   m_Sprite: {fileID: -6879290243380990860, guid: 26a27d2f7e3aa664fb36779ceed632f9, type: 3}
@@ -473,6 +473,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::LootDropper
   _dropTable: {fileID: 11400000, guid: a83eb1d883d84b84abb37c25657868de, type: 2}
   _dropImpulse: 3
+  _defaultDropController: {fileID: 0}
   _health: {fileID: 7361638124785666575}
 --- !u!1 &7449501525387006193
 GameObject:
@@ -654,8 +655,35 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::FlashEffect
   _targetRenderer: {fileID: 2254396403364238659}
-  _flashColor: {r: 1, g: 1, b: 1, a: 1}
-  _flashDuration: 0.2
+  spriteRenderer: {fileID: 2254396403364238659}
+  flashColor: {r: 1, g: 1, b: 1, a: 1}
+  flashDuration: 0.2
+  flashCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 0
+      outSlope: 1
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 1
+      inSlope: 1
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  affectChildren: 0
+  requiredShader: {fileID: -6465566751694194690, guid: 40e6fdb293fc6e745aa220a1e58d4d68, type: 3}
 --- !u!114 &2887296872159843449
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -684,6 +712,42 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SquashEffect
   _targetRenderer: {fileID: 2254396403364238659}
+  affect: {fileID: 643067571823623013}
+  maxStretch: 1.2
+  duration: 0.35
+  animateCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 0
+      inSlope: 9.25
+      outSlope: 9.25
+      tangentMode: 0
+      weightedMode: 3
+      inWeight: 0
+      outWeight: 0.053
+    - serializedVersion: 3
+      time: 0.2
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 3
+      inWeight: 0.3333
+      outWeight: 0.3333
+    - serializedVersion: 3
+      time: 1
+      value: 0
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
 --- !u!114 &2695299558165570723
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -723,11 +787,11 @@ PrefabInstance:
       objectReference: {fileID: 7361638124785666575}
     - target: {fileID: 1241425798239851528, guid: e758e8d0f5efddc4384f1f7577953160, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -1.7713399
+      value: 2.9786606
       objectReference: {fileID: 0}
     - target: {fileID: 1241425798239851528, guid: e758e8d0f5efddc4384f1f7577953160, type: 3}
       propertyPath: m_LocalPosition.y
-      value: -1.3418801
+      value: 1.6581199
       objectReference: {fileID: 0}
     - target: {fileID: 1241425798239851528, guid: e758e8d0f5efddc4384f1f7577953160, type: 3}
       propertyPath: m_LocalPosition.z

@@ -18,7 +18,7 @@ public class PlayerHammerBehavior : PlayerToolBehaviour
         {
             if (target is Component component)
             {
-                PopUpManager.RequestPopUp(PopUpType.Hammer, amount, component.transform.position);
+                TextPopUpManager.RequestHammerPopUp(component.transform.position, amount);
             }
             target.Hammer(amount);
         }

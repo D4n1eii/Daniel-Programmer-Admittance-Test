@@ -6,6 +6,6 @@ public class WindUpFlashEffect : FlashEffect
     protected override void Awake()
     {
         base.Awake();
-        _flashColor = _windUpColor;
+        _windUpColor = flashColor;
     }
 }

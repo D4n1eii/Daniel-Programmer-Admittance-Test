@@ -15,4 +15,4 @@ MonoBehaviour:
   _sprite: {fileID: 21300000, guid: 28325ad918685674bb27fa0e6db94e39, type: 3}
   _prefab: {fileID: 758115780002354976, guid: 65733e254612ddf4f972952133079098, type: 3}
   _itemType: 1
-  _runtimeAnimator: {fileID: 0}
+  _runtimeAnimator: {fileID: 9100000, guid: 2f7216599481c524ca5637812954bf42, type: 2}

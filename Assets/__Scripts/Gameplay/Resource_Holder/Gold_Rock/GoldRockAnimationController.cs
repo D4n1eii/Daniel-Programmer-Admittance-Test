@@ -1,3 +1,4 @@
+using PixelRPG.Animation;
 using UnityEngine;
 
 public class GoldRockAnimationController : ObjectAnimationController
@@ -21,7 +22,7 @@ public class GoldRockAnimationController : ObjectAnimationController
 
     private void OnTimerEnd()
     {
-        _animator.SetTrigger("Shine");
+        _animator.SetTrigger(AnimatorHashes.GoldRockSource.Shine);
 
         _timer.StartTimer(Random.Range(4, 9));
     }

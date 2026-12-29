@@ -34,9 +34,6 @@ public class EffectCoordinator : MonoBehaviour
             }
             effects.Add(effect);
         }
-
-
-
     }
 
     public void RequestNonDirectionalEffect(EffectType effectType)

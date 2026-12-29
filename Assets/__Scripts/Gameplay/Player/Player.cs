@@ -6,7 +6,7 @@ using UnityEngine.InputSystem;
 
 namespace PixelRPG.Gameplay.Player
 {
-    public class Player : MonoBehaviour
+    public class Player : Entity
     {
         private void Awake()
         {
