@@ -7,8 +7,7 @@ namespace PixelRPG.Gameplay.Movement
     public class CharacterMovement : MonoBehaviour
     {
         [SerializeField] protected float _movementSpeed = 5f;
-
-        protected Rigidbody2D _rigidBody2D;
+        [SerializeField] private Rigidbody2D _rigidBody2D;
         protected Vector2 _moveInput;
 
         public event Action<bool> MovementChanged;
@@ -24,7 +23,6 @@ namespace PixelRPG.Gameplay.Movement
 
         protected virtual void Awake()
         {
-            _rigidBody2D = GetComponent<Rigidbody2D>();
         }
 
         protected virtual void FixedUpdate()
@@ -34,8 +32,9 @@ namespace PixelRPG.Gameplay.Movement
                 _knockbackRemaining -= Time.fixedDeltaTime;
                 return; 
             }
-
             _rigidBody2D.linearVelocity = _moveInput * _movementSpeed;
+
+
         }
 
         public void SetMovement(Vector2 movement)

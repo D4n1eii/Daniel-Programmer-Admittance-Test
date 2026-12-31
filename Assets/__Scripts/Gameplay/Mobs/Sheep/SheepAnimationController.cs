@@ -27,7 +27,7 @@ public class SheepAnimationController : GenericMobAnimationController<SheepAI, S
 
         switch (state)
         {
-            case SheepState.Idle:
+            case SheepState.StandIdle:
 
                 _animator.SetBool(AnimatorHashes.Sheep.IsMoving, false);
                 _animator.SetBool(AnimatorHashes.Sheep.IsEating, false);

@@ -37,7 +37,7 @@ public class GoblinAnimationController : GenericMobAnimationController<GoblinAI,
 
         switch (state)
         {
-            case GoblinState.Idle:
+            case GoblinState.StandIdle:
                 _animator.SetBool(AnimatorHashes.Goblin.IsMoving, false);
                 break;
 

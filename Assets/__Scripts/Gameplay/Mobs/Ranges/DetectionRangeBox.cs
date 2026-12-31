@@ -2,7 +2,7 @@ using PixelRPG.Gameplay.Mobs;
 using System;
 using UnityEngine;
 
-public class AgroRange : RangeContainer
+public class DetectionRangeBox : RangeContainer
 {
     public event Action<Collider2D> TargetEntered;
     public event Action<Collider2D> TargetExited;

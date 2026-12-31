@@ -9,20 +9,20 @@ public static class MobStates
 
     public enum RubberDuck
     {
-        Idle,
+        StandIdle,
         Wandering
     }
 
     public enum Sheep
     {
-        Idle,
+        StandIdle,
         Wandering,
         EatingGrass
     }
 
     public enum Goblin
     {
-        Idle,
+        StandIdle,
         Wandering,
         Chasing,
         Attacking,
@@ -31,7 +31,13 @@ public static class MobStates
 
     public enum Monk
     {
-        Idle,
+        StandIdle,
         Wandering,
+    }
+
+    public enum Archer
+    {
+        Idle,
+        Attacking
     }
 }

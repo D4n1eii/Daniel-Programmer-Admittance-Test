@@ -1,40 +1,40 @@
 using PixelRPG.Gameplay.Mobs.Sheep.AI;
 using UnityEngine;
 using RubberDuckState = MobStates.RubberDuck;
-public class RubberDuckAI : GenericMobAI<RubberDuckState>
+public class RubberDuckAI : BaseEntityAI<RubberDuckState>
 {
     private WanderBehaviour _wanderingBehaviour;
-    private IdleBehaviour _idleBehaviour;
+    private StandIdleBehaviour _standIdleBehaviour;
 
 
     protected override void Start()
     {
-        SetActiveBehavior(_idleBehaviour);
+        SetActiveBehavior(_standIdleBehaviour);
     }
     protected override void Awake()
     {
         base.Awake();
 
         _wanderingBehaviour = GetBehaviour<WanderBehaviour>();
-        _idleBehaviour = GetBehaviour<IdleBehaviour>();
+        _standIdleBehaviour = GetBehaviour<StandIdleBehaviour>();
     }
     protected override void OnEnable()
     {
         base.OnEnable();
         _wanderingBehaviour.WanderCompleted += HandleWanderCompleted;
-        _idleBehaviour.IdleCompleted += HandleIdleCompleted;
+        _standIdleBehaviour.IdleCompleted += HandleIdleCompleted;
     }
 
     protected override void OnDisable()
     {
         base.OnDisable();
         _wanderingBehaviour.WanderCompleted -= HandleWanderCompleted;
-        _idleBehaviour.IdleCompleted -= HandleIdleCompleted;
+        _standIdleBehaviour.IdleCompleted -= HandleIdleCompleted;
 
     }
     private void HandleWanderCompleted()
     {
-        SetActiveBehavior(_idleBehaviour);
+        SetActiveBehavior(_standIdleBehaviour);
     }
 
     protected override void HandleIdleCompleted()
@@ -52,8 +52,8 @@ public class RubberDuckAI : GenericMobAI<RubberDuckState>
                 NotifyBehaviorStateChanged(RubberDuckState.Wandering);
                 break;
 
-            case IdleBehaviour:
-                NotifyBehaviorStateChanged(RubberDuckState.Idle);
+            case PixelRPG.Gameplay.Mobs.Sheep.AI.IdleBehaviour:
+                NotifyBehaviorStateChanged(RubberDuckState.StandIdle);
                 break;
         }
     }

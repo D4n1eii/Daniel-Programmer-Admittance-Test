@@ -9,7 +9,7 @@ public class AgroRangeSpawner : RangeSpawner
         if (_rangeObject == null || SpawnedRange != null)
             return;
 
-        AgroRange agroRange = _rangeObject.AddComponent<AgroRange>();
+        DetectionRangeBox agroRange = _rangeObject.AddComponent<DetectionRangeBox>();
         agroRange.SetShape(_shape);
         agroRange.SetSize(_rangeSize);
         SetSpawnedRange(agroRange);

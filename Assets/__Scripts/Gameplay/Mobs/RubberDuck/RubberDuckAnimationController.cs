@@ -27,7 +27,7 @@ public class RubberDuckAnimationController : GenericMobAnimationController<Rubbe
 
         switch (state)
         {
-            case RubberDuckState.Idle:
+            case RubberDuckState.StandIdle:
 
                 _animator.SetBool(AnimatorHashes.RubberDuck.IsMoving, false);
                 break;

@@ -201,11 +201,11 @@ GameObject:
   serializedVersion: 6
   m_Component:
   - component: {fileID: 7778639350989036485}
-  - component: {fileID: 1968016012997896087}
   - component: {fileID: 2316950714894383297}
   - component: {fileID: 4452555345711337696}
   - component: {fileID: 3079010732462607897}
   - component: {fileID: 7146222356491623753}
+  - component: {fileID: 6041486317131110278}
   m_Layer: 10
   m_Name: Visuals
   m_TagString: Untagged
@@ -228,20 +228,6 @@ Transform:
   m_Children: []
   m_Father: {fileID: 1096233950740986701}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &1968016012997896087
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2836276660549123764}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 295a3b872bf992b4185e13ca1f0fbde4, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::SpriteFlipper
-  _characterMovement: {fileID: 4454928256842315905}
-  _spriteRenderer: {fileID: 2316950714894383297}
 --- !u!212 &2316950714894383297
 SpriteRenderer:
   serializedVersion: 3
@@ -354,6 +340,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Timer
   _remainingTime: 0
   _isRunning: 0
+--- !u!114 &6041486317131110278
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2836276660549123764}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a3f6872b9a0a64a4ea9a40fa03014631, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MovementSpriteFlipper
+  _spriteRenderer: {fileID: 2316950714894383297}
+  _characterMovement: {fileID: 4454928256842315905}
 --- !u!1 &3090836660542121352
 GameObject:
   m_ObjectHideFlags: 0
@@ -502,7 +502,7 @@ Rigidbody2D:
   m_Simulated: 1
   m_UseFullKinematicContacts: 0
   m_UseAutoMass: 0
-  m_Mass: 0.05
+  m_Mass: 1
   m_LinearDamping: 8
   m_AngularDamping: 0.05
   m_GravityScale: 0
@@ -640,6 +640,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PixelRPG.Gameplay.Player.PlayerMovement
   _movementSpeed: 3
+  _rigidBody2D: {fileID: 3616478826882248390}
 --- !u!114 &292518777771715479
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -652,6 +653,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 44747bcd9a5b4944fb38b7d7fc62c52c, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PixelRPG.Gameplay.Player.Player
+  _faction: 0
 --- !u!61 &651341179604778047
 BoxCollider2D:
   m_ObjectHideFlags: 0
@@ -716,7 +718,6 @@ MonoBehaviour:
   _destroyDelay: 0.5
   _flashHoldDuration: 0.1
   _effectCoordinator: {fileID: 0}
-  _animator: {fileID: 4452555345711337696}
   _player: {fileID: 292518777771715479}
 --- !u!1 &5575532127937871755
 GameObject:

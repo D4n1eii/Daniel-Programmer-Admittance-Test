@@ -3,7 +3,7 @@ using PixelRPG.Gameplay.Player.Tool;
 using UnityEngine;
 
 
-public class PlayerAttack : GenericAttack<PlayerToolRange>
+public class PlayerAttack : AttackBase<PlayerToolRange>
 {
   
     [SerializeField] private PlayerToolSelector _toolSelector;

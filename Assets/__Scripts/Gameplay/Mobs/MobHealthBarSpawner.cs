@@ -19,7 +19,6 @@ namespace PixelRPG.UI.Mobs.Healthbar
             Canvas canvas = _spawnedBar.GetComponentInChildren<Canvas>(true);
             if (canvas != null)
             {
-                Debug.Log("Setting it right");
                 canvas.overrideSorting = true;
                 canvas.sortingLayerName = LayerNames.UI;
                 canvas.sortingOrder = 20;

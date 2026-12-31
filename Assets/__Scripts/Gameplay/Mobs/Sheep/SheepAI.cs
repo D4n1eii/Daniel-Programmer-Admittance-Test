@@ -6,31 +6,31 @@ using UnityEngine;
 using SheepState = MobStates.Sheep;
 
 
-public class SheepAI : GenericMobAI<MobStates.Sheep>
+public class SheepAI : BaseEntityAI<MobStates.Sheep>
 {
     private WanderBehaviour _wanderingBehaviour;
-    private IdleBehaviour _idleBehaviour;
+    private StandIdleBehaviour _standIdleBehaviour;
     private GrassEatingBehaviour _grassEatingBehaviour;
 
     private int _wanderCount;
 
     protected override void Start()
     {
-        SetActiveBehavior(_idleBehaviour);
+        SetActiveBehavior(_standIdleBehaviour);
     }
     protected override void Awake()
     {
         base.Awake();
 
         _wanderingBehaviour = GetBehaviour<WanderBehaviour>();
-        _idleBehaviour = GetBehaviour<IdleBehaviour>();
+        _standIdleBehaviour = GetBehaviour<StandIdleBehaviour>();
         _grassEatingBehaviour = GetBehaviour<GrassEatingBehaviour>();
     }
     protected override void OnEnable()
     {
         base.OnEnable();
         _wanderingBehaviour.WanderCompleted += HandleWanderCompleted;
-        _idleBehaviour.IdleCompleted += HandleIdleCompleted;
+        _standIdleBehaviour.IdleCompleted += HandleIdleCompleted;
         _grassEatingBehaviour.GrassEatingCompleted += HandleGrassEatingCompleted;
     }
 
@@ -38,13 +38,13 @@ public class SheepAI : GenericMobAI<MobStates.Sheep>
     {
         base.OnDisable();
         _wanderingBehaviour.WanderCompleted -= HandleWanderCompleted;
-        _idleBehaviour.IdleCompleted -= HandleIdleCompleted;
+        _standIdleBehaviour.IdleCompleted -= HandleIdleCompleted;
         _grassEatingBehaviour.GrassEatingCompleted -= HandleGrassEatingCompleted;
 
     }
     private void HandleWanderCompleted()
     {
-        SetActiveBehavior(_idleBehaviour);
+        SetActiveBehavior(_standIdleBehaviour);
     }
 
     protected override void HandleIdleCompleted()
@@ -77,8 +77,8 @@ public class SheepAI : GenericMobAI<MobStates.Sheep>
                 NotifyBehaviorStateChanged(SheepState.Wandering);
                 break;
 
-            case IdleBehaviour:
-                NotifyBehaviorStateChanged(SheepState.Idle);
+            case StandIdleBehaviour:
+                NotifyBehaviorStateChanged(SheepState.StandIdle);
                 break;
 
             case GrassEatingBehaviour:

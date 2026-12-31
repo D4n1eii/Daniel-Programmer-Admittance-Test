@@ -7,6 +7,7 @@ public interface IAttack
     event Action AttackStarted;
     event Action AttackEnded;
     void Attack();
-    bool HasTargetInRange();
+    void Attack(IDamageable target);
+    bool HasTargetInRange(IDamageable target);
 
 }

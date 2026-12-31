@@ -3,7 +3,7 @@ using UnityEngine;
 public class BushAnimationController : ObjectAnimationController
 {
 
-    protected AgroRange _agroRange;
+    protected DetectionRangeBox _agroRange;
 
     [SerializeField] AgroRangeSpawner _agroRangeSpawner;
 
@@ -32,7 +32,7 @@ public class BushAnimationController : ObjectAnimationController
     private void HandleEventSubscription()
     {
         if (_agroRange == null)
-            _agroRange = _agroRangeSpawner != null ? _agroRangeSpawner.GetComponentInChildren<AgroRange>() : null;
+            _agroRange = _agroRangeSpawner != null ? _agroRangeSpawner.GetComponentInChildren<DetectionRangeBox>() : null;
 
         if (_agroRange == null)
         {

@@ -9,6 +9,5 @@ namespace PixelRPG.Gameplay.Mobs.Sheep
     public class Sheep : Mob
     {
       
-
     }
 }

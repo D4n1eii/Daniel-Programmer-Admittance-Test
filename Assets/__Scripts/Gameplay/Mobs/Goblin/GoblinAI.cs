@@ -3,27 +3,26 @@ using UnityEngine;
 using GoblinState = MobStates.Goblin;
 
 [RequireComponent(typeof(Timer))]
-public class GoblinAI : GenericMobAI<MobStates.Goblin>
+public class GoblinAI : BaseEntityAI<MobStates.Goblin>
 {
     private WanderBehaviour _wanderingBehaviour;
-    private IdleBehaviour _idleBehaviour;
-    private AttackBehaviour _attackBehaviour;
+    private StandIdleBehaviour _standIdleBehaviour;
+    private NonCyclicAttackBehaviour _attackBehaviour;
     private PersecuteBehaviour _persecuteBehaviour;
-
     private ThreatDetector _threatDetector;
 
     protected override void Start()
     {
         base.Start();
-        SetActiveBehavior(_idleBehaviour);
+        SetActiveBehavior(_standIdleBehaviour);
 
     }
     protected override void Awake()
     {
         base.Awake();
         _wanderingBehaviour = GetBehaviour<WanderBehaviour>();
-        _idleBehaviour = GetBehaviour<IdleBehaviour>();
-        _attackBehaviour = GetBehaviour<AttackBehaviour>();
+        _standIdleBehaviour = GetBehaviour<StandIdleBehaviour>();
+        _attackBehaviour = GetBehaviour<NonCyclicAttackBehaviour>();
         _persecuteBehaviour = GetBehaviour<PersecuteBehaviour>();
         _threatDetector = GetComponent<ThreatDetector>();
     }
@@ -31,30 +30,23 @@ public class GoblinAI : GenericMobAI<MobStates.Goblin>
     {
         base.OnEnable();
         _wanderingBehaviour.WanderCompleted += HandleWanderCompleted;
-        _idleBehaviour.IdleCompleted += HandleIdleCompleted;
+        _standIdleBehaviour.IdleCompleted += HandleIdleCompleted;
         _attackBehaviour.AttackCompleted += HandleAttackCompleted;
         _threatDetector.TargetAcquired += HandleTargetAcquired;
         _threatDetector.TargetLost += HandleTargetLost;
-        
+        _persecuteBehaviour.ReachedTarget += HandleReachedTarget;
     }
 
     protected override void OnDisable()
     {
         base.OnDisable();
         _wanderingBehaviour.WanderCompleted -= HandleWanderCompleted;
-        _idleBehaviour.IdleCompleted -= HandleIdleCompleted;
+        _standIdleBehaviour.IdleCompleted -= HandleIdleCompleted;
         _attackBehaviour.AttackCompleted -= HandleAttackCompleted;
         _threatDetector.TargetAcquired -= HandleTargetAcquired;
         _threatDetector.TargetLost -= HandleTargetLost;
-    }
+        _persecuteBehaviour.ReachedTarget -= HandleReachedTarget;
 
-    private void Update()
-    {
-        if (_currentBehaviour is AttackBehaviour)
-            return;
-
-        if (_attackBehaviour.HasTargetInRange() && !_attackBehaviour.IsAttackBusy)
-            SetActiveBehavior(_attackBehaviour);
     }
 
     private void HandleTargetAcquired(IDamageable target)
@@ -62,16 +54,17 @@ public class GoblinAI : GenericMobAI<MobStates.Goblin>
         _persecuteBehaviour.SetTarget(target);
         _attackBehaviour.SetTarget(target);
 
-        if (_currentBehaviour is AttackBehaviour)
+        if (_currentBehaviour is NonCyclicAttackBehaviour)
             return;
+
+        SignalPopUpManager.RequestThreatPopup(transform.position, transform, new Vector3(0f, 0.4f, 0f));
 
         SetActiveBehavior(_persecuteBehaviour);
     }
     private void HandleTargetLost()
     {
-        if (_currentBehaviour is AttackBehaviour)
+        if (_currentBehaviour is NonCyclicAttackBehaviour)
             return;
-
         SetActiveBehavior(_wanderingBehaviour);
     }
     private void HandleWanderCompleted()
@@ -79,7 +72,7 @@ public class GoblinAI : GenericMobAI<MobStates.Goblin>
         if (_threatDetector.CurrentTarget != null)
             SetActiveBehavior(_persecuteBehaviour);
         else
-            SetActiveBehavior(_idleBehaviour);
+            SetActiveBehavior(_standIdleBehaviour);
     }
 
     private void HandleAttackCompleted()
@@ -95,6 +88,11 @@ public class GoblinAI : GenericMobAI<MobStates.Goblin>
         {
             SetActiveBehavior(_wanderingBehaviour);
         }
+    }
+
+    private void HandleReachedTarget()
+    {
+        SetActiveBehavior(_attackBehaviour);
     }
 
 
@@ -119,12 +117,12 @@ public class GoblinAI : GenericMobAI<MobStates.Goblin>
                     NotifyBehaviorStateChanged(GoblinState.Wandering);
                 break;
 
-            case IdleBehaviour:
-                    NotifyBehaviorStateChanged(GoblinState.Idle);
+            case StandIdleBehaviour:
+                    NotifyBehaviorStateChanged(GoblinState.StandIdle);
 
                 break;
 
-            case AttackBehaviour:
+            case NonCyclicAttackBehaviour:
                     NotifyBehaviorStateChanged(GoblinState.Attacking);
                 break;
 

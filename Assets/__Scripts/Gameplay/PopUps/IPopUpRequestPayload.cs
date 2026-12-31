@@ -1,6 +1,6 @@
 using UnityEngine;
 
-public interface IPopUpRequestPayload
+public interface IPopUpRequestPayload : IPayload
 {
-    Vector2 Position { get; }
+    
 }

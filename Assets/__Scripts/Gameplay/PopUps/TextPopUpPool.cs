@@ -9,16 +9,16 @@ public class TextPopUpPool : GenericObjectPool<TextPopUp,TextPopUpPayload>
 
     protected override void OnEnable()
     {
-        GenericPopUpManager<TextPopUpPayload>.OnPopUpRequested += HandlePopUpRequest;
+        GenericPoolableManager<TextPopUpPayload>.OnPoolRequested += HandlePoolRequest;
     }
 
     protected override void OnDisable()
     {
-        GenericPopUpManager<TextPopUpPayload>.OnPopUpRequested -= HandlePopUpRequest;
+        GenericPoolableManager<TextPopUpPayload>.OnPoolRequested -= HandlePoolRequest;
 
     }
 
-    protected override void ConfigurePopUp(TextPopUp popUp, TextPopUpPayload payload)
+    protected override void ConfigurePoolable(TextPopUp popUp, TextPopUpPayload payload)
     {
         popUp.AnimationFinished -= HandleAnimationFinished;
         popUp.AnimationFinished += HandleAnimationFinished;
@@ -27,14 +27,14 @@ public class TextPopUpPool : GenericObjectPool<TextPopUp,TextPopUpPayload>
     }
 
 
-    protected override void HandlePopUpRequest(TextPopUpPayload payload)
+    protected override void HandlePoolRequest(TextPopUpPayload payload)
     {
-        base.HandlePopUpRequest(payload);
+        base.HandlePoolRequest(payload);
     }
 
     protected void HandleAnimationFinished(TextPopUp popup)
     {
-        _popUpPool.Release(popup);
+        _pool.Release(popup);
     }
 
 

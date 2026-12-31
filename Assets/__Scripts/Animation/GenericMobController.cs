@@ -4,7 +4,7 @@ using UnityEngine;
 namespace PixelRPG.Animation.Mobs
 {
     public abstract class GenericMobAnimationController<TAI, TState> : ObjectAnimationController
-        where TAI : GenericMobAI<TState>
+        where TAI : BaseEntityAI<TState>
         where TState : struct, Enum
     {
         [SerializeField] protected TAI _mobAI;

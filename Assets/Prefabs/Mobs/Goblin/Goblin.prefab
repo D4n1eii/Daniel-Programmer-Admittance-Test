@@ -15,7 +15,7 @@ GameObject:
   - component: {fileID: 6097748347577006124}
   - component: {fileID: 6952711871862832795}
   - component: {fileID: 5901918159499697030}
-  m_Layer: 7
+  m_Layer: 9
   m_Name: Effects
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -230,7 +230,7 @@ GameObject:
   m_Component:
   - component: {fileID: 529013240512420846}
   - component: {fileID: 4694568787066065433}
-  m_Layer: 7
+  m_Layer: 9
   m_Name: DropTable
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -279,7 +279,7 @@ GameObject:
   - component: {fileID: 3990921480603097617}
   - component: {fileID: 3906535248811227142}
   - component: {fileID: 5503901340711817428}
-  m_Layer: 7
+  m_Layer: 9
   m_Name: WanderingBehaviour
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -341,7 +341,7 @@ GameObject:
   - component: {fileID: 7514761086440062567}
   - component: {fileID: 4167447630391043031}
   - component: {fileID: 5104365501338692171}
-  m_Layer: 7
+  m_Layer: 9
   m_Name: AI
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -362,9 +362,9 @@ Transform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 3990921480603097617}
-  - {fileID: 1540976935284243987}
   - {fileID: 2464435920984738324}
   - {fileID: 6028155521628989646}
+  - {fileID: 7666138067697055604}
   m_Father: {fileID: 8948846884874758877}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &7514761086440062567
@@ -381,7 +381,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::GoblinAI
   _behaviours:
   - {fileID: 5503901340711817428}
-  - {fileID: 9039472200316395209}
+  - {fileID: 7117759138717899316}
   - {fileID: 5903132866926401171}
   - {fileID: 4241306050104782316}
 --- !u!114 &4167447630391043031
@@ -423,7 +423,7 @@ GameObject:
   - component: {fileID: 1840527476421867667}
   - component: {fileID: 3210241309030931805}
   - component: {fileID: 1829774859957072382}
-  m_Layer: 0
+  m_Layer: 9
   m_Name: Attack
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -463,7 +463,6 @@ MonoBehaviour:
     m_Bits: 1792
   _windupTimer: {fileID: 1829774859957072382}
   _windUpDuration: 0.5
-  _goblinMovement: {fileID: 669971386054684208}
   _effectCoordinator: {fileID: 1584028621469091564}
 --- !u!114 &3210241309030931805
 MonoBehaviour:
@@ -503,7 +502,7 @@ GameObject:
   m_Component:
   - component: {fileID: 2629997415138220772}
   - component: {fileID: 2126081143456159201}
-  m_Layer: 7
+  m_Layer: 9
   m_Name: HealthFeedbackRelay
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -550,7 +549,7 @@ GameObject:
   - component: {fileID: 2464435920984738324}
   - component: {fileID: 1724692918882354765}
   - component: {fileID: 5903132866926401171}
-  m_Layer: 7
+  m_Layer: 9
   m_Name: AttackBehaviour
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -598,10 +597,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: c35edd31e6a4f714f9a79921788e9c57, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AttackBehaviour
-  _movement: {fileID: 669971386054684208}
   _attackSource: {fileID: 1840527476421867667}
-  _spriteFlipper: {fileID: 6494087022263675607}
---- !u!1 &4842209181090550960
+--- !u!1 &5043364895815727270
 GameObject:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
@@ -609,25 +606,23 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 1540976935284243987}
-  - component: {fileID: 7391882419254757779}
-  - component: {fileID: 9039472200316395209}
-  - component: {fileID: 9175493962311571277}
-  - component: {fileID: 9117713012234010723}
-  m_Layer: 7
-  m_Name: IdleBehaviour
+  - component: {fileID: 7666138067697055604}
+  - component: {fileID: 5941310169897606957}
+  - component: {fileID: 7117759138717899316}
+  m_Layer: 9
+  m_Name: StandIdleBehaviour
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!4 &1540976935284243987
+--- !u!4 &7666138067697055604
 Transform:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4842209181090550960}
+  m_GameObject: {fileID: 5043364895815727270}
   serializedVersion: 2
   m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
@@ -636,13 +631,13 @@ Transform:
   m_Children: []
   m_Father: {fileID: 8501864993331245821}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
---- !u!114 &7391882419254757779
+--- !u!114 &5941310169897606957
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4842209181090550960}
+  m_GameObject: {fileID: 5043364895815727270}
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1e761d0f0d6b016498463fcc12f779a0, type: 3}
@@ -650,59 +645,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Timer
   _remainingTime: 0
   _isRunning: 0
---- !u!114 &9039472200316395209
+--- !u!114 &7117759138717899316
 MonoBehaviour:
   m_ObjectHideFlags: 0
   m_CorrespondingSourceObject: {fileID: 0}
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4842209181090550960}
+  m_GameObject: {fileID: 5043364895815727270}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a09566f37f8e0ae4abbf06ed416a18c5, type: 3}
+  m_Script: {fileID: 11500000, guid: 4111870bf182ee24d85a8693908e0120, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PixelRPG.Gameplay.Mobs.Sheep.AI.IdleBehaviour
-  _idleDuration: 1
---- !u!50 &9175493962311571277
-Rigidbody2D:
-  serializedVersion: 5
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4842209181090550960}
-  m_BodyType: 0
-  m_Simulated: 1
-  m_UseFullKinematicContacts: 0
-  m_UseAutoMass: 0
-  m_Mass: 1
-  m_LinearDamping: 0
-  m_AngularDamping: 0.05
-  m_GravityScale: 1
-  m_Material: {fileID: 0}
-  m_IncludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_ExcludeLayers:
-    serializedVersion: 2
-    m_Bits: 0
-  m_Interpolate: 0
-  m_SleepingMode: 1
-  m_CollisionDetection: 0
-  m_Constraints: 0
---- !u!114 &9117713012234010723
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 4842209181090550960}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 94bf94a795bcc464bbae9a6f72bb6121, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::PixelRPG.Gameplay.Movement.CharacterMovement
-  _movementSpeed: 5
+  m_EditorClassIdentifier: Assembly-CSharp::StandIdleBehaviour
+  _idleDuration: 2
+  _movement: {fileID: 0}
 --- !u!1 &6794706379970783579
 GameObject:
   m_ObjectHideFlags: 0
@@ -714,7 +670,7 @@ GameObject:
   - component: {fileID: 2293052240312750829}
   - component: {fileID: 622075965767391605}
   - component: {fileID: 680126649347847788}
-  m_Layer: 7
+  m_Layer: 9
   m_Name: Health
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -774,7 +730,7 @@ GameObject:
   - component: {fileID: 2178995348136670269}
   - component: {fileID: 6311056872099534850}
   - component: {fileID: 1183690517967122116}
-  m_Layer: 7
+  m_Layer: 9
   m_Name: Ranges
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -836,7 +792,7 @@ GameObject:
   - component: {fileID: 6028155521628989646}
   - component: {fileID: 310053258177133535}
   - component: {fileID: 4241306050104782316}
-  m_Layer: 7
+  m_Layer: 9
   m_Name: PersecuteBehaviour
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -899,7 +855,8 @@ GameObject:
   - component: {fileID: 6494087022263675607}
   - component: {fileID: 3649902004323335225}
   - component: {fileID: 6312069586017167214}
-  m_Layer: 7
+  - component: {fileID: 236832272574635528}
+  m_Layer: 9
   m_Name: Visual
   m_TagString: Untagged
   m_Icon: {fileID: 0}
@@ -1015,7 +972,6 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 295a3b872bf992b4185e13ca1f0fbde4, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::SpriteFlipper
-  _characterMovement: {fileID: 669971386054684208}
   _spriteRenderer: {fileID: 552955266684728473}
 --- !u!114 &3649902004323335225
 MonoBehaviour:
@@ -1045,6 +1001,20 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Timer
   _remainingTime: 0
   _isRunning: 0
+--- !u!114 &236832272574635528
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 7809112862368154489}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a3f6872b9a0a64a4ea9a40fa03014631, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::MovementSpriteFlipper
+  _spriteRenderer: {fileID: 552955266684728473}
+  _characterMovement: {fileID: 669971386054684208}
 --- !u!1001 &7857337671889567445
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -1055,11 +1025,11 @@ PrefabInstance:
     m_Modifications:
     - target: {fileID: 1241425798239851528, guid: e758e8d0f5efddc4384f1f7577953160, type: 3}
       propertyPath: m_LocalPosition.x
-      value: -3.8643494
+      value: 0.88565063
       objectReference: {fileID: 0}
     - target: {fileID: 1241425798239851528, guid: e758e8d0f5efddc4384f1f7577953160, type: 3}
       propertyPath: m_LocalPosition.y
-      value: 0.7723851
+      value: 9.022385
       objectReference: {fileID: 0}
     - target: {fileID: 1241425798239851528, guid: e758e8d0f5efddc4384f1f7577953160, type: 3}
       propertyPath: m_LocalPosition.z
@@ -1178,6 +1148,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PixelRPG.Gameplay.Movement.Mobs.Sheep.GoblinMovement
   _movementSpeed: 1
+  _rigidBody2D: {fileID: 2072250398361193392}
 --- !u!114 &5910253591192152298
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1195,8 +1166,7 @@ MonoBehaviour:
   _spriteRenderer: {fileID: 552955266684728473}
   _destroyDelay: 0.5
   _flashHoldDuration: 0.1
-  _effectCoordinator: {fileID: 0}
-  _animator: {fileID: 9002765778953360298}
+  _effectCoordinator: {fileID: 1584028621469091564}
 --- !u!114 &7996654969338515310
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -1209,6 +1179,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f50602246f9f47b47b29bc9cec1e2c4f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::PixelRPG.Gameplay.Mobs.Sheep.Goblin
+  _faction: 1
 --- !u!50 &2072250398361193392 stripped
 Rigidbody2D:
   m_CorrespondingSourceObject: {fileID: 8199016673890448741, guid: e758e8d0f5efddc4384f1f7577953160, type: 3}

@@ -62,6 +62,12 @@ namespace PixelRPG.Animation
 
         }
 
+        public class Archer : FriendlyMob
+        {
+            public static readonly int Shoot = Animator.StringToHash("shootFlag");
+
+        }
+
 
         public abstract class ResourceHolder
         {
