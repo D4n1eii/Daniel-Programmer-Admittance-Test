@@ -30,6 +30,5 @@ public class VisualHitFeedback : MonoBehaviour
 
     public void PlayDeathFeedback()
     {
-        // Request whichever effects you want for death.
     }
 }

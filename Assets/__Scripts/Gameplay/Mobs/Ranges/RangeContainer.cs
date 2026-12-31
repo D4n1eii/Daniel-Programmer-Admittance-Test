@@ -93,7 +93,11 @@ namespace PixelRPG.Gameplay.Mobs {
             return GetTargets<T>(_targetLayers, includeParents, includeChildren);
         }
 
-        public T[] GetTargets<T>(LayerMask layerMask, bool includeParents = true, bool includeChildren = true) where T : class
+        public T[] GetTargets<T>(
+             LayerMask layerMask,
+             bool includeParents = true,
+             bool includeChildren = true,
+             bool ignoreTriggers = true) where T : class
         {
             Collider2D[] colliders = Physics2D.OverlapCircleAll(transform.position, Size, layerMask);
 
@@ -101,10 +105,15 @@ namespace PixelRPG.Gameplay.Mobs {
             var seen = new HashSet<T>();
             Transform selfRoot = transform.root;
 
+
             for (int i = 0; i < colliders.Length; i++)
             {
                 Collider2D col = colliders[i];
+
                 if (col == null || col.transform.root == selfRoot)
+                    continue;
+
+                if (ignoreTriggers && col.isTrigger)
                     continue;
 
                 T target = col.GetComponent<T>()
@@ -112,8 +121,11 @@ namespace PixelRPG.Gameplay.Mobs {
                            ?? (includeChildren ? col.GetComponentInChildren<T>(true) : null);
 
                 if (target != null && seen.Add(target))
+                {
                     targets.Add(target);
+                }
             }
+
 
             return targets.ToArray();
         }

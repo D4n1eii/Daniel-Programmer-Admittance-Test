@@ -3,7 +3,7 @@ using PixelRPG.Gameplay.Player;
 using System;
 using UnityEngine;
 
-public class GoblinAttackRange : RangeContainer
+public class GoblinAttackRange : DetectionRangeBox
 {
     
 }

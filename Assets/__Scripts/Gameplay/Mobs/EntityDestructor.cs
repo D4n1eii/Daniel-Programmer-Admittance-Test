@@ -3,25 +3,21 @@ using UnityEngine;
 
 public class EntityDestructor : WorldObjectDestructor
 {
-    [SerializeField] protected Animator _animator;
-    protected CharacterMovement _characterMovement;
-
     protected override void Awake()
     {
         base.Awake();
-        _characterMovement = GetComponent<CharacterMovement>();
     }
 
     protected override void CleanUp()
     {
         if (_isCleaningUp) return;
 
-        if (_characterMovement != null)
-            _characterMovement.enabled = false;
-
-        if (_animator != null)
-            _animator.enabled = false;
-
+        MonoBehaviour[] scripts = GetComponents<MonoBehaviour>();
+        foreach(MonoBehaviour script in scripts)
+        {
+            if (script.GetComponent<SpriteRenderer>()) continue; 
+            script.enabled = false;
+        }
         base.CleanUp();
     }
 }

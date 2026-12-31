@@ -1,7 +1,7 @@
 using PixelRPG.Gameplay.Movement.Mobs.Sheep;
 using System;
 using MonkState = MobStates.Monk;
-public class MonkAI : GenericMobAI<MonkState>
+public class MonkAI : BaseEntityAI<MonkState>
 {
     #region Private Fields
 

@@ -1,9 +1,8 @@
-using PixelRPG.Gameplay.Mobs.Sheep.AI;
 using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-public abstract class GenericMobAI<TState> : MonoBehaviour where TState : struct, Enum
+public abstract class BaseEntityAI<TState> : MonoBehaviour where TState : struct, Enum
 {
     protected readonly List<IBehaviour> _activeBehaviors = new();
 
@@ -13,12 +12,12 @@ public abstract class GenericMobAI<TState> : MonoBehaviour where TState : struct
 
     public event Action<TState> BehaviorStateChanged;
 
-
     protected IBehaviour _currentBehaviour;
 
     protected virtual void Start() { }
 
     protected virtual void Awake() { }
+
 
     protected virtual void OnEnable() { }
 
@@ -44,6 +43,7 @@ public abstract class GenericMobAI<TState> : MonoBehaviour where TState : struct
         _currentBehaviour?.SetActive(false);
         _currentBehaviour = target;
         _currentBehaviour?.SetActive(true);
+
     }
 
     protected void NotifyBehaviorStateChanged(TState state)

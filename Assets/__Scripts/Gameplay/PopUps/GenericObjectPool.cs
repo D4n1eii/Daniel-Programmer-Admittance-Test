@@ -1,24 +1,25 @@
 using UnityEngine;
 using UnityEngine.Pool;
 
-public abstract class GenericObjectPool<TPopUp, TPayload> : MonoBehaviour
-    where TPopUp : Component
-    where TPayload : IPopUpRequestPayload
+public abstract class GenericObjectPool<TPoolable, TPayload> : MonoBehaviour
+    where TPoolable : Component
+    where TPayload : IPayload
 {
-    protected ObjectPool<TPopUp> _popUpPool;
+    protected ObjectPool<TPoolable> _pool;
 
-    [SerializeField] protected TPopUp _popUpPrefab;
+    [SerializeField] protected TPoolable _poolablePrefab;
 
-    protected int _popupIndex = 0;
+    protected int _index = 0;
 
     protected virtual void Awake()
     {
-        _popUpPool = new ObjectPool<TPopUp>(
-            createFunc: CreatePopUp,
-            actionOnGet: OnPopUpGet,
-            actionOnRelease: OnPopUpRelease,
-            actionOnDestroy: OnPopUpDestroy
+        _pool = new ObjectPool<TPoolable>(
+            createFunc: CreatePoolable,
+            actionOnGet: OnPoolableGet,
+            actionOnRelease: OnPoolableRelease,
+            actionOnDestroy: OnPoolableDestroy
         );
+        DontDestroyOnLoad(gameObject);
     }
 
     protected abstract void OnEnable();
@@ -27,43 +28,41 @@ public abstract class GenericObjectPool<TPopUp, TPayload> : MonoBehaviour
 
     protected virtual void OnDestroy()
     {
-        _popUpPool?.Dispose();
+        _pool?.Dispose();
     }
 
-    protected virtual void HandlePopUpRequest(TPayload payload)
+    protected virtual void HandlePoolRequest(TPayload payload)
     {
-        if (_popUpPool == null) return;
+        if (_pool == null) return;
 
-        TPopUp popUp = _popUpPool.Get();
-        popUp.transform.position = payload.Position;
-        ConfigurePopUp(popUp, payload);
+        TPoolable poolable = _pool.Get();
+        poolable.transform.position = payload.Position;
+        ConfigurePoolable(poolable, payload);
     }
 
-    protected abstract void ConfigurePopUp(TPopUp popUp, TPayload payload);
+    protected abstract void ConfigurePoolable(TPoolable popUp, TPayload payload);
 
-    protected virtual TPopUp CreatePopUp()
+    protected virtual TPoolable CreatePoolable()
     {
-        TPopUp popup = Instantiate(_popUpPrefab, transform.position, Quaternion.identity, transform);
-        popup.gameObject.SetActive(false);
-        return popup;
+        TPoolable poolable = Instantiate(_poolablePrefab, transform.position, Quaternion.identity, transform);
+        poolable.gameObject.SetActive(false);
+        return poolable;
     }
 
-    protected virtual void OnPopUpGet(TPopUp popup)
+    protected virtual void OnPoolableGet(TPoolable poolable)
     {
-        popup.gameObject.SetActive(true);
+        poolable.gameObject.SetActive(true);
     }
 
-    protected virtual void OnPopUpRelease(TPopUp popup)
+    protected virtual void OnPoolableRelease(TPoolable poolable)
     {
-        if (popup == null) return;
-        popup.gameObject.SetActive(false);
+        if (poolable == null) return;
+        poolable.gameObject.SetActive(false);
     }
 
-    protected virtual void OnPopUpDestroy(TPopUp popup)
+    protected virtual void OnPoolableDestroy(TPoolable poolable)
     {
-        if (popup == null) return;
-        Destroy(popup.gameObject);
+        if (poolable == null) return;
+        Destroy(poolable.gameObject);
     }
-
-
 }

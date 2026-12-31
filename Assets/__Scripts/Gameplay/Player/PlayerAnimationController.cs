@@ -5,7 +5,7 @@ namespace PixelRPG.Animation.Player {
     [RequireComponent(typeof(SpriteRenderer))]
     [RequireComponent(typeof(Animator))]
 
-    public class PlayerAnimationController : MoveableObjectAnimationController
+    public class PlayerAnimationController : MoveableEntityAnimationController
     {
         #region Private Fields
         [SerializeField] private PlayerToolAction _playerToolAction;

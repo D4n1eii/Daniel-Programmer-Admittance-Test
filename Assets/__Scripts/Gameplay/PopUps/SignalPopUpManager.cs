@@ -26,6 +26,6 @@ public class SignalPopUpManager
 {
     public static void RequestThreatPopup(Vector2 position,Transform followTarget = null,Vector3 offset = default)
     {
-        GenericPopUpManager<SignalPopUpPayload>.RaisePopUpRequested(new SignalPopUpPayload(position,SignalType.Threat,followTarget,offset));
+        GenericPoolableManager<SignalPopUpPayload>.RaisePoolRequest(new SignalPopUpPayload(position,SignalType.Threat,followTarget,offset));
     }
 }

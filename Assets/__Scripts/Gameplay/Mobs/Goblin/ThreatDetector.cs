@@ -1,4 +1,6 @@
+using NUnit.Framework;
 using System;
+using System.Collections.Generic;
 using UnityEngine;
 
 [RequireComponent(typeof(Timer))]
@@ -7,7 +9,7 @@ public class ThreatDetector : MonoBehaviour
     public event Action<IDamageable> TargetAcquired;
     public event Action TargetLost;
 
-    private AgroRange _agroRange;
+    private DetectionRangeBox _agroRange;
     [SerializeField] private float _lookInterval = 0.25f;
 
     private IDamageable _currentTarget;
@@ -17,15 +19,27 @@ public class ThreatDetector : MonoBehaviour
 
     private bool _looking;
 
+    private IFactionProvider _selfFactionProvider;
+
+    private Faction _thisFaction;
+
+    private TargetSelector _targetSelector;
+    private TargetPriorityEvaluator _evaluator;
     private void Awake()
     {
         _timer = GetComponent<Timer>();
+        _selfFactionProvider = GetComponentInParent<IFactionProvider>();
+        _thisFaction = _selfFactionProvider != null ? _selfFactionProvider.Faction : default;
+        _targetSelector = new TargetSelector();
+        _evaluator = new TargetPriorityEvaluator();
     }
 
     private void Start()
     {
         _timer.StartTimer(_lookInterval);
-        _agroRange = transform.root.GetComponentInChildren<AgroRange>();
+        _agroRange = transform.root.GetComponentInChildren<DetectionRangeBox>();
+
+
     }
 
     private void OnEnable()
@@ -35,6 +49,7 @@ public class ThreatDetector : MonoBehaviour
 
     private void OnDisable()
     {
+
         _timer.TimerEnd -= HandleTimerEnd;
     }
 
@@ -46,7 +61,6 @@ public class ThreatDetector : MonoBehaviour
     private void Update()
     {
         if (!_looking) return;
-
         _looking = false;
 
         IDamageable newTarget = FindClosestTarget();
@@ -56,15 +70,10 @@ public class ThreatDetector : MonoBehaviour
             if (newTarget != null)
             {
                 _currentTarget = newTarget;
-                
                 TargetAcquired?.Invoke(_currentTarget);
-       
-                SignalPopUpManager.RequestThreatPopup(transform.position,transform,new Vector3(0f, 0.3f, 0f)
-);
             }
             else
             {
-
                 _currentTarget = null;
                 TargetLost?.Invoke();
             }
@@ -76,26 +85,9 @@ public class ThreatDetector : MonoBehaviour
     private IDamageable FindClosestTarget()
     {
         IDamageable[] targets = _agroRange.GetTargets<IDamageable>();
-
-        Vector2 currentPosition = transform.root.position;
-
-        IDamageable closestTarget = null;
-        float minimumDistance = float.MaxValue;
-
-        foreach (IDamageable target in targets)
-        {
-            if (target is not Component comp)
-                continue;
-
-            float distance = Vector2.Distance(comp.transform.position, currentPosition);
-
-            if (distance < minimumDistance)
-            {
-                minimumDistance = distance;
-                closestTarget = target;
-            }
-        }
-        return closestTarget;
+        List<IDamageable> filteredByHostility = _targetSelector.SelectTargets(targets, _thisFaction);
+        IDamageable priority = _evaluator.GetTopPriorityTarget(filteredByHostility, transform.root.transform);
+        return priority;
     }
 
 }

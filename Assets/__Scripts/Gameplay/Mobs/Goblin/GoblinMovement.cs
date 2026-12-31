@@ -6,7 +6,7 @@ namespace PixelRPG.Gameplay.Movement.Mobs.Sheep
     {
         public void Move(Vector2 direction)
         {
-            _moveInput = direction; 
+            _moveInput = direction;
             UpdateMovingState();
         }
     }

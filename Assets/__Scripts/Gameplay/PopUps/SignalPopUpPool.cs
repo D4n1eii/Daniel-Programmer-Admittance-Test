@@ -1,108 +1,89 @@
 using System.Collections.Generic;
 using UnityEngine;
-using System;
-using UnityEngine.Pool;
 
 
-[Serializable]
-public class SignalPoolConfig
+
+public class SignalPopUpPool : GenericObjectPool<SignalPopup, SignalPopUpPayload>
 {
-    public SignalType SignalType;
-    public SignalPopup Prefab;
-    public Transform Container;
-}
-public class SignalPopUpPool : MonoBehaviour
-{
-    [SerializeField] private SignalPoolConfig[] _configs;
-
-    private Dictionary<SignalType, ObjectPool<SignalPopup>> _poolsByType = new();
-    private Dictionary<SignalPopup, ObjectPool<SignalPopup>> _poolByPopup = new();
-
-    private void Awake()
+    private readonly HashSet<Transform> _activeTargets = new();
+    protected override void Awake()
     {
-        foreach (SignalPoolConfig config in _configs)
-        {
-            SignalPopup prefab = config.Prefab;
-            Transform container = config.Container;
-
-            ObjectPool<SignalPopup> pool = null;
-
-            pool = new ObjectPool<SignalPopup>(
-                createFunc: () =>
-                {
-                    SignalPopup popup = CreatePopup(prefab, container);
-                    _poolByPopup.Add(popup, pool);
-                    return popup;
-                },
-                actionOnGet: OnPopupGet,
-                actionOnRelease: OnPopupRelease,
-                actionOnDestroy: OnPopupDestroy
-            );
-
-            _poolsByType.Add(config.SignalType, pool);
-        }
+        base.Awake();
     }
 
-    private void OnEnable()
+    protected override void OnEnable()
     {
-        GenericPopUpManager<SignalPopUpPayload>.OnPopUpRequested += HandlePopUpRequest;
+        GenericPoolableManager<SignalPopUpPayload>.OnPoolRequested += HandlePoolRequest;
     }
 
-    private void OnDisable()
+    protected override void OnDisable()
     {
-        GenericPopUpManager<SignalPopUpPayload>.OnPopUpRequested -= HandlePopUpRequest;
+        GenericPoolableManager<SignalPopUpPayload>.OnPoolRequested -= HandlePoolRequest;
     }
 
-    private SignalPopup CreatePopup(SignalPopup prefab, Transform container)
+    protected SignalPopup CreatePopup(SignalPopup prefab, Transform container)
     {
         SignalPopup popup = Instantiate(prefab, container);
         popup.gameObject.SetActive(false);
         return popup;
     }
 
-    private void HandlePopUpRequest(SignalPopUpPayload payload)
-{
-    if (!_poolsByType.TryGetValue(payload.SignalType, out var pool))
-        return;
-
-    SignalPopup popup = pool.Get();
-
-    popup.AnimationFinished -= HandleAnimationFinished;
-    popup.AnimationFinished += HandleAnimationFinished;
-
-    popup.transform.position = payload.Position;
-
-    popup.SetUp(payload.FollowTarget, payload.Offset);
-}
-    private void HandleAnimationFinished(SignalPopup popup)
+    protected override void HandlePoolRequest(SignalPopUpPayload payload)
     {
-        if (_poolByPopup.TryGetValue(popup, out ObjectPool<SignalPopup> pool))
-        {
-            pool.Release(popup);
-        }
+
+        if (payload.FollowTarget != null && _activeTargets.Contains(payload.FollowTarget))
+            return;
+
+        if (payload.FollowTarget != null) _activeTargets.Add(payload.FollowTarget);
+
+
+        SignalPopup popup = _pool.Get();
+
+        popup.AnimationFinished -= HandleAnimationFinished;
+        popup.AnimationFinished += HandleAnimationFinished;
+
+        popup.transform.position = payload.Position;
+        ConfigurePoolable(popup, payload);
     }
 
-    private void OnPopupGet(SignalPopup popup)
+
+    protected override void ConfigurePoolable(SignalPopup popUp, SignalPopUpPayload payload)
+    {
+        popUp.AnimationFinished -= HandleAnimationFinished;
+        popUp.AnimationFinished += HandleAnimationFinished;
+
+        popUp.SetUp(payload.FollowTarget, payload.Offset);
+    }
+    private void HandleAnimationFinished(SignalPopup popup)
+    {
+        Transform target = popup.FollowTarget;
+        if (target != null)
+        {
+            _activeTargets.Remove(target);
+        }
+        _pool.Release(popup);  
+    }
+
+    protected void OnPopupGet(SignalPopup popup)
     {
         popup.gameObject.SetActive(true);
     }
 
-    private void OnPopupRelease(SignalPopup popup)
+    protected void OnPopupRelease(SignalPopup popup)
     {
         if (popup == null) return;
         popup.gameObject.SetActive(false);
     }
 
-    private void OnPopupDestroy(SignalPopup popup)
+    protected void OnPopupDestroy(SignalPopup popup)
     {
         if (popup == null) return;
         Destroy(popup.gameObject);
     }
 
-    public void OnDestroy()
+    protected override void OnDestroy()
     {
-        foreach (var pool in _poolsByType.Values)
-            pool.Dispose();
+        _pool.Dispose();
     }
 
 

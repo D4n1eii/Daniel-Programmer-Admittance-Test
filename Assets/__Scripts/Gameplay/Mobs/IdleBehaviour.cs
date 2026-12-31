@@ -1,10 +1,8 @@
-using PixelRPG.Gameplay.Movement;
 using System;
 using UnityEngine;
 
 namespace PixelRPG.Gameplay.Mobs.Sheep.AI
 {
-    [RequireComponent(typeof(CharacterMovement))]
     public class IdleBehaviour : AIBehaviour
     {
         public event Action IdleCompleted;
@@ -14,12 +12,10 @@ namespace PixelRPG.Gameplay.Mobs.Sheep.AI
 
         [SerializeField] private float _idleDuration = 2f;
 
-        private CharacterMovement _movement;
 
         protected override void Awake()
         {
             base.Awake();
-            _movement = GetComponent<CharacterMovement>();
         }
 
         public override void SetActive(bool active)
@@ -28,10 +24,7 @@ namespace PixelRPG.Gameplay.Mobs.Sheep.AI
 
             if (!active)
                 return;
-
             IdleStarted?.Invoke();
-            if (_movement != null)
-                _movement.StopMoving();
             if (_timer != null)
                 _timer.StartTimer(_idleDuration);
         }
@@ -40,7 +33,6 @@ namespace PixelRPG.Gameplay.Mobs.Sheep.AI
         {
             if (!enabled)
                 return;
-
             IdleCompleted?.Invoke();
         }
     }

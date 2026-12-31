@@ -1,5 +1,6 @@
 using System;
 using System.Collections;
+using System.Collections.Generic;
 using UnityEngine;
 
 public class SignalPopup : PopUp
@@ -8,45 +9,79 @@ public class SignalPopup : PopUp
 
     [SerializeField] private Animator _animator;
 
-
-    private Coroutine _animateRoutine;
-
     public event Action<SignalPopup> AnimationFinished;
 
+    private Health _targetHealth;
+
+    private bool _targetAlive;
     private Transform _followTarget;
+    public Transform FollowTarget => _followTarget;
     private Vector3 _offset;
 
-    private bool _targetAlive = true;
+    private bool _isPlaying;
 
-
-    private void OnDisable()
-    {
-        if (_animateRoutine != null)
-        {
-            StopCoroutine(_animateRoutine);
-            _animateRoutine = null;
-        }
-    }
+    private readonly HashSet<Transform> _activeTargets = new();
 
     public void SetUp(Transform followTarget = null, Vector3 offset = default)
     {
-        _targetAlive = true;
-
-        if (_animateRoutine != null)
-        {
-            StopCoroutine(_animateRoutine);
-            _animateRoutine = null;
-        }
+        UnsubscribeHealth();
 
         _followTarget = followTarget;
         _offset = offset;
+        _targetAlive = false;
 
         if (_followTarget != null)
-            transform.position = _followTarget.position + _offset;
+        {
+            _targetHealth = _followTarget.root.GetComponentInChildren<Health>();
+            if (_targetHealth != null) _targetHealth.Died += NotifyTargetDied;
 
-        _animateRoutine = StartCoroutine(Animate());
+            _targetAlive = true;
+            transform.position = _followTarget.position + _offset;
+        }
+
+        if (!_isPlaying)
+            PlayActivate();
     }
 
+    private void UnsubscribeHealth()
+    {
+        if (_targetHealth != null)
+        {
+            _targetHealth.Died -= NotifyTargetDied;
+            _targetHealth = null;
+        }
+    }
+
+    public void NotifyTargetDied()
+    {
+        _targetAlive = false;
+        Debug.Log("Notified died");
+    }
+    public void PlayActivate()
+    {
+        _isPlaying = true;
+        _animator.Play("Activate");
+        StartCoroutine(WaitForActivate());
+    }
+
+
+    private IEnumerator WaitForActivate()
+    {
+        yield return null;
+
+        while (true)
+        {
+            AnimatorStateInfo stateInfo = _animator.GetCurrentAnimatorStateInfo(0);
+            if (!stateInfo.IsName("Activate") || stateInfo.normalizedTime >= 1f || _targetAlive == false)
+            {
+                break;
+            }
+            yield return null;
+        }
+        _isPlaying = false;
+        UnsubscribeHealth();
+        AnimationFinished?.Invoke(this);
+    }
     private void LateUpdate()
     {
         if (_followTarget == null) return;
@@ -54,40 +89,9 @@ public class SignalPopup : PopUp
         if (!_followTarget.gameObject.activeInHierarchy)
         {
             _followTarget = null;
-            _targetAlive = false;
-
-            FinishAnimation();
             return;
         }
 
         transform.position = _followTarget.position + _offset;
-    }
-
-
-    public IEnumerator Animate()
-    {
-        _animator.Play("Activate", 0, 0f);
-        yield return null;
-
-        AnimatorStateInfo state = _animator.GetCurrentAnimatorStateInfo(0);
-        float duration = state.length / Mathf.Max(0.01f, state.speed * state.speedMultiplier);
-
-        float elapsed = 0f;
-        while (elapsed < duration)
-        {
-            elapsed += Time.deltaTime;
-            yield return null;
-        }
-        FinishAnimation();
-    }
-
-    private void FinishAnimation()
-    {
-        if (_animateRoutine == null) return;
-
-        StopCoroutine(_animateRoutine);
-        _animateRoutine = null;
-
-        AnimationFinished?.Invoke(this);
-    }
+    }    
 }

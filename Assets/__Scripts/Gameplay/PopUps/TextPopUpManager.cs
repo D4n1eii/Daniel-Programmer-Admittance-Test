@@ -34,26 +34,26 @@ public static class TextPopUpManager
 {
     public static void RequestDamagePopUp(Vector2 position, float amount)
     {
-        GenericPopUpManager<TextPopUpPayload>.RaisePopUpRequested(new TextPopUpPayload(position, amount, TextType.Damage));
+        GenericPoolableManager<TextPopUpPayload>.RaisePoolRequest(new TextPopUpPayload(position, amount, TextType.Damage));
     }
 
     public static void RequestGoldMinePopUp(Vector2 position, float amount)
     {
-        GenericPopUpManager<TextPopUpPayload>.RaisePopUpRequested(new TextPopUpPayload(position, amount, TextType.Gold));
+        GenericPoolableManager<TextPopUpPayload>.RaisePoolRequest(new TextPopUpPayload(position, amount, TextType.Gold));
     }
 
     public static void RequestRockMinePopUp(Vector2 position, float amount)
     {
-        GenericPopUpManager<TextPopUpPayload>.RaisePopUpRequested(new TextPopUpPayload(position, amount, TextType.Rock));
+        GenericPoolableManager<TextPopUpPayload>.RaisePoolRequest(new TextPopUpPayload(position, amount, TextType.Rock));
     }
 
     public static void RequestHammerPopUp(Vector2 position, float amount)
     {
-        GenericPopUpManager<TextPopUpPayload>.RaisePopUpRequested(new TextPopUpPayload(position, amount, TextType.Hammer));
+        GenericPoolableManager<TextPopUpPayload>.RaisePoolRequest(new TextPopUpPayload(position, amount, TextType.Hammer));
     }
 
     public static void RequestAxePopUp(Vector2 position, float amount)
     {
-        GenericPopUpManager<TextPopUpPayload>.RaisePopUpRequested(new TextPopUpPayload(position, amount, TextType.Axe));
+        GenericPoolableManager<TextPopUpPayload>.RaisePoolRequest(new TextPopUpPayload(position, amount, TextType.Axe));
     }
 }

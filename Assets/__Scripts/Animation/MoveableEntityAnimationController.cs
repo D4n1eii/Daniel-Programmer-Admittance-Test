@@ -3,7 +3,7 @@ using UnityEngine;
 
 namespace PixelRPG.Animation
 {
-    public class MoveableObjectAnimationController : ObjectAnimationController
+    public class MoveableEntityAnimationController : ObjectAnimationController
     {
 
         #region Protected Fields
